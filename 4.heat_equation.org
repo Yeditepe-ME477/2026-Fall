@@ -17,7 +17,7 @@
 #+REVEAL_HEAD_PREAMBLE: <script>MathJax = { tex: { tags: 'ams' } };</script>
 
 * ($\S2.1,2$) Formulation of 2/3-D BVP's 
-[[./3.finite_element.html][$\leftarrow$ Previous Lecture]]
+[[./3.finite_element.html][$\leftarrow$ Previous Lecture]], [[./5.elastostatics.html][Next Lecture $\rightarrow$]]
 #+ATTR_REVEAL: :frag (appear)
 - Let $n_{sd} (=2\,\mathrm{or}\, 3)$ denote the */number of spatial dimensions/* of the model problem and $\Omega \subset \mathbb{R}^{n_{sd}}$ be an open set with piecewise boundary $\Gamma$.
 - A general point is denoted by $\boldsymbol{x}$.

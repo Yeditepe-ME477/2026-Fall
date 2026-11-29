@@ -240,18 +240,18 @@ pre.src { font-size: 0.8em; color: white; background: black; padding: 10px; }
 <h2>Table of Contents</h2>
 <div id="text-table-of-contents" role="doc-toc">
 <ul>
-<li><a href="#org6535432">Spatial Discretization Concepts</a></li>
-<li><a href="#org54d41d6">(\(\S1.5\)) (Bubnov-) Galerkin Approximation</a></li>
-<li><a href="#orge41d6f0">(\(\S1.6\)) Matrix Equations</a></li>
+<li><a href="#org95db048">Spatial Discretization Concepts</a></li>
+<li><a href="#orgf43c5f8">(\(\S1.5\)) (Bubnov-) Galerkin Approximation</a></li>
+<li><a href="#org935ac61">(\(\S1.6\)) Matrix Equations</a></li>
 <li><a href="#Example1.6">Example: Bar Under Gravity Load</a></li>
 </ul>
 </div>
 </div>
-<div id="outline-container-org6535432" class="outline-2">
-<h2 id="org6535432">Spatial Discretization Concepts</h2>
-<div class="outline-text-2" id="text-org6535432">
+<div id="outline-container-org95db048" class="outline-2">
+<h2 id="org95db048">Spatial Discretization Concepts</h2>
+<div class="outline-text-2" id="text-org95db048">
 <p>
-<a href="./1.fundamentals.html">\(\leftarrow\) Previous Lecture</a>
+<a href="./1.fundamentals.html">\(\leftarrow\) Previous Lecture</a>, <a href="./3.finite_element.html">Next Lecture \(\rightarrow\)</a>
 </p>
 
 <ul class="org-ul">
@@ -260,7 +260,7 @@ pre.src { font-size: 0.8em; color: white; background: black; padding: 10px; }
 The superscript refers to the association of \(\delta^h\) and \(\mathscr{V}^h\) with a <b>mesh</b>, or <b>discretization</b>, of the domain \(\Omega\), parameterized by a characteristic length scale \(h\).
 </p>
 
-<div id="org3fc81c2" class="figure">
+<div id="orgdca9045" class="figure">
 <p><img src="./2.fig1-discretization.png" alt="2.fig1-discretization.png" width="600px" style="&quot;display: block; margin: auto&quot;" />
 </p>
 </div></li>
@@ -279,9 +279,9 @@ The finite element method : linear static and dynamic finite element analysis / 
 </ul>
 </div>
 </div>
-<div id="outline-container-org54d41d6" class="outline-2">
-<h2 id="org54d41d6">(\(\S1.5\)) (Bubnov-) Galerkin Approximation</h2>
-<div class="outline-text-2" id="text-org54d41d6">
+<div id="outline-container-orgf43c5f8" class="outline-2">
+<h2 id="orgf43c5f8">(\(\S1.5\)) (Bubnov-) Galerkin Approximation</h2>
+<div class="outline-text-2" id="text-orgf43c5f8">
 <p>
 Remember the resctriction on the trial and weight functions, \(u\) and \(w\), at the <b>essential</b> boundaries (\(\mathscr{g}\) type):
 </p>
@@ -321,9 +321,9 @@ Given \(\mathscr{f}\), \(\mathscr{g}\), and \(\mathscr{h}\), as before, find \(u
 </ul>
 </div>
 </div>
-<div id="outline-container-orge41d6f0" class="outline-2">
-<h2 id="orge41d6f0">(\(\S1.6\)) Matrix Equations</h2>
-<div class="outline-text-2" id="text-orge41d6f0">
+<div id="outline-container-org935ac61" class="outline-2">
+<h2 id="org935ac61">(\(\S1.6\)) Matrix Equations</h2>
+<div class="outline-text-2" id="text-org935ac61">
 <p>
 We will show that the (G) form will lead to a coupled system of linear algebraic equations. 
 </p>
@@ -392,9 +392,9 @@ The Galerkin approximation equations can be written in the form
 </ul></li>
 </ul>
 </div>
-<div id="outline-container-org69eb2ed" class="outline-3">
-<h3 id="org69eb2ed">The Matrix Form (M)</h3>
-<div class="outline-text-3" id="text-org69eb2ed">
+<div id="outline-container-org5c61f50" class="outline-3">
+<h3 id="org5c61f50">The Matrix Form (M)</h3>
+<div class="outline-text-3" id="text-org5c61f50">
 <p>
 Given the coefficient matrix \(\boldsymbol{K}\) and vector \(\boldsymbol{F}\), find \(\boldsymbol{d}\) such that
 \[ \boldsymbol{K} \boldsymbol{d} = \boldsymbol{F} \]
@@ -407,11 +407,11 @@ Given the coefficient matrix \(\boldsymbol{K}\) and vector \(\boldsymbol{F}\), f
 </ul>
 </div>
 </div>
-<div id="outline-container-org0990ab1" class="outline-3">
-<h3 id="org0990ab1">Interpolation: a piecewise-linear set of <i>hat</i> functions</h3>
-<div class="outline-text-3" id="text-org0990ab1">
+<div id="outline-container-org7f02d0b" class="outline-3">
+<h3 id="org7f02d0b">Interpolation: a piecewise-linear set of <i>hat</i> functions</h3>
+<div class="outline-text-3" id="text-org7f02d0b">
 
-<div id="orgae23fb0" class="figure">
+<div id="orga7e6b6a" class="figure">
 <p><img src="./2.fig2-shapefunctions.png" alt="2.fig2-shapefunctions.png" width="800px" style="&quot;display: block; margin: auto&quot;" />
 </p>
 </div>
@@ -426,14 +426,14 @@ We take a bar of constant circular cross-section, radius \(r\), and length \(l\)
 </p>
 
 
-<div id="org19c17bf" class="figure">
+<div id="org6afc237" class="figure">
 <p><img src="./2.fig3-barexample.png" alt="2.fig3-barexample.png" width="700px" style="&quot;display: block; margin: auto&quot;" />
 </p>
 </div>
 </div>
-<div id="outline-container-org5b579d9" class="outline-3">
-<h3 id="org5b579d9">Exercise: Bar Formulation</h3>
-<div class="outline-text-3" id="text-org5b579d9">
+<div id="outline-container-org8a425e8" class="outline-3">
+<h3 id="org8a425e8">Exercise: Bar Formulation</h3>
+<div class="outline-text-3" id="text-org8a425e8">
 <ul class="org-ul">
 <li>\[ \frac{d}{dy} (EA \frac{du}{dy}) - \rho g A = 0 \]</li>
 <li>subject to boundary conditions</li>

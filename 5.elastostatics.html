@@ -240,19 +240,19 @@ pre.src { font-size: 0.8em; color: white; background: black; padding: 10px; }
 <h2>Table of Contents</h2>
 <div id="text-table-of-contents" role="doc-toc">
 <ul>
-<li><a href="#org1ca93ec">Classical Linear Elastostatics</a></li>
-<li><a href="#orgbf8117b">(\(\S2.7\)) Strong (\(S\)) and Weak (\(W\)) Forms</a></li>
-<li><a href="#org041f7fc">(\(\S2.8\)) Galerkin Formulation</a></li>
-<li><a href="#orgb3f7d8e">(\(\S2.9\)) Element Arrays (Local Scheme)</a></li>
-<li><a href="#orge250284">Examples</a></li>
+<li><a href="#org7a7ea52">Classical Linear Elastostatics</a></li>
+<li><a href="#org4a85374">(\(\S2.7\)) Strong (\(S\)) and Weak (\(W\)) Forms</a></li>
+<li><a href="#org69e3641">(\(\S2.8\)) Galerkin Formulation</a></li>
+<li><a href="#orga4c72b0">(\(\S2.9\)) Element Arrays (Local Scheme)</a></li>
+<li><a href="#orgac467e6">Examples</a></li>
 </ul>
 </div>
 </div>
-<div id="outline-container-org1ca93ec" class="outline-2">
-<h2 id="org1ca93ec">Classical Linear Elastostatics</h2>
-<div class="outline-text-2" id="text-org1ca93ec">
+<div id="outline-container-org7a7ea52" class="outline-2">
+<h2 id="org7a7ea52">Classical Linear Elastostatics</h2>
+<div class="outline-text-2" id="text-org7a7ea52">
 <p>
-<a href="./4.heat_equation.html">\(\leftarrow\) Previous Lecture</a>
+<a href="./4.heat_equation.html">\(\leftarrow\) Previous Lecture</a>, <a href="./6.elementaryconcepts.html">Next Lecture \(\rightarrow\)</a>
 </p>
 <ul class="org-ul">
 <li>Classical elastostatics is a rich subject in its own right.</li>
@@ -262,9 +262,9 @@ pre.src { font-size: 0.8em; color: white; background: black; padding: 10px; }
 These are also known as the <b><i>strain-displacement equations</i></b>.</li>
 </ul>
 </div>
-<div id="outline-container-org9695f0e" class="outline-3">
-<h3 id="org9695f0e">Generalized Hooke&rsquo;s Law</h3>
-<div class="outline-text-3" id="text-org9695f0e">
+<div id="outline-container-orgaba33e2" class="outline-3">
+<h3 id="orgaba33e2">Generalized Hooke&rsquo;s Law</h3>
+<div class="outline-text-3" id="text-orgaba33e2">
 <ul class="org-ul">
 <li><p>
 The stress tensor is defined in terms of the strain tensor by the <b><i>generalized Hooke&rsquo;s law</i></b>:
@@ -283,9 +283,9 @@ where the \(c_{ijkl}\)&rsquo;s, the <b><i>elastic coefficients</i></b>, are poin
 </ul>
 </div>
 </div>
-<div id="outline-container-org9569843" class="outline-3">
-<h3 id="org9569843">Upgrading from a Scalar to a Vector Solution Variable</h3>
-<div class="outline-text-3" id="text-org9569843">
+<div id="outline-container-org4e6c419" class="outline-3">
+<h3 id="org4e6c419">Upgrading from a Scalar to a Vector Solution Variable</h3>
+<div class="outline-text-3" id="text-org4e6c419">
 <ul class="org-ul">
 <li>The unknown solution variable is a vector, which necessitates the generalization of the boundary conditions <i>per vector component</i>:
 \[ \left. \begin{align*} \Gamma & = \overline{\Gamma_{\mathscr{g}_i} \cup \Gamma_{\mathscr{h}_i}} \\ \varnothing & = \overline{\Gamma_{\mathscr{g}_i} \cap \Gamma_{\mathscr{h}_i}} \end{align*} \right\} \hspace{2em} i=1,\ldots,n_{sd} \]</li>
@@ -294,13 +294,13 @@ where the \(c_{ijkl}\)&rsquo;s, the <b><i>elastic coefficients</i></b>, are poin
 </div>
 </div>
 </div>
-<div id="outline-container-orgbf8117b" class="outline-2">
-<h2 id="orgbf8117b">(\(\S2.7\)) Strong (\(S\)) and Weak (\(W\)) Forms</h2>
-<div class="outline-text-2" id="text-orgbf8117b">
+<div id="outline-container-org4a85374" class="outline-2">
+<h2 id="org4a85374">(\(\S2.7\)) Strong (\(S\)) and Weak (\(W\)) Forms</h2>
+<div class="outline-text-2" id="text-org4a85374">
 </div>
-<div id="outline-container-org37d26c4" class="outline-3">
-<h3 id="org37d26c4">Strong Form</h3>
-<div class="outline-text-3" id="text-org37d26c4">
+<div id="outline-container-org4d4f03d" class="outline-3">
+<h3 id="org4d4f03d">Strong Form</h3>
+<div class="outline-text-3" id="text-org4d4f03d">
 <ul class="org-ul">
 <li><img src="./5.fig3-strongform.png" alt="5.fig3-strongform.png" width="700px" style="&quot;display: block; margin: auto&quot;" /></li>
 <li>The functions \(\mathscr{g}_i\) and \(\mathscr{h}_i\) are called the <b><i>prescribed boundary displacements</i></b> and <b><i>tractions</i></b>, respectively.</li>
@@ -308,9 +308,9 @@ where the \(c_{ijkl}\)&rsquo;s, the <b><i>elastic coefficients</i></b>, are poin
 </ul>
 </div>
 </div>
-<div id="outline-container-orgff822b9" class="outline-3">
-<h3 id="orgff822b9">Weak Form</h3>
-<div class="outline-text-3" id="text-orgff822b9">
+<div id="outline-container-org28a8a39" class="outline-3">
+<h3 id="org28a8a39">Weak Form</h3>
+<div class="outline-text-3" id="text-org28a8a39">
 <ul class="org-ul">
 <li>Let \(\delta_i\) denote the trial solution space and \(\mathscr{V}_i\) the weight space. Each member \(u_i \in \delta_i\) satisfies \(u_i = \mathscr{g}_i\) on \(\Gamma_{\mathscr{g}_i}\), whereas each \(w_i \in \mathscr{V}_i\) satisfies \(w_i=0\) on \(\Gamma_{\mathscr{g}_i}\).</li>
 <li>The weak formulation goes:</li>
@@ -319,9 +319,9 @@ where the \(c_{ijkl}\)&rsquo;s, the <b><i>elastic coefficients</i></b>, are poin
 <li>Note the use of summation symbol in the last term in order to preserve the validity of the indicial expression (in the last term the index \(i\) repeats three times).</li>
 </ul>
 </div>
-<div id="outline-container-org104c22c" class="outline-4">
-<h4 id="org104c22c">Proof</h4>
-<div class="outline-text-4" id="text-org104c22c">
+<div id="outline-container-org1ff7b42" class="outline-4">
+<h4 id="org1ff7b42">Proof</h4>
+<div class="outline-text-4" id="text-org1ff7b42">
 <ul class="org-ul">
 <li><b>Lemma 1.</b> Let \(s_{ij}\) be a nonsymmetric second-rank tensor. Then \(s_{ij} = s_{(ij)} + s_{[ij]}\), where \(s_{(ij)}\) is symmetric (i.e., \(s_{(ij)} = s_{(ji)}\)) and \(s_{[ij]}\) is skew-symmetric (i.e., \(s_{[ij]} = - s_{[ji]}\)).</li>
 <li><b>Lemma 2.</b> Let \(s_{ij}\) be a nonsymmetric tensor and \(t_{ij}\) be a symmetric tensor. Then
@@ -330,15 +330,15 @@ where the \(c_{ijkl}\)&rsquo;s, the <b><i>elastic coefficients</i></b>, are poin
 </ul>
 </div>
 </div>
-<div id="outline-container-orgb7dfa99" class="outline-4">
-<h4 id="orgb7dfa99">Abstract Notation</h4>
-<div class="outline-text-4" id="text-orgb7dfa99">
+<div id="outline-container-orgdf22379" class="outline-4">
+<h4 id="orgdf22379">Abstract Notation</h4>
+<div class="outline-text-4" id="text-orgdf22379">
 <p>
 With the operator definitions given below
 </p>
 
 
-<div id="orgbf71847" class="figure">
+<div id="org1499d2a" class="figure">
 <p><img src="./5.fig6-abstractnotation.png" alt="5.fig6-abstractnotation.png" width="700px" style="&quot;display: block; margin: auto&quot;" />
 </p>
 </div>
@@ -348,24 +348,24 @@ Note the replacement of \(w_{(i,j)} \sigma_{ij} = w_{(i,j)} c_{ijkl} u_{(i,j)}\)
 </p>
 
 
-<div id="orgff8992f" class="figure">
+<div id="org34523ac" class="figure">
 <p><img src="./5.fig7-weakformabstract.png" alt="5.fig7-weakformabstract.png" width="700px" style="&quot;display: block; margin: auto&quot;" />
 </p>
 </div>
 </div>
 </div>
-<div id="outline-container-org8c86eb1" class="outline-4">
-<h4 id="org8c86eb1">Reorganizing Strain Tensor Components into a Strain Vector</h4>
-<div class="outline-text-4" id="text-org8c86eb1">
+<div id="outline-container-orgc71bf28" class="outline-4">
+<h4 id="orgc71bf28">Reorganizing Strain Tensor Components into a Strain Vector</h4>
+<div class="outline-text-4" id="text-orgc71bf28">
 <ul class="org-ul">
 <li>In order to increase the readability and facilitate computer implementation, the symmetric parts of the gradients of the weight and trial functions, i.e. \(w_{(i,j)}\) and \(u_{(i,j)}\), respectively, are recast into vector form, resulting with the definition of the so-called <b><i>strain vector operator</i></b>, \(\boldsymbol{\epsilon}\)</li>
 <li><img src="./5.fig8-reductionvariables.png" alt="5.fig8-reductionvariables.png" width="700px" style="&quot;display: block; margin: auto&quot;" /></li>
 </ul>
 </div>
 </div>
-<div id="outline-container-orgeff6165" class="outline-4">
-<h4 id="orgeff6165">Reduced Elasticity Matrix Variants, \(\boldsymbol{D}\)</h4>
-<div class="outline-text-4" id="text-orgeff6165">
+<div id="outline-container-org8d0c6de" class="outline-4">
+<h4 id="org8d0c6de">Reduced Elasticity Matrix Variants, \(\boldsymbol{D}\)</h4>
+<div class="outline-text-4" id="text-org8d0c6de">
 <ul class="org-ul">
 <li>This reduction of order necessitates a similar reduction of the fourth order elasticity tensor, \(c_{ijkl}\), to a second order tensor, \(D_{IJ}\).</li>
 <li><p>
@@ -384,14 +384,14 @@ Note the replacement of \(w_{(i,j)} \sigma_{ij} = w_{(i,j)} c_{ijkl} u_{(i,j)}\)
 </ul>
 </div>
 </div>
-<div id="outline-container-org6bb4207" class="outline-4">
-<h4 id="org6bb4207">Dimensional Reduction of \(w_{(i,j)}c_{ijkl} u_{(k,l)}\)</h4>
-<div class="outline-text-4" id="text-org6bb4207">
+<div id="outline-container-orgb852ca5" class="outline-4">
+<h4 id="orgb852ca5">Dimensional Reduction of \(w_{(i,j)}c_{ijkl} u_{(k,l)}\)</h4>
+<div class="outline-text-4" id="text-orgb852ca5">
 <p>
 As a result of reorganizing the components of higher order tensors into lower order tensors, 
 </p>
 
-<div id="org9719e67" class="figure">
+<div id="org1fa571e" class="figure">
 <p><img src="./5.fig9-dimensionalreduction.png" alt="5.fig9-dimensionalreduction.png" width="700px" style="&quot;display: block; margin: auto&quot;" />
 </p>
 </div>
@@ -399,18 +399,18 @@ As a result of reorganizing the components of higher order tensors into lower or
 </div>
 </div>
 </div>
-<div id="outline-container-org041f7fc" class="outline-2">
-<h2 id="org041f7fc">(\(\S2.8\)) Galerkin Formulation</h2>
-<div class="outline-text-2" id="text-org041f7fc">
+<div id="outline-container-org69e3641" class="outline-2">
+<h2 id="org69e3641">(\(\S2.8\)) Galerkin Formulation</h2>
+<div class="outline-text-2" id="text-org69e3641">
 
-<div id="org6dad6d9" class="figure">
+<div id="orgd55d56b" class="figure">
 <p><img src="./5.fig10-galerkinform.png" alt="5.fig10-galerkinform.png" width="700px" style="&quot;display: block; margin: auto&quot;" />
 </p>
 </div>
 </div>
-<div id="outline-container-org6d9f5d7" class="outline-3">
-<h3 id="org6d9f5d7">Computer Implementation</h3>
-<div class="outline-text-3" id="text-org6d9f5d7">
+<div id="outline-container-orge44da67" class="outline-3">
+<h3 id="orge44da67">Computer Implementation</h3>
+<div class="outline-text-3" id="text-orge44da67">
 <ul class="org-ul">
 <li>To define the global stiffness and load arrays for a vector-valued problem, it is necessary to introduce the ID array.</li>
 <li>The variable \(n_\mathrm{dof}\), is defined as the number of <b><i>degrees of freedom per node</i></b>, is defined.</li>
@@ -418,9 +418,9 @@ As a result of reorganizing the components of higher order tensors into lower or
 <li>ID has dimensions \(n_\mathrm{dof} \times n_{np}\).</li>
 </ul>
 </div>
-<div id="outline-container-orgd003f11" class="outline-4">
-<h4 id="orgd003f11">Modifying Sets and Introducing Shape Functions</h4>
-<div class="outline-text-4" id="text-orgd003f11">
+<div id="outline-container-org7da6140" class="outline-4">
+<h4 id="org7da6140">Modifying Sets and Introducing Shape Functions</h4>
+<div class="outline-text-4" id="text-org7da6140">
 <ul class="org-ul">
 <li>Recall the set of global node numbers, \(\eta = \{1,2,\ldots,n_{np}\}\).</li>
 <li>Let \(\eta_{\mathscr{g}_i} \in \eta\) be the set of nodes at which \(u_i^h = \mathscr{g}_i\) and let \(\eta - \eta_{\mathscr{g}_i}\) be the complement of \(\eta_{\mathscr{g}_i}\).</li>
@@ -429,22 +429,22 @@ As a result of reorganizing the components of higher order tensors into lower or
 The explicit representations of \(v_i^h\) and \(\mathscr{g}_i^h\), in terms of the shape functions and nodal values are
 </p>
 
-<div id="orgfe008a2" class="figure">
+<div id="org125e023" class="figure">
 <p><img src="./5.fig12-trialfunctions.png" alt="5.fig12-trialfunctions.png" width="700px" style="&quot;display: block; margin: auto&quot;" />
 </p>
 </div></li>
 </ul>
 </div>
 </div>
-<div id="outline-container-orgc6feddd" class="outline-4">
-<h4 id="orgc6feddd">Basis Vectors and Tensor Notation</h4>
-<div class="outline-text-4" id="text-orgc6feddd">
+<div id="outline-container-orgd1624b3" class="outline-4">
+<h4 id="orgd1624b3">Basis Vectors and Tensor Notation</h4>
+<div class="outline-text-4" id="text-orgd1624b3">
 <ul class="org-ul">
 <li><p>
 Let \(\boldsymbol{e}_i\) denote the $i$th Euclidean basis vector for \(\mathbb{R}^{n_{sd}}\) as
 </p>
 
-<div id="org0afd2fc" class="figure">
+<div id="org8a4ce5e" class="figure">
 <p><img src="./5.fig13-basisvectors.png" alt="5.fig13-basisvectors.png" width="700px" style="&quot;display: block; margin: auto&quot;" />
 </p>
 </div></li>
@@ -452,7 +452,7 @@ Let \(\boldsymbol{e}_i\) denote the $i$th Euclidean basis vector for \(\mathbb{R
 The trial and weight functions can now be expressed in their tensor forms 
 </p>
 
-<div id="org01d8c93" class="figure">
+<div id="orgc1ac1f0" class="figure">
 <p><img src="./5.fig14-trialfunctionstensorform.png" alt="5.fig14-trialfunctionstensorform.png" width="700px" style="&quot;display: block; margin: auto&quot;" />
 </p>
 </div></li>
@@ -460,14 +460,14 @@ The trial and weight functions can now be expressed in their tensor forms
 </div>
 </div>
 </div>
-<div id="outline-container-orgce965bb" class="outline-3">
-<h3 id="orgce965bb">Matrix Form (Global Scheme)</h3>
-<div class="outline-text-3" id="text-orgce965bb">
+<div id="outline-container-org1d48cd1" class="outline-3">
+<h3 id="org1d48cd1">Matrix Form (Global Scheme)</h3>
+<div class="outline-text-3" id="text-org1d48cd1">
 <p>
 Introducing the variables in their tensor forms into the Galerkin form in it&rsquo;s abstract notation, we get
 </p>
 
-<div id="orgbabc4dd" class="figure">
+<div id="orgee6e0c5" class="figure">
 <p><img src="./5.fig15-abstractnotationtensorform.png" alt="5.fig15-abstractnotationtensorform.png" width="700px" style="&quot;display: block; margin: auto&quot;" />
 </p>
 </div>
@@ -476,20 +476,20 @@ Introducing the variables in their tensor forms into the Galerkin form in it&rsq
 This is equivalent to the matrix equation
 </p>
 
-<div id="org4f1f309" class="figure">
+<div id="org439c91d" class="figure">
 <p><img src="./5.fig16-matrixformglobalscheme.png" alt="5.fig16-matrixformglobalscheme.png" width="700px" style="&quot;display: block; margin: auto&quot;" />
 </p>
 </div>
 </div>
-<div id="outline-container-orgf1e90a7" class="outline-4">
-<h4 id="orgf1e90a7">Introducing the Strain-Displacement Operator</h4>
-<div class="outline-text-4" id="text-orgf1e90a7">
+<div id="outline-container-org18b337c" class="outline-4">
+<h4 id="org18b337c">Introducing the Strain-Displacement Operator</h4>
+<div class="outline-text-4" id="text-org18b337c">
 <ul class="org-ul">
 <li><p>
 It is customary to express the stiffness components using the strain-displacement operator, \(\boldsymbol{B}\), which is defined for \(n_{sd}=2\) as
 </p>
 
-<div id="orgad38527" class="figure">
+<div id="org64123e6" class="figure">
 <p><img src="./5.fig18-straindisplacement.png" alt="5.fig18-straindisplacement.png" width="700px" style="&quot;display: block; margin: auto&quot;" />
 </p>
 </div></li>
@@ -505,9 +505,9 @@ where \(P = \mathrm{ID}(i,A)\) and \(Q = \mathrm{ID}(j,B)\).
 </div>
 </div>
 </div>
-<div id="outline-container-orgb3f7d8e" class="outline-2">
-<h2 id="orgb3f7d8e">(\(\S2.9\)) Element Arrays (Local Scheme)</h2>
-<div class="outline-text-2" id="text-orgb3f7d8e">
+<div id="outline-container-orga4c72b0" class="outline-2">
+<h2 id="orga4c72b0">(\(\S2.9\)) Element Arrays (Local Scheme)</h2>
+<div class="outline-text-2" id="text-orga4c72b0">
 <ul class="org-ul">
 <li>In defining \(\boldsymbol{k}^e\) and \(\boldsymbol{f}^e\), we introduce a number of additional programming parameters for convenience:
 <ul class="org-ul">
@@ -518,15 +518,15 @@ where \(P = \mathrm{ID}(i,A)\) and \(Q = \mathrm{ID}(j,B)\).
 <li><img src="./5.fig20-2delementlocalscheme.png" alt="5.fig20-2delementlocalscheme.png" width="700px" style="&quot;display: block; margin: auto&quot;" /></li>
 </ul>
 </div>
-<div id="outline-container-org971478b" class="outline-3">
-<h3 id="org971478b">Nodal Submatrices</h3>
-<div class="outline-text-3" id="text-org971478b">
+<div id="outline-container-org2672bb2" class="outline-3">
+<h3 id="org2672bb2">Nodal Submatrices</h3>
+<div class="outline-text-3" id="text-org2672bb2">
 <ul class="org-ul">
 <li><p>
 The <b><i>nodal submatrix</i></b> is defined for programming purposes as
 </p>
 
-<div id="orgff88c3e" class="figure">
+<div id="org2d1e0a2" class="figure">
 <p><img src="./5.fig22-nodalsubmatrix.png" alt="5.fig22-nodalsubmatrix.png" width="700px" style="&quot;display: block; margin: auto&quot;" />
 </p>
 </div></li>
@@ -538,16 +538,16 @@ The <b><i>nodal submatrix</i></b> is defined for programming purposes as
 For example, for \(n_{sd} = 2\), four-noded element
 </p>
 
-<div id="org9666332" class="figure">
+<div id="org7f998fa" class="figure">
 <p><img src="./5.fig23-fournodedstiffness.png" alt="5.fig23-fournodedstiffness.png" width="700px" style="&quot;display: block; margin: auto&quot;" />
 </p>
 </div></li>
 </ul>
 </div>
 </div>
-<div id="outline-container-org78db1f7" class="outline-3">
-<h3 id="org78db1f7">Element Calculations</h3>
-<div class="outline-text-3" id="text-org78db1f7">
+<div id="outline-container-orga29e022" class="outline-3">
+<h3 id="orga29e022">Element Calculations</h3>
+<div class="outline-text-3" id="text-orga29e022">
 <ul class="org-ul">
 <li>Let \(n_{sd} = 2\).  The displacement at node \(a\) in element \(e\) is
 \[ \boldsymbol{d}_a^e = \begin{Bmatrix} d_{1a}^e \\ d_{2a}^e \end{Bmatrix} \]
@@ -558,40 +558,40 @@ where \(d_{ia}^e = u_i^h(x_a^e)\)</li>
 </div>
 </div>
 </div>
-<div id="outline-container-orge250284" class="outline-2">
-<h2 id="orge250284">Examples</h2>
-<div class="outline-text-2" id="text-orge250284">
+<div id="outline-container-orgac467e6" class="outline-2">
+<h2 id="orgac467e6">Examples</h2>
+<div class="outline-text-2" id="text-orgac467e6">
 </div>
-<div id="outline-container-orgab03956" class="outline-3">
-<h3 id="orgab03956">2-D Mesh</h3>
-<div class="outline-text-3" id="text-orgab03956">
+<div id="outline-container-orgc2151d2" class="outline-3">
+<h3 id="orgc2151d2">2-D Mesh</h3>
+<div class="outline-text-3" id="text-orgc2151d2">
 <p>
 Study the essential B.C.&rsquo;s in the below mesh of four-node rectangular elements below
 </p>
 
-<div id="org30133a4" class="figure">
+<div id="orgf65f971" class="figure">
 <p><img src="./5.fig21-2dmeshwessentialbcs.png" alt="5.fig21-2dmeshwessentialbcs.png" width="700px" style="&quot;display: block; margin: auto&quot;" />
 </p>
 </div>
 
 
-<div id="orge1b36b7" class="figure">
+<div id="org1083767" class="figure">
 <p><img src="./5.fig24-2dmesharrays.png" alt="5.fig24-2dmesharrays.png" width="700px" style="&quot;display: block; margin: auto&quot;" />
 </p>
 </div>
 </div>
 </div>
-<div id="outline-container-org412fa27" class="outline-3">
-<h3 id="org412fa27">Four-noded Element</h3>
-<div class="outline-text-3" id="text-org412fa27">
+<div id="outline-container-orgfc9dc6a" class="outline-3">
+<h3 id="orgfc9dc6a">Four-noded Element</h3>
+<div class="outline-text-3" id="text-orgfc9dc6a">
 
-<div id="org64bf242" class="figure">
+<div id="org12d0dff" class="figure">
 <p><img src="./5.fig25-Q4addressing.png" alt="5.fig25-Q4addressing.png" width="700px" style="&quot;display: block; margin: auto&quot;" />
 </p>
 </div>
 
 
-<div id="orge56d188" class="figure">
+<div id="org2faa799" class="figure">
 <p><img src="./5.fig26-Q4map.png" alt="5.fig26-Q4map.png" width="700px" style="&quot;display: block; margin: auto&quot;" />
 </p>
 </div>

@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<title><a href="https://yeditepe-me477.github.io/2026-Fall/7.parabolic.html">Formulation of Parabolic Problems</a></title>
+<meta name="author" content="Fethi Okyar"/>
+<meta name="description" content="Mathematical Language used in Continuum Mechanics and thus in modern Finite Element Method"/>
+<style type="text/css">
+.underline { text-decoration: underline; }
+</style>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js/dist/reveal.css"/>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js/dist/theme/simple.css" id="theme"/>
+
+<link rel="stylesheet" href="./style.css"/>
+<script>MathJax = { tex: { tags: 'ams' } };</script>
+<style>
+pre.src { font-size: 0.8em; color: white; background: black; padding: 10px; }
+</style>
+</head>
+<body>
+<div class="reveal">
+<div class="slides">
+<section id="sec-title-slide">
+<h2><a href="https://yeditepe-me477.github.io/2026-Fall/7.parabolic.html">Formulation of Parabolic Problems</a></h2> <h3>Finite Element Method, ME 477</h3> <h4>2026 Fall</h4>
+</section>
+<section id="table-of-contents-section">
+<div id="table-of-contents" role="doc-toc">
+<h2>Table of Contents</h2>
+<div id="text-table-of-contents" role="doc-toc">
+<ul>
+<li><a href="#/slide-org4ebcf96">What Remains Ahead?</a></li>
+<li><a href="#/slide-orgb600ee6">(\(\S7.1\)) Parabolic Case: Heat Equation</a></li>
+<li><a href="#/slide-orgc954582">Algorithms for Solving Parabolic Problems</a></li>
+</ul>
+</div>
+</div>
+</section>
+<section>
+<section id="slide-org4ebcf96">
+<h2 id="org4ebcf96">What Remains Ahead?</h2>
+<p>
+<a href="./6.elementaryconcepts.html">\(\leftarrow\) Previous Lecture</a>, Next Lecture \(\rightarrow\)
+</p>
+<ul>
+<li class="fragment appear">So far, we have dealt with <b><i>elliptic</i></b> partial differential equations (the strong form) of the <i>heat conduction</i> as well as <i>elastostatic</i> type problems</li>
+<li class="fragment appear">There was no time involved in these problems.</li>
+<li class="fragment appear">When time gets involved in the heat equation it becomes a <i>transient</i> solution and the problem type changes to <b><i>parabolic</i></b>. This will be the topic in the remaining part of this lecture.</li>
+<li class="fragment appear">Similarly, elastodynamic problems involve time, and they fall under the <b><i>hyperbolic</i></b> problem type. This will be taken in the next lecture.</li>
+<li class="fragment appear">Finally, it is of much interest in mechanics to perform an eigenvalue analsis of  <b><i>elliptic</i></b> type boundary-value problems. This will be topic of our final lecture in this course.</li>
+
+</ul>
+</section>
+</section>
+<section>
+<section id="slide-orgb600ee6">
+<h2 id="orgb600ee6">(\(\S7.1\)) Parabolic Case: Heat Equation</h2>
+<ul>
+<li class="fragment appear">The heat equation is the prototypical &ldquo;parabolic&rdquo; partial differential equation of mathematical physics.</li>
+<li class="fragment appear">While the heat conduction of Ch.2 was restricted to &ldquo;steady&rdquo; heat conduction, it will be generalized here to a time dependent, &ldquo;transient&rdquo; heat conduction process.</li>
+<li class="fragment appear"><p>
+Here the data is viewed as a function of time, \(t\) as well as space, for example, the heat source term \(\mathscr{f}\) is written as
+\[ \mathscr{f}:\Omega\,\times\,]0,T[\,\to\mathbb{R} \]
+which means \(\mathscr{f}\) is a function of \(\boldsymbol{x}\in\Omega\) and \(t\in\,]0,T[\). Similarly the boundary data is also time-dependent:
+</p>
+<div>
+\begin{align}
+\mathscr{g}:\Gamma_g\,\times\,]0,T[\,\to\mathbb{R} \\
+\mathscr{h}:\Gamma_h\,\times\,]0,T[\,\to\mathbb{R} 
+\end{align}
+
+</div></li>
+<li class="fragment appear">Note that \(\Gamma_g\) and \(\Gamma_h\) are assumed <i>not</i> to vary with time.</li>
+
+</ul>
+</section>
+<section id="slide-org282be15">
+<h3 id="org282be15">Initial Boundary Value Problems</h3>
+<ul>
+<li class="fragment appear">By way of introducing time, \(t\) into our problem, it will be called an <i>initial</i> boundary value problem, which indicates that an <i>initialization</i> needs to be performed at the start of time, \(T=0\).</li>
+<li class="fragment appear">The <b><i>initial condition</i></b> on temperature is denoted by
+\[ u_0:\Omega\to\mathbb{R} \]</li>
+<li class="fragment appear">Two other material properties come into play: The <b><i>density</i></b>, \(\rho\), and <b><i>capacity</i></b>, \(c\); both are assumed positive functions of \(\boldsymbol{x}\in\Omega\).</li>
+<li class="fragment appear">Now the strong form may be set up next.</li>
+
+</ul>
+</section>
+<section id="slide-orgfecf430">
+<h3 id="orgfecf430">The Strong Form</h3>
+
+<div id="org4e6d3c9" class="figure">
+<p><img src="./7.fig1-strongform.png" alt="7.fig1-strongform.png" />
+</p>
+</div>
+</section>
+<section id="slide-orgec6a48a">
+<h4 id="orgec6a48a">Conversion to the Weak Form</h4>
+<ul>
+<li class="fragment appear">Let \(\mathcal{V}\) denote the usual space of weighting (test) functions satisfying zero-temperature (\(\mathscr{g}\) type/essential) boundary conditions.</li>
+<li class="fragment appear">Note that functions in \(\mathcal{V}\) <i>do not</i> depend on time in any way.</li>
+<li class="fragment appear">Let \(\mathcal{\delta}\) denote the usual space of trial solutions where
+\[ \mathcal\delta = \left\{ \boldsymbol{u}(\cdot,t) | \boldsymbol{u}(\boldsymbol{x},t) = \mathscr{g}(\boldsymbol{x},t),\, \boldsymbol{x} \in \Gamma_g,\, \boldsymbol{u}(\cdot,t) in H^1(\Omega) \right\} \]</li>
+
+</ul>
+</section>
+<section id="slide-orgd83ffb6">
+<h3 id="orgd83ffb6">The Weak Form</h3>
+<p>
+<img src="./7.fig2-weakform.png" alt="7.fig2-weakform.png" />
+Remarks:
+</p>
+<ul>
+<li class="fragment appear">In the weak formulation \(\boldsymbol{x}\) is suppressed as an argument of \(\boldsymbol{u}\). Thus \(u(0)\) represents the funcion \(\boldsymbol{u}\) of \(\boldsymbol{x}\) at time 0 [i.e., \(u(0) = u(\cdot,0)\)].</li>
+<li class="fragment appear">The superposed dot is used to denote time differentiation.</li>
+<li class="fragment appear">Equation (7.1.11) is the weak formulation of the heat equation (7.1.5). and the heat-conduction boundary condition (7.1.7).</li>
+<li class="fragment appear">(7.1.12) is the weak form of the initial condition (7.1.8).</li>
+
+</ul>
+</section>
+<section id="slide-orgca100f0">
+<h4 id="orgca100f0">Conversion to the Galerkin Form</h4>
+<ul>
+<li class="fragment appear">To develop the analogous Galerkin formulation, we proceed as in \(\S2.4\).</li>
+<li class="fragment appear">The approximate weighting function space, \(\mathcal{V}^h\), is identical to before.</li>
+<li class="fragment appear">Functions \(u^h\in\mathcal\delta^h\) are built up in the usual way
+\[ u^h = v^h + \mathscr{g}^h \]
+where \(v^h(t) \in \mathcal{V}^h\) (i.e., for each fixed \(t\), \(v^h(\cdot,t)\) is a function in \(\mathscr{V}^h\)) and \(\mathscr{g}\) enables satisfaction of the temperature boundary condition.</li>
+
+</ul>
+</section>
+<section id="slide-org3e5685c">
+<h3 id="org3e5685c">The Galerkin Form</h3>
+
+<div id="org1942cf0" class="figure">
+<p><img src="./7.fig3-galerkinform.png" alt="7.fig3-galerkinform.png" />
+</p>
+</div>
+</section>
+<section id="slide-org7abe9bc">
+<h4 id="org7abe9bc">Conversion to Matrix Form</h4>
+<ul>
+<li class="fragment appear">The matrxi equations require representations of \(v^h\) and \(\mathscr{g}^h\) in terms of basis functions.</li>
+<li class="fragment appear"><p>
+These are given by
+</p>
+<div>
+\begin{align}
+v^h(\boldsymbol{x},t) = \sum_{A\in\eta-\eta_g} N_A(\boldsymbol{x})\,d_A(t) \\
+\mathscr{g}^h(\boldsymbol{x},t) = \sum_{A\in\eta_g} N_A(\boldsymbol{x})\, \mathscr{g}_A(t)
+\end{align}
+
+</div></li>
+<li class="fragment appear">Note that the time dependence is carried by the nodal values (i.e., the \(d_A\) and \(\mathscr{g}_A\) terms).</li>
+<li class="fragment appear">The shape functions are identical to those used previously, and they are <i>not</i> time-dependent.</li>
+
+</ul>
+</section>
+<section id="slide-org2de8b57">
+<h3 id="org2de8b57">The Matrix Form</h3>
+
+<div id="orge4e300e" class="figure">
+<p><img src="./7.fig4-matrixform.png" alt="7.fig4-matrixform.png" />
+</p>
+</div>
+</section>
+<section id="slide-org015e32c">
+<h4 id="org015e32c">Remarks</h4>
+
+<div id="org7168433" class="figure">
+<p><img src="./7.fig5-remarks.png" alt="7.fig5-remarks.png" />
+</p>
+</div>
+</section>
+</section>
+<section>
+<section id="slide-orgc954582">
+<h2 id="orgc954582">Algorithms for Solving Parabolic Problems</h2>
+<div class="outline-text-2" id="text-orgc954582">
+</div>
+</section>
+<section id="slide-org842f80a">
+<h3 id="org842f80a">(\(\S8.1\)) The One-Step Algorithm</h3>
+</section>
+</section>
+</div>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/reveal.js/dist/reveal.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/reveal.js/plugin/notes/notes.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/reveal.js/plugin/math/math.js"></script>
+<script>
+// Full list of configuration options available here:
+// https://github.com/hakimel/reveal.js#configuration
+Reveal.initialize({
+
+controls: true,
+progress: true,
+history: false,
+center: true,
+slideNumber: 'c',
+rollingLinks: false,
+keyboard: true,
+mouseWheel: false,
+fragmentInURL: false,
+hashOneBasedIndex: false,
+pdfSeparateFragments: true,
+overview: true,
+
+transition: 'convex',
+transitionSpeed: 'default',
+
+// Plugins with reveal.js 4.x and later
+plugins: [ RevealNotes, RevealMath ],
+
+// Optional libraries used to extend reveal.js
+dependencies: [
+]
+
+});
+</script>
+</body>
+</html>

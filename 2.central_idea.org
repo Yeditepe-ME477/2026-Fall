@@ -15,7 +15,7 @@
 #+HTML_HEAD_EXTRA: </style>
 
 * Spatial Discretization Concepts
-[[./1.fundamentals.html][$\leftarrow$ Previous Lecture]]
+[[./1.fundamentals.html][$\leftarrow$ Previous Lecture]], [[./3.finite_element.html][Next Lecture $\rightarrow$]]
 
 #+ATTR_REVEAL: :frag (appear)
 - We construct finite-dimensional approximations of function spaces $\delta$ and $\mathscr{V}$, denoted as $\delta^h$ and $\mathscr{V}^h$, respectively.

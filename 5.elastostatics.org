@@ -17,7 +17,7 @@
 #+REVEAL_HEAD_PREAMBLE: <script>MathJax = { tex: { tags: 'ams' } };</script>
 
 * Classical Linear Elastostatics
-[[./4.heat_equation.html][$\leftarrow$ Previous Lecture]]
+[[./4.heat_equation.html][$\leftarrow$ Previous Lecture]], [[./6.elementaryconcepts.html][Next Lecture $\rightarrow$]]
 #+ATTR_REVEAL: :frag (appear)
 - Classical elastostatics is a rich subject in its own right.
 - 

@@ -17,7 +17,7 @@
 #+REVEAL_HEAD_PREAMBLE: <script>MathJax = { tex: { tags: 'ams' } };</script>
 
 * ($\S1.8$) Space of Piecewise Linear Functions
-[[./2.central_idea.html][$\leftarrow$ Previous Lecture]]
+[[./2.central_idea.html][$\leftarrow$ Previous Lecture]], [[./4.heat_equation.html][Next Lecture $\rightarrow$]]
 #+ATTR_REVEAL: :frag (appear)
 - The bar example of the preceeding section employed so-called piecewise linear functions $N_A(x)$. Spaces $\mathscr{V}^h$ and $\delta^h$ that are composed of such functions are called /piecewise linear finite element spaces/. 
 - A general case in which $\mathscr{V}^h$ is $n$ dimensional, we partition the domain $[0,1]$ into $n$ nonoverlapping subintervals. The typical subinterval is denoted by $[x_A,x_{A+1}]$, where $x_A < x_{A+1}$ and $A=1,2,\ldots,n$. 

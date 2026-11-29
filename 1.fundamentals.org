@@ -15,6 +15,7 @@
 #+HTML_HEAD_EXTRA: </style>
 
 * ($\S1.1$) A Simple 1-D Boundary-Value Problem
+[[./2.central_idea.html][Next Lecture $\rightarrow$]]
 #+ATTR_REVEAL: :frag (appear appear appear ...)
 - A boundary-value problem consists of a (linear only, for our purposes and scope) partial differential equation, subject to a dual set of initial and final boundary conditions. The solution of the dependent variable at the final state is sought.
 - \[ u_{,xx} + \mathscr{f} = 0\]

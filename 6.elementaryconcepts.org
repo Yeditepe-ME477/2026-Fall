@@ -17,7 +17,7 @@
 #+REVEAL_HEAD_PREAMBLE: <script>MathJax = { tex: { tags: 'ams' } };</script>
 
 * ($\S3.1$) Preliminary Concepts
-[[./5.elastostatics.html][$\leftarrow$ Previous Lecture]]
+[[./5.elastostatics.html][$\leftarrow$ Previous Lecture]], [[./7.parabolic.html][Next Lecture $\rightarrow$]]
 ** Basic convergence requirements
 :PROPERTIES:
 :REVEAL_BACKGROUND: ./6.fig1-c0continuity.png
@@ -216,6 +216,9 @@ Gaussian rules for integrals in several dimensions are constructed by employing 
 It is frequently preferable to tabulate multidimensional rules in terms of a single index so that we would have
 [[./6.fig23-gauss2drule1sum.png]]
 * ($\S3.9$) Shape Function Subroutines
+:PROPERTIES:
+:CUSTOM_ID: shape_subroutines
+:END:
 #+ATTR_REVEAL: :frag (appear)
 - Calculation of shape functions and their derivatives are needed at the element level. Consider the case $n_{sd}=2$ for simplicity. The derivatives of $N_a$ with respect to $x$ and $y$ may be evaluated with the ais of the chain rule.
   \begin{align}

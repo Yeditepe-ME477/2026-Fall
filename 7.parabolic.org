@@ -1,0 +1,86 @@
+#+TITLE:  [[https://yeditepe-me477.github.io/2026-Fall/7.parabolic.html][Formulation of Parabolic Problems]]
+#+AUTHOR: Fethi Okyar
+#+DATE: 2026 Fall
+#+SUBTITLE: Finite Element Method, ME 477
+#+DESCRIPTION: Mathematical Language used in Continuum Mechanics and thus in modern Finite Element Method
+#+STARTUP: overview
+#+REVEAL_THEME: simple
+#+REVEAL_INIT_OPTIONS: slideNumber:"c/t", width:1920, height:1080
+#+REVEAL_TITLE_SLIDE: <h2>%t</h2> <h3>%s</h3> <h4>%d</h4>
+#+OPTIONS: timestamp:nil toc:1 num:nil
+#+REVEAL_EXTRA_CSS: ./style.css
+#+REVEAL_ROOT: https://cdn.jsdelivr.net/npm/reveal.js
+#+REVEAL_PLUGINS: (notes math)
+#+HTML_HEAD_EXTRA: <style>
+#+HTML_HEAD_EXTRA: pre.src { font-size: 0.8em; color: white; background: black; padding: 10px; }
+#+HTML_HEAD_EXTRA: </style>
+#+REVEAL_HEAD_PREAMBLE: <script>MathJax = { tex: { tags: 'ams' } };</script>
+
+* What Remains Ahead?
+[[./6.elementaryconcepts.html][$\leftarrow$ Previous Lecture]], Next Lecture $\rightarrow$
+#+ATTR_REVEAL: :frag (appear)
+- So far, we have dealt with */elliptic/* partial differential equations (the strong form) of the /heat conduction/ as well as /elastostatic/ type problems
+- There was no time involved in these problems.
+- When time gets involved in the heat equation it becomes a /transient/ solution and the problem type changes to */parabolic/*. This will be the topic in the remaining part of this lecture.
+- Similarly, elastodynamic problems involve time, and they fall under the */hyperbolic/* problem type. This will be taken in the next lecture.
+- Finally, it is of much interest in mechanics to perform an eigenvalue analsis of  */elliptic/* type boundary-value problems. This will be topic of our final lecture in this course.
+* ($\S7.1$) Parabolic Case: Heat Equation
+#+ATTR_REVEAL: :frag (appear)
+- The heat equation is the prototypical "parabolic" partial differential equation of mathematical physics.
+- While the heat conduction of Ch.2 was restricted to "steady" heat conduction, it will be generalized here to a time dependent, "transient" heat conduction process.
+- Here the data is viewed as a function of time, $t$ as well as space, for example, the heat source term $\mathscr{f}$ is written as
+  \[ \mathscr{f}:\Omega\,\times\,]0,T[\,\to\mathbb{R} \]
+  which means $\mathscr{f}$ is a function of $\boldsymbol{x}\in\Omega$ and $t\in\,]0,T[$. Similarly the boundary data is also time-dependent:
+  \begin{align}
+  \mathscr{g}:\Gamma_g\,\times\,]0,T[\,\to\mathbb{R} \\
+  \mathscr{h}:\Gamma_h\,\times\,]0,T[\,\to\mathbb{R} 
+  \end{align}
+- Note that $\Gamma_g$ and $\Gamma_h$ are assumed /not/ to vary with time.
+** Initial Boundary Value Problems
+#+ATTR_REVEAL: :frag (appear)
+- By way of introducing time, $t$ into our problem, it will be called an /initial/ boundary value problem, which indicates that an /initialization/ needs to be performed at the start of time, $T=0$.
+- The */initial condition/* on temperature is denoted by
+  \[ u_0:\Omega\to\mathbb{R} \]
+- Two other material properties come into play: The */density/*, $\rho$, and */capacity/*, $c$; both are assumed positive functions of $\boldsymbol{x}\in\Omega$.
+- Now the strong form may be set up next.
+** The Strong Form
+[[./7.fig1-strongform.png]]
+*** Conversion to the Weak Form
+#+ATTR_REVEAL: :frag (appear)
+- Let $\mathcal{V}$ denote the usual space of weighting (test) functions satisfying zero-temperature ($\mathscr{g}$ type/essential) boundary conditions.
+- Note that functions in $\mathcal{V}$ /do not/ depend on time in any way.
+- Let $\mathcal{\delta}$ denote the usual space of trial solutions where
+  \[ \mathcal\delta = \left\{ \boldsymbol{u}(\cdot,t) | \boldsymbol{u}(\boldsymbol{x},t) = \mathscr{g}(\boldsymbol{x},t),\, \boldsymbol{x} \in \Gamma_g,\, \boldsymbol{u}(\cdot,t) in H^1(\Omega) \right\} \]
+** The Weak Form
+[[./7.fig2-weakform.png]]
+Remarks:
+#+ATTR_REVEAL: :frag (appear)
+- In the weak formulation $\boldsymbol{x}$ is suppressed as an argument of $\boldsymbol{u}$. Thus $u(0)$ represents the funcion $\boldsymbol{u}$ of $\boldsymbol{x}$ at time 0 [i.e., $u(0) = u(\cdot,0)$].
+- The superposed dot is used to denote time differentiation.
+- Equation (7.1.11) is the weak formulation of the heat equation (7.1.5). and the heat-conduction boundary condition (7.1.7).
+- (7.1.12) is the weak form of the initial condition (7.1.8).
+*** Conversion to the Galerkin Form
+#+ATTR_REVEAL: :frag (appear)
+- To develop the analogous Galerkin formulation, we proceed as in $\S2.4$.
+- The approximate weighting function space, $\mathcal{V}^h$, is identical to before.
+- Functions $u^h\in\mathcal\delta^h$ are built up in the usual way
+  \[ u^h = v^h + \mathscr{g}^h \]
+  where $v^h(t) \in \mathcal{V}^h$ (i.e., for each fixed $t$, $v^h(\cdot,t)$ is a function in $\mathscr{V}^h$) and $\mathscr{g}$ enables satisfaction of the temperature boundary condition.
+** The Galerkin Form
+[[./7.fig3-galerkinform.png]]
+*** Conversion to Matrix Form
+#+ATTR_REVEAL: :frag (appear)
+- The matrxi equations require representations of $v^h$ and $\mathscr{g}^h$ in terms of basis functions.
+- These are given by
+  \begin{align}
+  v^h(\boldsymbol{x},t) = \sum_{A\in\eta-\eta_g} N_A(\boldsymbol{x})\,d_A(t) \\
+  \mathscr{g}^h(\boldsymbol{x},t) = \sum_{A\in\eta_g} N_A(\boldsymbol{x})\, \mathscr{g}_A(t)
+  \end{align}
+- Note that the time dependence is carried by the nodal values (i.e., the $d_A$ and $\mathscr{g}_A$ terms).
+- The shape functions are identical to those used previously, and they are /not/ time-dependent.
+** The Matrix Form
+[[./7.fig4-matrixform.png]]
+*** Remarks
+[[./7.fig5-remarks.png]]
+* Algorithms for Solving Parabolic Problems
+** ($\S8.1$) The One-Step Algorithm
