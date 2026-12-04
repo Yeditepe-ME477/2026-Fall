@@ -50,7 +50,7 @@
 - Let $\mathcal{V}$ denote the usual space of weighting (test) functions satisfying zero-temperature ($\mathscr{g}$ type/essential) boundary conditions.
 - Note that functions in $\mathcal{V}$ /do not/ depend on time in any way.
 - Let $\mathcal{\delta}$ denote the usual space of trial solutions where
-  \[ \mathcal\delta = \left\{ \boldsymbol{u}(\cdot,t) | \boldsymbol{u}(\boldsymbol{x},t) = \mathscr{g}(\boldsymbol{x},t),\, \boldsymbol{x} \in \Gamma_g,\, \boldsymbol{u}(\cdot,t) in H^1(\Omega) \right\} \]
+  \[ \mathcal\delta = \left\{ \boldsymbol{u}(\cdot,t) | \boldsymbol{u}(\boldsymbol{x},t) = \mathscr{g}(\boldsymbol{x},t),\, \boldsymbol{x} \in \Gamma_g,\, \boldsymbol{u}(\cdot,t) \in H^1(\Omega) \right\} \]
 ** The Weak Form
 [[./7.fig2-weakform.png]]
 Remarks:

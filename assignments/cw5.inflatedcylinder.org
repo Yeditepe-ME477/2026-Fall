@@ -1,0 +1,35 @@
+#+TITLE:  Classwork 5: Toy Inflated Cylinder
+#+AUTHOR: Fethi Okyar
+#+DATE: 2026 Fall
+#+SUBTITLE: Finite Element Method, ME 477
+#+DESCRIPTION: Mathematical Language used in Continuum Mechanics and thus in modern Finite Element Method
+#+STARTUP: overview
+#+REVEAL_THEME: simple
+#+REVEAL_INIT_OPTIONS: slideNumber:"c/t", width:1920, height:1080
+#+REVEAL_TITLE_SLIDE: <h2>%t</h2> <h3>%s</h3> <h4>%d</h4>
+#+OPTIONS: timestamp:nil toc:nil num:nil
+#+REVEAL_EXTRA_CSS: ../style.css
+#+REVEAL_ROOT: https://cdn.jsdelivr.net/npm/reveal.js
+#+HTML_HEAD_EXTRA: <style>
+#+HTML_HEAD_EXTRA: pre.src { font-size: 0.8em; color: white; background: black; padding: 10px; }
+#+HTML_HEAD_EXTRA: </style>
+
+This classwork sheet consists of  two parts. Only Part 1 will be graded in class (2 points). DLEARN can be downloaded and installed again from: https://github.com/Yeditepe-ME477/fem_hughes.git
+* Part 1: Create a Toy Inflated Cylinder
+- We investigate the inflation of a circular cylinder of length, $L$, radius $R$, and thickness, $T$, subjected to an internal pressure, $p$. The cylinder length is held fixed with wall attachments at both ends (left and right edges). Assume the cylinder edges on both sides are free to expand in the radial direction.
+- A finite element model to predict the change in radius and thickness, as well as the stress and strain distribution is required.
+- What is the simplest model that can be used to achieve this?
+#+ATTR_REVEAL: :frag (appear)  
+- Consider using two-dimensional axisymmetric element to model the cross-section of the cylinder wall as a simple rectangle at a distance $R$ from the longitudinal axis.
+- What is the accuracy of predictions of displacement, reaction, stress and strain using a /single/ element?
+- Call chatGPT to work out an input file for DLEARN
+- How does the result change when the radial expansion condition at both ends is changed such that one of the edges is restrained from moving in the radial direction?
+
+* Part 2: Repeat the Problem in CalculiX
+Use two alternative ways to solve the same problem in CalculiX
+1. Use the axisymmetric modeling approch used in the above step
+2. Use a three-dimensional model (or a part of it using symmetry consideration) made of shell elements
+   - consider meshing the mid-surface layer of the cylinder with *shell* elements.
+   - consider the half- and quarter-symmetry portions of the model, what are the boundary conditions required
+
+
