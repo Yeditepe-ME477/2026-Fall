@@ -20,7 +20,7 @@
 [[./6.elementaryconcepts.html][$\leftarrow$ Previous Lecture]], Next Lecture $\rightarrow$
 #+ATTR_REVEAL: :frag (appear)
 - So far, we have dealt with */elliptic/* partial differential equations (the strong form) of the /heat conduction/ as well as /elastostatic/ type problems
-- There was no time involved in these problems.
+- There was no /time/ involved in these problems.
 - When time gets involved in the heat equation it becomes a /transient/ solution and the problem type changes to */parabolic/*. This will be the topic in the remaining part of this lecture.
 - Similarly, elastodynamic problems involve time, and they fall under the */hyperbolic/* problem type. This will be taken in the next lecture.
 - Finally, it is of much interest in mechanics to perform an eigenvalue analsis of  */elliptic/* type boundary-value problems. This will be topic of our final lecture in this course.
@@ -70,7 +70,7 @@ Remarks:
 [[./7.fig3-galerkinform.png]]
 *** Conversion to Matrix Form
 #+ATTR_REVEAL: :frag (appear)
-- The matrxi equations require representations of $v^h$ and $\mathscr{g}^h$ in terms of basis functions.
+- The matrix equations require representations of $v^h$ and $\mathscr{g}^h$ in terms of basis functions.
 - These are given by
   \begin{align}
   v^h(\boldsymbol{x},t) = \sum_{A\in\eta-\eta_g} N_A(\boldsymbol{x})\,d_A(t) \\
@@ -83,4 +83,12 @@ Remarks:
 *** Remarks
 [[./7.fig5-remarks.png]]
 * Algorithms for Solving Parabolic Problems
-** ($\S8.1$) The One-Step Algorithm
+** ($\S8.1$) The One-Step Algorithm for the Semidiscrete Heat Equation
+[[./7.fig6-p459.png]]
+*** General Trapeziodal Family of Methods
+[[./7.fig7-p460top.png]]
+*** Implentation 1: v-form
+[[./7.fig8-p460bot.png]]
+Observe that the terms on the right-hand side of (8.1.9) are known. Once $v_{n+1}$ is determined, (8.1.8) serves to define $\boldsymbol{d}_{n+1}$ and so on.
+*** Remarks
+[[./7.fig9-p461top.png]]

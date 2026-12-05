@@ -1,0 +1,38 @@
+#+TITLE:  Homework 5: Toy Inflated Cylinder
+#+AUTHOR: Fethi Okyar
+#+DATE: 2026 Fall
+#+SUBTITLE: Finite Element Method, ME 477
+#+DESCRIPTION: Mathematical Language used in Continuum Mechanics and thus in modern Finite Element Method
+#+STARTUP: overview
+#+REVEAL_THEME: simple
+#+REVEAL_INIT_OPTIONS: slideNumber:"c/t", width:1920, height:1080
+#+REVEAL_TITLE_SLIDE: <h2>%t</h2> <h3>%s</h3> <h4>%d</h4>
+#+OPTIONS: timestamp:nil toc:nil num:nil
+#+REVEAL_EXTRA_CSS: ../style.css
+#+REVEAL_ROOT: https://cdn.jsdelivr.net/npm/reveal.js
+#+HTML_HEAD_EXTRA: <style>
+#+HTML_HEAD_EXTRA: pre.src { font-size: 0.8em; color: white; background: black; padding: 10px; }
+#+HTML_HEAD_EXTRA: </style>
+
+This homework consists of several questions. The homework is worth 14 points.
+* Model 1
+- We investigate the inflation of a circular cylinder of length, $L$, radius $R$, and thickness, $T$, subjected to an internal pressure, $p$. The cylinder length is held fixed with wall attachments at both ends (left and right edges). Assume the cylinder edges on both sides are free to expand in the radial direction.
+- A finite element model to predict the change in radius and thickness, as well as the stress and strain distribution is required.
+- You are free to use one of the open-source finite element programs used in this course, DLEARN or CalculiX.
+- In your homework file, provide necessary explanations about what you are doing to achieve the answers to the below questions. Include details as listings of the input scripts and any other process used to achieve the result.
+  
+*Question 1:* [2pt] What is the simplest model that can be used to achieve this?
+
+Consider using two-dimensional axisymmetric elements to model the cross-section of the cylinder wall as a rectangle at a distance $R$ from the longitudinal axis ($z$).
+
+*Question 2:* [4pt] What is the accuracy of predictions of displacement, reaction, stress and strain using a /single/ element? 
+* Model 2
+- In this step, the radial expansion condition at both ends will be changed to one where  the edges are fully restrained from moving in the radial direction.
+- In this case, the solution field is no longer homogeneous, but it is symmetric about the mid-plane perpendicular to the longitudinal axis of the model.
+- You are asked to use half of the model, with only one of the left or right edges, and the /new/ symmetry edge. (/Hint: restrain only the longitudinal d.o.f. for the node group lying on the symmetry edge./)
+- Increase the number of elements to model the cross section in multiples of 2, i.e. 1, 2, 4, etc.
+  
+*Question 3:* [4pt] How does the solution shape change as the number of elements are increased?
+
+*Question 4:* [4pt] Explain the differences and similarities between Model 1 and Model 2.
+

@@ -29,22 +29,22 @@ pre.src { font-size: 0.8em; color: white; background: black; padding: 10px; }
 <h2>Table of Contents</h2>
 <div id="text-table-of-contents" role="doc-toc">
 <ul>
-<li><a href="#/slide-org4ebcf96">What Remains Ahead?</a></li>
-<li><a href="#/slide-orgb600ee6">(\(\S7.1\)) Parabolic Case: Heat Equation</a></li>
-<li><a href="#/slide-orgc954582">Algorithms for Solving Parabolic Problems</a></li>
+<li><a href="#/slide-org2b4bb99">What Remains Ahead?</a></li>
+<li><a href="#/slide-orgba15df0">(\(\S7.1\)) Parabolic Case: Heat Equation</a></li>
+<li><a href="#/slide-org133bece">Algorithms for Solving Parabolic Problems</a></li>
 </ul>
 </div>
 </div>
 </section>
 <section>
-<section id="slide-org4ebcf96">
-<h2 id="org4ebcf96">What Remains Ahead?</h2>
+<section id="slide-org2b4bb99">
+<h2 id="org2b4bb99">What Remains Ahead?</h2>
 <p>
 <a href="./6.elementaryconcepts.html">\(\leftarrow\) Previous Lecture</a>, Next Lecture \(\rightarrow\)
 </p>
 <ul>
 <li class="fragment appear">So far, we have dealt with <b><i>elliptic</i></b> partial differential equations (the strong form) of the <i>heat conduction</i> as well as <i>elastostatic</i> type problems</li>
-<li class="fragment appear">There was no time involved in these problems.</li>
+<li class="fragment appear">There was no <i>time</i> involved in these problems.</li>
 <li class="fragment appear">When time gets involved in the heat equation it becomes a <i>transient</i> solution and the problem type changes to <b><i>parabolic</i></b>. This will be the topic in the remaining part of this lecture.</li>
 <li class="fragment appear">Similarly, elastodynamic problems involve time, and they fall under the <b><i>hyperbolic</i></b> problem type. This will be taken in the next lecture.</li>
 <li class="fragment appear">Finally, it is of much interest in mechanics to perform an eigenvalue analsis of  <b><i>elliptic</i></b> type boundary-value problems. This will be topic of our final lecture in this course.</li>
@@ -53,8 +53,8 @@ pre.src { font-size: 0.8em; color: white; background: black; padding: 10px; }
 </section>
 </section>
 <section>
-<section id="slide-orgb600ee6">
-<h2 id="orgb600ee6">(\(\S7.1\)) Parabolic Case: Heat Equation</h2>
+<section id="slide-orgba15df0">
+<h2 id="orgba15df0">(\(\S7.1\)) Parabolic Case: Heat Equation</h2>
 <ul>
 <li class="fragment appear">The heat equation is the prototypical &ldquo;parabolic&rdquo; partial differential equation of mathematical physics.</li>
 <li class="fragment appear">While the heat conduction of Ch.2 was restricted to &ldquo;steady&rdquo; heat conduction, it will be generalized here to a time dependent, &ldquo;transient&rdquo; heat conduction process.</li>
@@ -74,8 +74,8 @@ which means \(\mathscr{f}\) is a function of \(\boldsymbol{x}\in\Omega\) and \(t
 
 </ul>
 </section>
-<section id="slide-org282be15">
-<h3 id="org282be15">Initial Boundary Value Problems</h3>
+<section id="slide-org9f170a1">
+<h3 id="org9f170a1">Initial Boundary Value Problems</h3>
 <ul>
 <li class="fragment appear">By way of introducing time, \(t\) into our problem, it will be called an <i>initial</i> boundary value problem, which indicates that an <i>initialization</i> needs to be performed at the start of time, \(T=0\).</li>
 <li class="fragment appear">The <b><i>initial condition</i></b> on temperature is denoted by
@@ -85,26 +85,26 @@ which means \(\mathscr{f}\) is a function of \(\boldsymbol{x}\in\Omega\) and \(t
 
 </ul>
 </section>
-<section id="slide-orgfecf430">
-<h3 id="orgfecf430">The Strong Form</h3>
+<section id="slide-orgfc93913">
+<h3 id="orgfc93913">The Strong Form</h3>
 
-<div id="org4e6d3c9" class="figure">
+<div id="org6288fe9" class="figure">
 <p><img src="./7.fig1-strongform.png" alt="7.fig1-strongform.png" />
 </p>
 </div>
 </section>
-<section id="slide-orgec6a48a">
-<h4 id="orgec6a48a">Conversion to the Weak Form</h4>
+<section id="slide-org8294fc5">
+<h4 id="org8294fc5">Conversion to the Weak Form</h4>
 <ul>
 <li class="fragment appear">Let \(\mathcal{V}\) denote the usual space of weighting (test) functions satisfying zero-temperature (\(\mathscr{g}\) type/essential) boundary conditions.</li>
 <li class="fragment appear">Note that functions in \(\mathcal{V}\) <i>do not</i> depend on time in any way.</li>
 <li class="fragment appear">Let \(\mathcal{\delta}\) denote the usual space of trial solutions where
-\[ \mathcal\delta = \left\{ \boldsymbol{u}(\cdot,t) | \boldsymbol{u}(\boldsymbol{x},t) = \mathscr{g}(\boldsymbol{x},t),\, \boldsymbol{x} \in \Gamma_g,\, \boldsymbol{u}(\cdot,t) in H^1(\Omega) \right\} \]</li>
+\[ \mathcal\delta = \left\{ \boldsymbol{u}(\cdot,t) | \boldsymbol{u}(\boldsymbol{x},t) = \mathscr{g}(\boldsymbol{x},t),\, \boldsymbol{x} \in \Gamma_g,\, \boldsymbol{u}(\cdot,t) \in H^1(\Omega) \right\} \]</li>
 
 </ul>
 </section>
-<section id="slide-orgd83ffb6">
-<h3 id="orgd83ffb6">The Weak Form</h3>
+<section id="slide-orge402a85">
+<h3 id="orge402a85">The Weak Form</h3>
 <p>
 <img src="./7.fig2-weakform.png" alt="7.fig2-weakform.png" />
 Remarks:
@@ -117,8 +117,8 @@ Remarks:
 
 </ul>
 </section>
-<section id="slide-orgca100f0">
-<h4 id="orgca100f0">Conversion to the Galerkin Form</h4>
+<section id="slide-org01f9c1b">
+<h4 id="org01f9c1b">Conversion to the Galerkin Form</h4>
 <ul>
 <li class="fragment appear">To develop the analogous Galerkin formulation, we proceed as in \(\S2.4\).</li>
 <li class="fragment appear">The approximate weighting function space, \(\mathcal{V}^h\), is identical to before.</li>
@@ -128,18 +128,18 @@ where \(v^h(t) \in \mathcal{V}^h\) (i.e., for each fixed \(t\), \(v^h(\cdot,t)\)
 
 </ul>
 </section>
-<section id="slide-org3e5685c">
-<h3 id="org3e5685c">The Galerkin Form</h3>
+<section id="slide-org3566317">
+<h3 id="org3566317">The Galerkin Form</h3>
 
-<div id="org1942cf0" class="figure">
+<div id="org85828b1" class="figure">
 <p><img src="./7.fig3-galerkinform.png" alt="7.fig3-galerkinform.png" />
 </p>
 </div>
 </section>
-<section id="slide-org7abe9bc">
-<h4 id="org7abe9bc">Conversion to Matrix Form</h4>
+<section id="slide-orgb9fbd56">
+<h4 id="orgb9fbd56">Conversion to Matrix Form</h4>
 <ul>
-<li class="fragment appear">The matrxi equations require representations of \(v^h\) and \(\mathscr{g}^h\) in terms of basis functions.</li>
+<li class="fragment appear">The matrix equations require representations of \(v^h\) and \(\mathscr{g}^h\) in terms of basis functions.</li>
 <li class="fragment appear"><p>
 These are given by
 </p>
@@ -155,31 +155,59 @@ v^h(\boldsymbol{x},t) = \sum_{A\in\eta-\eta_g} N_A(\boldsymbol{x})\,d_A(t) \\
 
 </ul>
 </section>
-<section id="slide-org2de8b57">
-<h3 id="org2de8b57">The Matrix Form</h3>
+<section id="slide-org929640b">
+<h3 id="org929640b">The Matrix Form</h3>
 
-<div id="orge4e300e" class="figure">
+<div id="org1276410" class="figure">
 <p><img src="./7.fig4-matrixform.png" alt="7.fig4-matrixform.png" />
 </p>
 </div>
 </section>
-<section id="slide-org015e32c">
-<h4 id="org015e32c">Remarks</h4>
+<section id="slide-org477ac06">
+<h4 id="org477ac06">Remarks</h4>
 
-<div id="org7168433" class="figure">
+<div id="org3928854" class="figure">
 <p><img src="./7.fig5-remarks.png" alt="7.fig5-remarks.png" />
 </p>
 </div>
 </section>
 </section>
 <section>
-<section id="slide-orgc954582">
-<h2 id="orgc954582">Algorithms for Solving Parabolic Problems</h2>
-<div class="outline-text-2" id="text-orgc954582">
+<section id="slide-org133bece">
+<h2 id="org133bece">Algorithms for Solving Parabolic Problems</h2>
+<div class="outline-text-2" id="text-org133bece">
 </div>
 </section>
-<section id="slide-org842f80a">
-<h3 id="org842f80a">(\(\S8.1\)) The One-Step Algorithm</h3>
+<section id="slide-orgb2a1c9e">
+<h3 id="orgb2a1c9e">(\(\S8.1\)) The One-Step Algorithm for the Semidiscrete Heat Equation</h3>
+
+<div id="orgb31d030" class="figure">
+<p><img src="./7.fig6-p459.png" alt="7.fig6-p459.png" />
+</p>
+</div>
+</section>
+<section id="slide-orge558581">
+<h4 id="orge558581">General Trapeziodal Family of Methods</h4>
+
+<div id="org73a72bc" class="figure">
+<p><img src="./7.fig7-p460top.png" alt="7.fig7-p460top.png" />
+</p>
+</div>
+</section>
+<section id="slide-orgde8ea76">
+<h4 id="orgde8ea76">Implentation 1: v-form</h4>
+<p>
+<img src="./7.fig8-p460bot.png" alt="7.fig8-p460bot.png" />
+Observe that the terms on the right-hand side of (8.1.9) are known. Once \(v_{n+1}\) is determined, (8.1.8) serves to define \(\boldsymbol{d}_{n+1}\) and so on.
+</p>
+</section>
+<section id="slide-orgd64f8d9">
+<h4 id="orgd64f8d9">Remarks</h4>
+
+<div id="orgcc0a542" class="figure">
+<p><img src="./7.fig9-p461top.png" alt="7.fig9-p461top.png" />
+</p>
+</div>
 </section>
 </section>
 </div>
