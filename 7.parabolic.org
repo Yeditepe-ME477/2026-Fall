@@ -92,3 +92,52 @@ Remarks:
 Observe that the terms on the right-hand side of (8.1.9) are known. Once $v_{n+1}$ is determined, (8.1.8) serves to define $\boldsymbol{d}_{n+1}$ and so on.
 *** Remarks
 [[./7.fig9-p461top.png]]
+* ($\S8.2$) Analysis of the Generalized Trapeziodal Method
+[[./7.fig10-gtmethodanalysis.png]]
+** Modal Reduction Technique
+#+ATTR_REVEAL: :frag (appear)
+- Recall that the generalized eigenvalue problem of the resulting matrix system is
+  \[ (\boldsymbol{K}] - \lambda_l^h \boldsymbol{M}) \boldsymbol{\psi}_l = \boldsymbol{0}, \hspace{2em} l\in\{1,2,\ldots,n_{eq}\} \]
+  where
+  \[ 0\leq\lambda_1^h\leq\lambda_2^h\cdots\leq\lambda_{n_{eq}}^h \]
+  and
+  \[ \boldsymbol{\psi}_l^T \boldsymbol{M} \boldsymbol{\psi}_m = \delta_{lm} \hspace{2em} \mathrm{(orthonormality)} \]
+- The eigenvectors constitute a /basis/ for $\mathbb{R}^{n_{eq}}$, meaning that any element in this space can be written as a linear combination of the eigenvectors.
+- From orthonormality, it follows that 
+  \[ \boldsymbol{\psi}_l^T \boldsymbol{K} \boldsymbol{\psi}_m = \lambda_l^h \delta_{lm} \hspace{2em} \mathrm{(no\,sum)} \]
+- These properties will be used to decompose the semi-discrete heat equation.
+*** Reconstructing the Solution
+#+ATTR_REVEAL: :frag (appear)
+- Let
+  \[ \boldsymbol{d}(t) = \sum_{(m=1)}^{n_{eq}} d_{(m)}(t) \boldsymbol\psi_m \]
+  from which it follows
+  \[ \dot{\boldsymbol{d}}(t) = \sum_{(m=1)}^{n_{eq}} \dot{d}_{(m)}(t) \boldsymbol\psi_m \]
+- The scalar-valued functions $d_{(m)}(t)$ (*/Fourier coefficients/*) are obtained by premultiplying by $\boldsymbol\psi_m^T \boldsymbol{M}$ and invoking the orthonormality giving
+  \[ d_{(l)}(t) = \boldsymbol\psi_l^T \boldsymbol{M} \boldsymbol{d}(t) \hspace{2em} \dot{d}_{(l)}(t) = \boldsymbol\psi_l^T \boldsymbol{M} \dot{\boldsymbol{d}}(t) \]
+*** Transforming the Governing Equations  
+#+ATTR_REVEAL: :frag (appear)
+- By the substitution of the above transformations the governing equation is transformed into a new form that reads
+  \[ \sum_{(m=1)}^{n_{eq}} (\dot{d}_{(m)} \boldsymbol\psi_l^T \boldsymbol{M} \boldsymbol\psi_m + d_{(m)} \boldsymbol\psi_l^T \boldsymbol{K} \boldsymbol\psi_m) = \boldsymbol\psi_l^T \boldsymbol{F} \]
+- The $l^\mathrm{th}$ modal equation follows as
+  \[ \dot{d}_{(l)} + \lambda_l^h d_{(l)} = F_{(l)} \hspace{2em} l=1,2,\ldots,n_{eq} \]
+  where $F_{(l)}=\boldsymbol\psi_l^T \boldsymbol{F}(t)$.
+- The initial condition of this equation is obtained as
+  \[ d_{(l)}(0) = \boldsymbol\psi_l^T \boldsymbol{M} \boldsymbol{d}_0 \]
+*** Operational Symmetry
+[[./7.fig11-operationalsymmetry.png]]
+** Stability
+#+ATTR_REVEAL: :frag (appear)
+- As a result of temporal discretization followed by modal decomposition, or vice versa, a so-called /homogeneous temporally discrete model equation/ is found, which is stated
+  \[ (1+\alpha\Delta t \lambda^h) d_{n+1} = (1-(1-\alpha)\delta t\ \lambda^h) d_n \]
+  which can be written as
+  \[ d_{n+1} = A d_n \]
+  where $A = (1-(1-\alpha)\delta t\ \lambda^h)/(1+\alpha\Delta t \lambda^h)$ is the */amplification factor/*.
+- An algorith for which stability imposes a time step restriction is called */conditionally stable/*. An algorithm for which there is no time restriction imposed by stability is called */unconditionally stable/*.
+*** Stability Ruleset
+The outcome of the analysis in terms of method's stability is summarized below.
+[[./7.fig12-stabilityruleset.png]]
+*** Stability Diagram
+[[./7.fig13-stabilitydiagram.png]]
+** Convergence
+[[./7.fig14-convergence.png]]
+* ($\S8.5$) Modal Analysis
