@@ -1,145 +1,367 @@
-<!DOCTYPE html>
-<html lang="en">
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN"
+"http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en">
 <head>
-<meta charset="utf-8"/>
-<title><a href="https://yeditepe-me477.github.io/2026-Fall/6.elementaryconcepts.html">Elementary Concepts in Finite Elements</a></title>
-<meta name="author" content="Fethi Okyar"/>
-<meta name="description" content="Mathematical Language used in Continuum Mechanics and thus in modern Finite Element Method"/>
+<meta http-equiv="Content-Type" content="text/html;charset=utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>[[https://yeditepe-me477.github.io/2026-Fall/6.elementaryconcepts.html][Elementary Concepts in Finite Elements]]</title>
+<meta name="author" content="Fethi Okyar" />
+<meta name="description" content="Mathematical Language used in Continuum Mechanics and thus in modern Finite Element Method" />
+<meta name="generator" content="Org Mode" />
 <style type="text/css">
-.underline { text-decoration: underline; }
+  #content { max-width: 60em; margin: auto; }
+  .title  { text-align: center;
+             margin-bottom: .2em; }
+  .subtitle { text-align: center;
+              font-size: medium;
+              font-weight: bold;
+              margin-top:0; }
+  .todo   { font-family: monospace; color: red; }
+  .done   { font-family: monospace; color: green; }
+  .priority { font-family: monospace; color: orange; }
+  .tag    { background-color: #eee; font-family: monospace;
+            padding: 2px; font-size: 80%; font-weight: normal; }
+  .timestamp { color: #bebebe; }
+  .timestamp-kwd { color: #5f9ea0; }
+  .org-right  { margin-left: auto; margin-right: 0px;  text-align: right; }
+  .org-left   { margin-left: 0px;  margin-right: auto; text-align: left; }
+  .org-center { margin-left: auto; margin-right: auto; text-align: center; }
+  .underline { text-decoration: underline; }
+  #postamble p, #preamble p { font-size: 90%; margin: .2em; }
+  p.verse { margin-left: 3%; }
+  pre {
+    border: 1px solid #e6e6e6;
+    border-radius: 3px;
+    background-color: #f2f2f2;
+    padding: 8pt;
+    font-family: monospace;
+    overflow: auto;
+    margin: 1.2em;
+  }
+  pre.src {
+    position: relative;
+    overflow: auto;
+  }
+  pre.src:before {
+    display: none;
+    position: absolute;
+    top: -8px;
+    right: 12px;
+    padding: 3px;
+    color: #555;
+    background-color: #f2f2f299;
+  }
+  pre.src:hover:before { display: inline; margin-top: 14px;}
+  /* Languages per Org manual */
+  pre.src-asymptote:before { content: 'Asymptote'; }
+  pre.src-awk:before { content: 'Awk'; }
+  pre.src-authinfo::before { content: 'Authinfo'; }
+  pre.src-c:before { content: 'C'; }
+  pre.src-C:before { content: 'C'; }
+  /* pre.src-C++ doesn't work in CSS */
+  pre.src-clojure:before { content: 'Clojure'; }
+  pre.src-css:before { content: 'CSS'; }
+  pre.src-D:before { content: 'D'; }
+  pre.src-ditaa:before { content: 'ditaa'; }
+  pre.src-dot:before { content: 'Graphviz'; }
+  pre.src-calc:before { content: 'Emacs Calc'; }
+  pre.src-emacs-lisp:before { content: 'Emacs Lisp'; }
+  pre.src-fortran:before { content: 'Fortran'; }
+  pre.src-gnuplot:before { content: 'gnuplot'; }
+  pre.src-haskell:before { content: 'Haskell'; }
+  pre.src-hledger:before { content: 'hledger'; }
+  pre.src-java:before { content: 'Java'; }
+  pre.src-js:before { content: 'JavaScript'; }
+  pre.src-latex:before { content: 'LaTeX'; }
+  pre.src-ledger:before { content: 'Ledger'; }
+  pre.src-lisp:before { content: 'Lisp'; }
+  pre.src-lilypond:before { content: 'Lilypond'; }
+  pre.src-lua:before { content: 'Lua'; }
+  pre.src-matlab:before { content: 'MATLAB'; }
+  pre.src-mscgen:before { content: 'Mscgen'; }
+  pre.src-ocaml:before { content: 'Objective Caml'; }
+  pre.src-octave:before { content: 'Octave'; }
+  pre.src-org:before { content: 'Org mode'; }
+  pre.src-oz:before { content: 'OZ'; }
+  pre.src-plantuml:before { content: 'Plantuml'; }
+  pre.src-processing:before { content: 'Processing.js'; }
+  pre.src-python:before { content: 'Python'; }
+  pre.src-R:before { content: 'R'; }
+  pre.src-ruby:before { content: 'Ruby'; }
+  pre.src-sass:before { content: 'Sass'; }
+  pre.src-scheme:before { content: 'Scheme'; }
+  pre.src-screen:before { content: 'Gnu Screen'; }
+  pre.src-sed:before { content: 'Sed'; }
+  pre.src-sh:before { content: 'shell'; }
+  pre.src-sql:before { content: 'SQL'; }
+  pre.src-sqlite:before { content: 'SQLite'; }
+  /* additional languages in org.el's org-babel-load-languages alist */
+  pre.src-forth:before { content: 'Forth'; }
+  pre.src-io:before { content: 'IO'; }
+  pre.src-J:before { content: 'J'; }
+  pre.src-makefile:before { content: 'Makefile'; }
+  pre.src-maxima:before { content: 'Maxima'; }
+  pre.src-perl:before { content: 'Perl'; }
+  pre.src-picolisp:before { content: 'Pico Lisp'; }
+  pre.src-scala:before { content: 'Scala'; }
+  pre.src-shell:before { content: 'Shell Script'; }
+  pre.src-ebnf2ps:before { content: 'ebfn2ps'; }
+  /* additional language identifiers per "defun org-babel-execute"
+       in ob-*.el */
+  pre.src-cpp:before  { content: 'C++'; }
+  pre.src-abc:before  { content: 'ABC'; }
+  pre.src-coq:before  { content: 'Coq'; }
+  pre.src-groovy:before  { content: 'Groovy'; }
+  /* additional language identifiers from org-babel-shell-names in
+     ob-shell.el: ob-shell is the only babel language using a lambda to put
+     the execution function name together. */
+  pre.src-bash:before  { content: 'bash'; }
+  pre.src-csh:before  { content: 'csh'; }
+  pre.src-ash:before  { content: 'ash'; }
+  pre.src-dash:before  { content: 'dash'; }
+  pre.src-ksh:before  { content: 'ksh'; }
+  pre.src-mksh:before  { content: 'mksh'; }
+  pre.src-posh:before  { content: 'posh'; }
+  /* Additional Emacs modes also supported by the LaTeX listings package */
+  pre.src-ada:before { content: 'Ada'; }
+  pre.src-asm:before { content: 'Assembler'; }
+  pre.src-caml:before { content: 'Caml'; }
+  pre.src-delphi:before { content: 'Delphi'; }
+  pre.src-html:before { content: 'HTML'; }
+  pre.src-idl:before { content: 'IDL'; }
+  pre.src-mercury:before { content: 'Mercury'; }
+  pre.src-metapost:before { content: 'MetaPost'; }
+  pre.src-modula-2:before { content: 'Modula-2'; }
+  pre.src-pascal:before { content: 'Pascal'; }
+  pre.src-ps:before { content: 'PostScript'; }
+  pre.src-prolog:before { content: 'Prolog'; }
+  pre.src-simula:before { content: 'Simula'; }
+  pre.src-tcl:before { content: 'tcl'; }
+  pre.src-tex:before { content: 'TeX'; }
+  pre.src-plain-tex:before { content: 'Plain TeX'; }
+  pre.src-verilog:before { content: 'Verilog'; }
+  pre.src-vhdl:before { content: 'VHDL'; }
+  pre.src-xml:before { content: 'XML'; }
+  pre.src-nxml:before { content: 'XML'; }
+  /* add a generic configuration mode; LaTeX export needs an additional
+     (add-to-list 'org-latex-listings-langs '(conf " ")) in .emacs */
+  pre.src-conf:before { content: 'Configuration File'; }
+
+  table { border-collapse:collapse; }
+  caption.t-above { caption-side: top; }
+  caption.t-bottom { caption-side: bottom; }
+  td, th { vertical-align:top;  }
+  th.org-right  { text-align: center;  }
+  th.org-left   { text-align: center;   }
+  th.org-center { text-align: center; }
+  td.org-right  { text-align: right;  }
+  td.org-left   { text-align: left;   }
+  td.org-center { text-align: center; }
+  dt { font-weight: bold; }
+  .footpara { display: inline; }
+  .footdef  { margin-bottom: 1em; }
+  .figure { padding: 1em; }
+  .figure p { text-align: center; }
+  .equation-container {
+    display: table;
+    text-align: center;
+    width: 100%;
+  }
+  .equation {
+    vertical-align: middle;
+  }
+  .equation-label {
+    display: table-cell;
+    text-align: right;
+    vertical-align: middle;
+  }
+  .inlinetask {
+    padding: 10px;
+    border: 2px solid gray;
+    margin: 10px;
+    background: #ffffcc;
+  }
+  #org-div-home-and-up
+   { text-align: right; font-size: 70%; white-space: nowrap; }
+  textarea { overflow-x: auto; }
+  .linenr { font-size: smaller }
+  .code-highlighted { background-color: #ffff00; }
+  .org-info-js_info-navigation { border-style: none; }
+  #org-info-js_console-label
+    { font-size: 10px; font-weight: bold; white-space: nowrap; }
+  .org-info-js_search-highlight
+    { background-color: #ffff00; color: #000000; font-weight: bold; }
+  .org-svg { }
 </style>
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js/dist/reveal.css"/>
-
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js/dist/theme/simple.css" id="theme"/>
-
-<link rel="stylesheet" href="./style.css"/>
-<script>MathJax = { tex: { tags: 'ams' } };</script>
 <style>
 pre.src { font-size: 0.8em; color: white; background: black; padding: 10px; }
 </style>
+<script>
+  window.MathJax = {
+    tex: {
+      ams: {
+        multlineWidth: '85%'
+      },
+      tags: 'ams',
+      tagSide: 'right',
+      tagIndent: '.8em'
+    },
+    chtml: {
+      scale: 1.0,
+      displayAlign: 'center',
+      displayIndent: '0em'
+    },
+    svg: {
+      scale: 1.0,
+      displayAlign: 'center',
+      displayIndent: '0em'
+    },
+    output: {
+      font: 'mathjax-modern',
+      displayOverflow: 'overflow'
+    }
+  };
+</script>
+
+<script
+  id="MathJax-script"
+  async
+  src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js">
+</script>
 </head>
 <body>
-<div class="reveal">
-<div class="slides">
-<section id="sec-title-slide">
-<h2><a href="https://yeditepe-me477.github.io/2026-Fall/6.elementaryconcepts.html">Elementary Concepts in Finite Elements</a></h2> <h3>Finite Element Method, ME 477</h3> <h4>2026 Fall</h4>
-</section>
-<section id="table-of-contents-section">
+<div id="content" class="content">
+<h1 class="title"><a href="https://yeditepe-me477.github.io/2026-Fall/6.elementaryconcepts.html">Elementary Concepts in Finite Elements</a>
+<br />
+<span class="subtitle">Finite Element Method, ME 477</span>
+</h1>
 <div id="table-of-contents" role="doc-toc">
 <h2>Table of Contents</h2>
 <div id="text-table-of-contents" role="doc-toc">
 <ul>
-<li><a href="#/slide-org22a9558">(\(\S3.1\)) Preliminary Concepts</a></li>
-<li><a href="#/slide-org06c971d">(\(\S3.2\)) Bilinear Quad Element</a></li>
-<li><a href="#/slide-orgfaec7f0">(\(\S3.3\)) Isoparametric Elements</a></li>
-<li><a href="#/slide-orge867107">(\(\S3.5\)) Trilinear Hex Element</a></li>
-<li><a href="#/slide-orgb11b7e0">(\(\S3.6\)) Higher Order Elements</a></li>
-<li><a href="#/slide-org839738c">(\(\S3.8\)) Gaussian Quadrature</a></li>
-<li><a href="#/slide-shape_subroutines">(\(\S3.9\)) Shape Function Subroutines</a></li>
-<li><a href="#/slide-orgc847484">(\(\S3.10\)) Stiffness Coding Styles</a></li>
+<li><a href="#orgb8f1a08">(\(\S3.1\)) Preliminary Concepts</a></li>
+<li><a href="#org9f7fc54">(\(\S3.2\)) Bilinear Quad Element</a></li>
+<li><a href="#org8669a81">(\(\S3.3\)) Isoparametric Elements</a></li>
+<li><a href="#org3a9b293">(\(\S3.5\)) Trilinear Hex Element</a></li>
+<li><a href="#org75804d7">(\(\S3.6\)) Higher Order Elements</a></li>
+<li><a href="#org54b57bf">(\(\S3.8\)) Gaussian Quadrature</a></li>
+<li><a href="#shape_subroutines">(\(\S3.9\)) Shape Function Subroutines</a></li>
+<li><a href="#org4bbad54">(\(\S3.10\)) Stiffness Coding Styles</a></li>
 </ul>
 </div>
 </div>
-</section>
-<section>
-<section id="slide-org22a9558">
-<h2 id="org22a9558">(\(\S3.1\)) Preliminary Concepts</h2>
+<div id="outline-container-orgb8f1a08" class="outline-2">
+<h2 id="orgb8f1a08">(\(\S3.1\)) Preliminary Concepts</h2>
+<div class="outline-text-2" id="text-orgb8f1a08">
 <p>
 <a href="./5.elastostatics.html">\(\leftarrow\) Previous Lecture</a>, <a href="./7.parabolic.html">Next Lecture \(\rightarrow\)</a>
 </p>
-</section>
-<section id="slide-org6d92e50" data-background="./6.fig1-c0continuity.png" data-background-size="contain" data-background-position="center" data-background-opacity="0.3">
-<h3 id="org6d92e50">Basic convergence requirements</h3>
+</div>
+<div id="outline-container-org8d2e4dc" class="outline-3">
+<h3 id="org8d2e4dc">Basic convergence requirements</h3>
+<div class="outline-text-3" id="text-org8d2e4dc">
 <p>
 In designing elements, their shape functions are expected to obey the below requirements: (<a href="textbook/Ch3_p1.pdf">Chapter 3</a>, p.109)
 </p>
-<ul>
-<li class="fragment appear"><b>R1. smoothness</b>: smooth (i.e., at least \(C^1\)) on each element interior, \(\Omega^e\);</li>
-<li class="fragment appear"><b>R2. continuity</b>: continuous across each element boundary \(\Gamma^e\) (see Appendix 1.I, p.52, of <a href="textbook/Ch1_p3.pdf">Chapter 1</a>); and</li>
-<li class="fragment appear"><b>R3. completeness</b>.</li>
-
+<ul class="org-ul">
+<li><b>R1. smoothness</b>: smooth (i.e., at least \(C^1\)) on each element interior, \(\Omega^e\);</li>
+<li><b>R2. continuity</b>: continuous across each element boundary \(\Gamma^e\) (see Appendix 1.I, p.52, of <a href="textbook/Ch1_p3.pdf">Chapter 1</a>); and</li>
+<li><b>R3. completeness</b>.</li>
 </ul>
-</section>
-<section id="slide-org7d8d177">
-<h3 id="org7d8d177">Remarks on R1 and R2</h3>
-<ol>
-<li class="fragment appear">Conditions R1 and R2 guarantee that the first derivatives of the shape functions have, at worst, finite jumps across the element interfaces. This ensures that all integrals nevessary for computation of element arrays are <i>well-defined</i>.</li>
-<li class="fragment appear">Shape functions that satisfy R1 and R2 are of class \(C^0(\bar{\Omega})\), thus the name \(C^0\) elements.</li>
-<li class="fragment appear">For shape functions in elements with stiffness integrands involving derivatives of order \(m\), \(C^m\) continuity on \(\Omega^e\) and \(C^{m-1}\) continuity on \(\Gamma^e\) are required. Finite elements that satisfy this property are called <b><i>conforming</i></b>, or <b><i>compatible</i></b>.</li>
-
+</div>
+</div>
+<div id="outline-container-org5fbbb0e" class="outline-3">
+<h3 id="org5fbbb0e">Remarks on R1 and R2</h3>
+<div class="outline-text-3" id="text-org5fbbb0e">
+<ol class="org-ol">
+<li>Conditions R1 and R2 guarantee that the first derivatives of the shape functions have, at worst, finite jumps across the element interfaces. This ensures that all integrals nevessary for computation of element arrays are <i>well-defined</i>.</li>
+<li>Shape functions that satisfy R1 and R2 are of class \(C^0(\bar{\Omega})\), thus the name \(C^0\) elements.</li>
+<li>For shape functions in elements with stiffness integrands involving derivatives of order \(m\), \(C^m\) continuity on \(\Omega^e\) and \(C^{m-1}\) continuity on \(\Gamma^e\) are required. Finite elements that satisfy this property are called <b><i>conforming</i></b>, or <b><i>compatible</i></b>.</li>
 </ol>
-</section>
-<section id="slide-org35d2d59">
-<h3 id="org35d2d59">Remarks on R3</h3>
-<ol>
-<li class="fragment appear">Completeness requires that the element interpolation function (\(u^h\)) is capable of exactly representing an arbitrary linear polynomial. This is especially important when higher order shape functions are utilized in the interpolation.</li>
-<li class="fragment appear">In elasticity, completeness ensures that in modeling deformation, all rigid motions and constant strain states are exactly represented.</li>
-
+</div>
+</div>
+<div id="outline-container-org973c5b4" class="outline-3">
+<h3 id="org973c5b4">Remarks on R3</h3>
+<div class="outline-text-3" id="text-org973c5b4">
+<ol class="org-ol">
+<li>Completeness requires that the element interpolation function (\(u^h\)) is capable of exactly representing an arbitrary linear polynomial. This is especially important when higher order shape functions are utilized in the interpolation.</li>
+<li>In elasticity, completeness ensures that in modeling deformation, all rigid motions and constant strain states are exactly represented.</li>
 </ol>
-</section>
-</section>
-<section>
-<section id="slide-org06c971d">
-<h2 id="org06c971d">(\(\S3.2\)) Bilinear Quad Element</h2>
-<ul>
+</div>
+</div>
+</div>
+<div id="outline-container-org9f7fc54" class="outline-2">
+<h2 id="org9f7fc54">(\(\S3.2\)) Bilinear Quad Element</h2>
+<div class="outline-text-2" id="text-org9f7fc54">
+<ul class="org-ul">
 <li>The domain of a straight-edged quadrilateral element is defined by the locations of its four nodal points \(\boldsymbol{x}_a^e,\, a=1,\ldots,4\) in the \(\mathbb{R}^2\) plane.</li>
 <li>It is assumed that the nodes are labeled in ascending order and counterclockwise direction.</li>
-
 </ul>
-</section>
-<section id="slide-org95e9770">
-<h3 id="org95e9770">Element Mapping</h3>
+</div>
+<div id="outline-container-orgff24a67" class="outline-3">
+<h3 id="orgff24a67">Element Mapping</h3>
+<div class="outline-text-3" id="text-orgff24a67">
 <p>
 We seek to map the given quadrilateral into the biunit square (also known as the <b><i>parent domain</i></b>).
-<img src="./6.fig2-quadparent.png" alt="6.fig2-quadparent.png" />
 </p>
-</section>
-<section id="slide-orge1aa13d">
-<h3 id="orge1aa13d">Change of Coordinates</h3>
+
+<div id="org98f494b" class="figure">
+<p><img src="./6.fig2-quadparent.png" alt="6.fig2-quadparent.png" width="700px" style="&quot;display: block; margin: auto&quot;" />
+</p>
+</div>
+</div>
+</div>
+<div id="outline-container-org8dc3e7d" class="outline-3">
+<h3 id="org8dc3e7d">Change of Coordinates</h3>
+<div class="outline-text-3" id="text-org8dc3e7d">
 <p>
 The coordinates of a point
-<img src="./6.fig3-coordinatemaps.png" alt="6.fig3-coordinatemaps.png" />
+</p>
+<p width="700px" style="&quot;display: block; margin: auto&quot;">
+<img src="./6.fig3-coordinatemaps.png" alt="6.fig3-coordinatemaps.png" width="700px" style="&quot;display: block; margin: auto&quot;" />
 where \(\xi\) and \(\eta\) are sometimes called the <b><i>natural coordinates</i></b>.
 </p>
-</section>
-<section id="slide-orgb2f2cbf">
-<h4 id="orgb2f2cbf">Bilinear Expansions</h4>
+</div>
+<div id="outline-container-org24ac869" class="outline-4">
+<h4 id="org24ac869">Bilinear Expansions</h4>
+<div class="outline-text-4" id="text-org24ac869">
 <p>
 In tensor form this reads
 \[ \boldsymbol{x}(\boldsymbol{\xi}) = \sum_{a=1}^4 N_a(\boldsymbol{\xi}) \boldsymbol{x}_a^e \]
 The shape functions \(N_a\) are obtained by first assuming the &ldquo;bilinear expansions&rdquo;
 </p>
 
-
-<div id="orgebd1910" class="figure">
-<p><img src="./6.fig4-bilinearexpansions.png" alt="6.fig4-bilinearexpansions.png" />
+<div id="org8825c4c" class="figure">
+<p><img src="./6.fig4-bilinearexpansions.png" alt="6.fig4-bilinearexpansions.png" width="700px" style="&quot;display: block; margin: auto&quot;" />
 </p>
 </div>
-</section>
-<section id="slide-orgc37ac80">
-<h4 id="orgc37ac80">Bilinear Mapping Functions</h4>
+</div>
+</div>
+<div id="outline-container-org64ed03b" class="outline-4">
+<h4 id="org64ed03b">Bilinear Mapping Functions</h4>
+<div class="outline-text-4" id="text-org64ed03b">
 <p>
 Equations (3.2.6) to (3.2.9) lead to the following matrix equations:
 </p>
 
-
-<div id="org23aafce" class="figure">
-<p><img src="./6.fig5-bilinearfunctions.png" alt="6.fig5-bilinearfunctions.png" />
+<div id="org53bc100" class="figure">
+<p><img src="./6.fig5-bilinearfunctions.png" alt="6.fig5-bilinearfunctions.png" width="700px" style="&quot;display: block; margin: auto&quot;" />
 </p>
 </div>
-</section>
-<section>
 <p>
 The bilinear mapping functions are illustrated below.
 </p>
-
-<p>
-<img src="./6.fig6-bilinearmapping.png" alt="6.fig6-bilinearmapping.png" />
+<p width="700px" style="&quot;display: block; margin: auto&quot;">
+<img src="./6.fig6-bilinearmapping.png" alt="6.fig6-bilinearmapping.png" width="700px" style="&quot;display: block; margin: auto&quot;" />
 Notice that coordinate lines in \(\boldsymbol{\xi}\) space (i.e., lines such that \(\xi=\) constant or \(\eta=\) constant) are mapped into straight lines in \(\boldsymbol{x}\) space.
 </p>
-</section>
-<section id="slide-orgab81079">
-<h3 id="orgab81079">Isoparametric Assumption</h3>
+</div>
+</div>
+</div>
+<div id="outline-container-org4a0b6b1" class="outline-3">
+<h3 id="org4a0b6b1">Isoparametric Assumption</h3>
+<div class="outline-text-3" id="text-org4a0b6b1">
 <p>
 We shall <i>assume</i> that the element shape functions are given by similar expansions in terms of the mapping functions:
 </p>
@@ -153,44 +375,56 @@ We shall <i>assume</i> that the element shape functions are given by similar exp
 <b>Elastostatics</b>
 \[ u_i^h (\boldsymbol{\xi}) = \sum_{a=1}^4 N_a(\boldsymbol{\xi}) d_{ia}^e \]
 </p>
-</section>
-<section id="slide-org49370fb">
-<h4 id="org49370fb">Properties of Bilinear Mapping Functions</h4>
-<div class="outline-text-4" id="text-org49370fb">
+</div>
+<div id="outline-container-org99bf900" class="outline-4">
+<h4 id="org99bf900">Properties of Bilinear Mapping Functions</h4>
+<div class="outline-text-4" id="text-org99bf900">
 </div>
 <ul class="org-ul">
-<li><a id="org53c5b6d"></a>R1. Smoothness on \(\Omega^e\).<br />
+<li><a id="orgbe4279a"></a>R1. Smoothness on \(\Omega^e\).<br />
+<div class="outline-text-5" id="text-orgbe4279a">
 <p>
 The smoothness condition can be shown to be valid for any quadrilateral for which all internal angles are less then 180\(^\circ\).
 </p>
+</div>
 </li>
-<li><a id="org0fe2b02"></a>R2. Continuity across \(\Gamma^e\).<br />
+<li><a id="org9cd135a"></a>R2. Continuity across \(\Gamma^e\).<br />
+<div class="outline-text-5" id="text-org9cd135a">
 <p>
 Satisfied.
 </p>
+</div>
 </li>
-<li><a id="org4aba772"></a>R3. Completeness.<br />
+<li><a id="org24f5685"></a>R3. Completeness.<br />
+<div class="outline-text-5" id="text-org24f5685">
 <p>
 Satisfied.
 </p>
+</div>
 </li>
 </ul>
-</section>
-</section>
-<section>
-<section id="slide-orgfaec7f0">
-<h2 id="orgfaec7f0">(\(\S3.3\)) Isoparametric Elements</h2>
+</div>
+</div>
+</div>
+<div id="outline-container-org8669a81" class="outline-2">
+<h2 id="org8669a81">(\(\S3.3\)) Isoparametric Elements</h2>
+<div class="outline-text-2" id="text-org8669a81">
 <p>
 The isoparametric proposition is generally attributed to Taig [6] and Irons [7]. (References from Ch.3 of textbook)
-<img src="./6.fig7-isoparametricdefinition.png" alt="6.fig7-isoparametricdefinition.png" />
 </p>
-</section>
-<section id="slide-orgc874fc9">
-<h3 id="orgc874fc9">Convergence Conditions</h3>
-<ul>
-<li class="fragment appear"><b>Definition 2.</b> A mapping \(\boldsymbol{x}:\Box\to\bar\Omega^e\cup\mathbb{R}^{n_{sd}}\) is said to be <b><i>one-to-one</i></b>, if for each point \(\boldsymbol\xi^{(1)}\), \(\boldsymbol\xi^{(2)}\in \Box\) such that \(\boldsymbol\xi^{(1)}\neq\boldsymbol\xi^{(2)}\), then \(\boldsymbol{x}^{(1)}\neq\boldsymbol{x}^{(2)}\)</li>
-<li class="fragment appear"><b>Definition 1.</b> \(\boldsymbol{x}:\Box\to\bar\Omega^e\) is said to be <b><i>onto</i></b> if \(\bar\Omega^e = \boldsymbol{x}(\Box)\). (i.e., each point in \(\bar\Omega^e\) is the image of a point in \(\Box\) under the mapping).</li>
-<li class="fragment appear"><p>
+
+<div id="org2a267cc" class="figure">
+<p><img src="./6.fig7-isoparametricdefinition.png" alt="6.fig7-isoparametricdefinition.png" width="700px" style="&quot;display: block; margin: auto&quot;" />
+</p>
+</div>
+</div>
+<div id="outline-container-org51b0eaa" class="outline-3">
+<h3 id="org51b0eaa">Convergence Conditions</h3>
+<div class="outline-text-3" id="text-org51b0eaa">
+<ul class="org-ul">
+<li><b>Definition 2.</b> A mapping \(\boldsymbol{x}:\Box\to\bar\Omega^e\cup\mathbb{R}^{n_{sd}}\) is said to be <b><i>one-to-one</i></b>, if for each point \(\boldsymbol\xi^{(1)}\), \(\boldsymbol\xi^{(2)}\in \Box\) such that \(\boldsymbol\xi^{(1)}\neq\boldsymbol\xi^{(2)}\), then \(\boldsymbol{x}^{(1)}\neq\boldsymbol{x}^{(2)}\)</li>
+<li><b>Definition 1.</b> \(\boldsymbol{x}:\Box\to\bar\Omega^e\) is said to be <b><i>onto</i></b> if \(\bar\Omega^e = \boldsymbol{x}(\Box)\). (i.e., each point in \(\bar\Omega^e\) is the image of a point in \(\Box\) under the mapping).</li>
+<li><p>
 <b>Definition 4.</b> Let \(\boldsymbol{x}:\Box\to\bar\Omega^e\) be a differentiable mapping. The determinant of the derivative, denoted by \(j=\det(\partial\boldsymbol{x}/\partial\boldsymbol\xi)\) is called the <b><i>Jacobian determinant</i></b>.
 </p>
 
@@ -198,204 +432,234 @@ The isoparametric proposition is generally attributed to Taig [6] and Irons [7].
 Translation in 2D:
 \[ j = \det \begin{bmatrix} x_{,\xi} & x_{,\eta} \\ y_{,\xi} & y_{,\eta} \end{bmatrix} \]
 </p></li>
-
 </ul>
-</section>
-<section id="slide-orgac28df5">
-<h3 id="orgac28df5">Remarks</h3>
-<ul>
-<li class="fragment appear"><p>
+</div>
+</div>
+<div id="outline-container-org487539d" class="outline-3">
+<h3 id="org487539d">Remarks</h3>
+<div class="outline-text-3" id="text-org487539d">
+<ul class="org-ul">
+<li><p>
 It is a consequence of the inverse function theorem that if \(\boldsymbol{x}\) is
 </p>
-<ul>
+<ul class="org-ul">
 <li>one-to-one;</li>
 <li>onto;</li>
 <li>\(C^k,\, k\geq 1\); and if</li>
 <li>\(j(\boldsymbol\xi)>0\) for all \(\boldsymbol\xi\in\Box\);</li>
-
 </ul>
 <p>
 then the inverse mapping \(\boldsymbol\xi=\boldsymbol{x}^{-1}:\bar\Omega^e\to\Box\) exists and is \(C^k\).
 </p></li>
-<li class="fragment appear"><b>Proposition 1.</b> Let the bilinear mapping defined above satisfy (i) through (iv). Then the smoothness requirement (R1) is satisfied.</li>
-<li class="fragment appear">The mappings usually satisfy (i) through (iv).</li>
-<li class="fragment appear">In computations the sign of the Jacobian is monitored at special points to ensure condition (iv) is satisfied. If a zero or negative value is encountered, computations are terminated.</li>
-
+<li><b>Proposition 1.</b> Let the bilinear mapping defined above satisfy (i) through (iv). Then the smoothness requirement (R1) is satisfied.</li>
+<li>The mappings usually satisfy (i) through (iv).</li>
+<li>In computations the sign of the Jacobian is monitored at special points to ensure condition (iv) is satisfied. If a zero or negative value is encountered, computations are terminated.</li>
 </ul>
-</section>
-</section>
-<section>
-<section id="slide-orge867107">
-<h2 id="orge867107">(\(\S3.5\)) Trilinear Hex Element</h2>
-<ul>
-<li class="fragment appear">The trilinear hexahedral element is the basic element for three-dimensional analysis. The domain \(\Omega^e\) is the image of the biunit cube in \(\xi\) space under the trilinear mapping
+</div>
+</div>
+</div>
+<div id="outline-container-org3a9b293" class="outline-2">
+<h2 id="org3a9b293">(\(\S3.5\)) Trilinear Hex Element</h2>
+<div class="outline-text-2" id="text-org3a9b293">
+<ul class="org-ul">
+<li>The trilinear hexahedral element is the basic element for three-dimensional analysis. The domain \(\Omega^e\) is the image of the biunit cube in \(\xi\) space under the trilinear mapping
 \[x(\boldsymbol\xi) = \alpha_0 + \alpha_1\xi + \alpha_2\eta + \alpha_3\zeta + \alpha_4\xi\eta + \alpha_5\eta\zeta + \alpha_6\zeta\xi + alpha_7\xi\eta\zeta \]</li>
-<li class="fragment appear"><img src="./6.fig8-trilinearmapping.png" alt="6.fig8-trilinearmapping.png" /></li>
-<li class="fragment appear">The coefficients \(\alpha_0,\ldots,\alpha_7\) are determined by the conditions
+<li><img src="./6.fig8-trilinearmapping.png" alt="6.fig8-trilinearmapping.png" width="700px" style="&quot;display: block; margin: auto&quot;" /></li>
+<li>The coefficients \(\alpha_0,\ldots,\alpha_7\) are determined by the conditions
 \[ x(\boldsymbol{\xi_a}) = x_a^e,\hspace{2em} a = 1,\ldots,8 \]</li>
-
 </ul>
-</section>
-<section id="slide-orgad677b1">
-<h3 id="orgad677b1">Trilinear Shape Functions</h3>
-<ul>
-<li class="fragment appear"><p>
+</div>
+<div id="outline-container-org6695a53" class="outline-3">
+<h3 id="org6695a53">Trilinear Shape Functions</h3>
+<div class="outline-text-3" id="text-org6695a53">
+<ul class="org-ul">
+<li><p>
 Enforcing the above conditions gives rise to a system of linear algebraic equations, viz.,
 </p>
 
 
-<div id="org879f6f4" class="figure">
-<p><img src="./6.fig9-trilinearequations.png" alt="6.fig9-trilinearequations.png" />
+<div id="org9304fcc" class="figure">
+<p><img src="./6.fig9-trilinearequations.png" alt="6.fig9-trilinearequations.png" width="700px" style="&quot;display: block; margin: auto&quot;" />
 </p>
 </div></li>
-<li class="fragment appear">Solving for \(\alpha\)&rsquo;s and substituting into (3.5.3) yields
+<li>Solving for \(\alpha\)&rsquo;s and substituting into (3.5.3) yields
 \[ x(\boldsymbol\xi) = \sum_{a=1}^8 N_a(\boldsymbol\xi) x_a^e \]
 where
 \[ N_a(\xi,\eta,\zeta) = \frac{1}{8} (1+\xi_a\xi)(1+\eta_a\eta)(1+\zeta_a\zeta) \]</li>
-
 </ul>
-</section>
-<section id="slide-orgcb390fd">
-<h3 id="orgcb390fd">Isoparametric Shape Functions</h3>
-<ul>
-<li class="fragment appear">Invoking teh isoparametric concept, i.e.,
+</div>
+</div>
+<div id="outline-container-orgf103031" class="outline-3">
+<h3 id="orgf103031">Isoparametric Shape Functions</h3>
+<div class="outline-text-3" id="text-orgf103031">
+<ul class="org-ul">
+<li>Invoking teh isoparametric concept, i.e.,
 \[ u^h (\boldsymbol\xi) = \sum_{a=1}^8 N_a(\boldsymbol\xi) d_a^e \]</li>
-<li class="fragment appear">The hexahedron, or &ldquo;brick&rdquo; as it is often referred to, it the most generally useful shape in modeling three-dimensional domains.</li>
-<li class="fragment appear">However, it is often convenient to have a wedge-shaped element too, for which the technique of degeneration may be employed.
-<img src="./6.fig10-degeneratewedge.png" alt="6.fig10-degeneratewedge.png" /></li>
+<li>The hexahedron, or &ldquo;brick&rdquo; as it is often referred to, it the most generally useful shape in modeling three-dimensional domains.</li>
+<li><p>
+However, it is often convenient to have a wedge-shaped element too, for which the technique of degeneration may be employed.
+</p>
 
+<div id="org914f186" class="figure">
+<p><img src="./6.fig10-degeneratewedge.png" alt="6.fig10-degeneratewedge.png" width="700px" style="&quot;display: block; margin: auto&quot;" />
+</p>
+</div></li>
 </ul>
-</section>
-</section>
-<section>
-<section id="slide-orgb11b7e0">
-<h2 id="orgb11b7e0">(\(\S3.6\)) Higher Order Elements</h2>
-<ul>
+</div>
+</div>
+</div>
+<div id="outline-container-org75804d7" class="outline-2">
+<h2 id="org75804d7">(\(\S3.6\)) Higher Order Elements</h2>
+<div class="outline-text-2" id="text-org75804d7">
+<ul class="org-ul">
 <li>Thus far we have considered element for which shape functions are constructed from products of the linear one-dimensional shape functions.</li>
 <li>Systematic derivation of certain higher-order isoparametric elements may be performed with the aid of the one-dimensional Lagrange polynomials.</li>
-
 </ul>
-</section>
-<section id="slide-org9db5611">
-<h3 id="org9db5611">Lagrange Polynomials</h3>
-<ul>
-<li class="fragment appear">The Lagrange polynomials are defined by
-<img src="./6.fig11-generallagrange.png" alt="6.fig11-generallagrange.png" /></li>
-<li class="fragment appear">The general property is
+</div>
+<div id="outline-container-orgf6dc929" class="outline-3">
+<h3 id="orgf6dc929">Lagrange Polynomials</h3>
+<div class="outline-text-3" id="text-orgf6dc929">
+<ul class="org-ul">
+<li><p>
+The Lagrange polynomials are defined by
+</p>
+
+<div id="org44d50e8" class="figure">
+<p><img src="./6.fig11-generallagrange.png" alt="6.fig11-generallagrange.png" width="700px" style="&quot;display: block; margin: auto&quot;" />
+</p>
+</div></li>
+<li>The general property is
 \[ l_a(\xi_b) = \delta_{ab} \]</li>
-<li class="fragment appear">We shall define the shape functions of an \(n_{en}\) noded element in <b>one-dimension</b> by the relation
+<li>We shall define the shape functions of an \(n_{en}\) noded element in <b>one-dimension</b> by the relation
 \[ N_a = l_a^{n_{en}-1} \]</li>
-
 </ul>
-</section>
-<section id="slide-org06a0007">
-<h4 id="org06a0007">Three-noded Line Element</h4>
+</div>
+<div id="outline-container-org15b58fd" class="outline-4">
+<h4 id="org15b58fd">Three-noded Line Element</h4>
+<div class="outline-text-4" id="text-org15b58fd">
 <p>
 As an example the shape functions of a three-noded line element are
 </p>
 
-
-<div id="org1e3c972" class="figure">
-<p><img src="./6.fig12-threenodeline.png" alt="6.fig12-threenodeline.png" />
+<div id="org2376c98" class="figure">
+<p><img src="./6.fig12-threenodeline.png" alt="6.fig12-threenodeline.png" width="700px" style="&quot;display: block; margin: auto&quot;" />
 </p>
 </div>
-</section>
-<section id="slide-org61c9360">
-<h4 id="org61c9360">Bilinear Quad</h4>
+</div>
+</div>
+<div id="outline-container-org678b322" class="outline-4">
+<h4 id="org678b322">Bilinear Quad</h4>
+<div class="outline-text-4" id="text-org678b322">
 <p>
 The shape functions for the bilinear quadrilateral may be set up by taking products of the first order Lagrange polynomials.
-<img src="./6.fig13-lagrangebilinear.png" alt="6.fig13-lagrangebilinear.png" />
 </p>
-</section>
-<section id="slide-org0ad7500">
-<h3 id="org0ad7500">Higher-order Lagrange Elements</h3>
+
+<div id="orgfc6ddac" class="figure">
+<p><img src="./6.fig13-lagrangebilinear.png" alt="6.fig13-lagrangebilinear.png" width="700px" style="&quot;display: block; margin: auto&quot;" />
+</p>
+</div>
+</div>
+</div>
+</div>
+<div id="outline-container-org90c47b0" class="outline-3">
+<h3 id="org90c47b0">Higher-order Lagrange Elements</h3>
+<div class="outline-text-3" id="text-org90c47b0">
 <p>
 Higher order, two- and three-dimensional elements may be derived by taking products of Lagrange polynomials. This shall be illustrated by setting up the nine-node two-dimensional Lagrange element.
 </p>
 
-
-<div id="org8c058c6" class="figure">
-<p><img src="./6.fig14-q9illustration.png" alt="6.fig14-q9illustration.png" />
+<div id="orgbef04af" class="figure">
+<p><img src="./6.fig14-q9illustration.png" alt="6.fig14-q9illustration.png" width="700px" style="&quot;display: block; margin: auto&quot;" />
 </p>
 </div>
-</section>
-<section id="slide-orge6a7bac">
-<h4 id="orge6a7bac">Nine-node quadrilateral element (Q9)</h4>
+</div>
+<div id="outline-container-org5402384" class="outline-4">
+<h4 id="org5402384">Nine-node quadrilateral element (Q9)</h4>
+<div class="outline-text-4" id="text-org5402384">
 <p>
 The formula for the shape function is
 \[ N_a (\xi,\eta) = l_b^2(\xi) l_c^2(\eta) \]
 where the relationship among the indices is given in the table below.
-<img src="./6.fig15-q9indices.png" alt="6.fig15-q9indices.png" />
 </p>
 
-</section>
-<section>
-
-<div id="orgdbff541" class="figure">
-<p><img src="./6.fig16-q9typicalshapes.png" alt="6.fig16-q9typicalshapes.png" />
+<div id="orgc54fa75" class="figure">
+<p><img src="./6.fig15-q9indices.png" alt="6.fig15-q9indices.png" width="700px" style="&quot;display: block; margin: auto&quot;" />
 </p>
 </div>
-</section>
-</section>
-<section>
-<section id="slide-org839738c">
-<h2 id="org839738c">(\(\S3.8\)) Gaussian Quadrature</h2>
+
+
+<div id="orge06f73a" class="figure">
+<p><img src="./6.fig16-q9typicalshapes.png" alt="6.fig16-q9typicalshapes.png" width="700px" style="&quot;display: block; margin: auto&quot;" />
+</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div id="outline-container-org54b57bf" class="outline-2">
+<h2 id="org54b57bf">(\(\S3.8\)) Gaussian Quadrature</h2>
+<div class="outline-text-2" id="text-org54b57bf">
 <p>
 Let \(f:\Omega^e \in \mathbb{R}^{n_{sd}} \to \mathbb{R}\) be a given function. We are interested in computing
 \[ \int_{\Omega^e} f(\boldsymbol{x}) d\Omega \]
 for purposes of constructing element arrays. (\(f\) may be thought of as any term in an integrand, such as the integrand in heat conduction \(\boldsymbol{B}_a^T \boldsymbol{D} \boldsymbol{B}_a\)).
 </p>
-</section>
-<section id="slide-org09a2b7e">
-<h3 id="org09a2b7e">Pullback to the Parent Domain</h3>
-<ul>
-<li class="fragment appear">Throughout, we shall assume that \(f\) is smooth and integrable.</li>
-<li class="fragment appear">We will pull back the integral over the element domain in \(\boldsymbol{x}\) space to one over the parent domain (i.e., the biunit \(n_{sd}\) cube).</li>
-<li class="fragment appear">For \(n_{sd} = 1\);
+</div>
+<div id="outline-container-org25df35f" class="outline-3">
+<h3 id="org25df35f">Pullback to the Parent Domain</h3>
+<div class="outline-text-3" id="text-org25df35f">
+<ul class="org-ul">
+<li>Throughout, we shall assume that \(f\) is smooth and integrable.</li>
+<li>We will pull back the integral over the element domain in \(\boldsymbol{x}\) space to one over the parent domain (i.e., the biunit \(n_{sd}\) cube).</li>
+<li>For \(n_{sd} = 1\);
 \[ \int_{\Omega^e} f(x)\, dx = \int_{-1}^1 f(x(\xi)) x_{,\xi}(\xi)\, d\xi \]</li>
-<li class="fragment appear">For \(n_{sd} = 2\);
+<li>For \(n_{sd} = 2\);
 \[ \int_{\Omega^e} f(x,y)\, d\Omega = \int_{-1}^1 \int_{-1}^1 f(x(\xi,\eta),y(\xi,\eta)) j(\xi,\eta)\, d\xi d\eta \]</li>
-<li class="fragment appear">Recall that \(j=\det(\partial \boldsymbol{x}/\partial \boldsymbol{\xi})\), the Jacobian determinant.</li>
-<li class="fragment appear">In each case an integral of the below form has to be evaluated
-<img src="./6.fig17-nsdtimesintegration.png" alt="6.fig17-nsdtimesintegration.png" /></li>
+<li>Recall that \(j=\det(\partial \boldsymbol{x}/\partial \boldsymbol{\xi})\), the Jacobian determinant.</li>
+<li><p>
+In each case an integral of the below form has to be evaluated
+</p>
 
+<div id="org7ac3617" class="figure">
+<p><img src="./6.fig17-nsdtimesintegration.png" alt="6.fig17-nsdtimesintegration.png" width="700px" style="&quot;display: block; margin: auto&quot;" />
+</p>
+</div></li>
 </ul>
-</section>
-<section id="slide-org4133d0e">
-<h3 id="org4133d0e">Numerical (Approximate) Integration</h3>
+</div>
+</div>
+<div id="outline-container-org86230d1" class="outline-3">
+<h3 id="org86230d1">Numerical (Approximate) Integration</h3>
+<div class="outline-text-3" id="text-org86230d1">
 <p>
 Consider the one-dimensional case, in which we wish to evaluate
 </p>
-
-<p>
-<img src="./6.fig18-onedquadrature.png" alt="6.fig18-onedquadrature.png" />
+<p width="700px" style="&quot;display: block; margin: auto&quot;">
+<img src="./6.fig18-onedquadrature.png" alt="6.fig18-onedquadrature.png" width="700px" style="&quot;display: block; margin: auto&quot;" />
 where \(n_{int}\) is the number of integration (quadrature) points, \(\tilde\xi_l\) is the coordinate of the \(l\mathrm{th}\) integration point, \(W_l\) is the &ldquo;weight&rdquo; of the \(l\mathrm{th}\) integration point, and \(R\) is the remainder.
 </p>
-</section>
-<section id="slide-org6f97d6e">
-<h4 id="org6f97d6e">Trapezoidal Rule</h4>
-<ul>
-<li class="fragment appear"><div>
-\begin{align}
+</div>
+<div id="outline-container-orgdca421c" class="outline-4">
+<h4 id="orgdca421c">Trapezoidal Rule</h4>
+<div class="outline-text-4" id="text-orgdca421c">
+<ul class="org-ul">
+<li>\begin{align}
 n_\mathrm{int} & = 2\\
 \tilde{\xi}_1 & = -1\\
 \tilde\xi_2 & = 1\\
 W_l & = 1,\hspace{2em} l=1,2\\
 R & = -\frac{2}{3}g_{,\xi\xi}(\tilde\xi)
-\end{align}
-
-</div></li>
-<li class="fragment appear">\(\tilde\xi\) denotes some point in the interval \([-1,1]\).</li>
-<li class="fragment appear">The trapezoidal rule is exact for constants and linear poynomials but only approximate for higher order polynomials.</li>
-<li class="fragment appear">It is said to be &ldquo;second-order accurate&rdquo;.</li>
-
+\end{align}</li>
+<li>\(\tilde\xi\) denotes some point in the interval \([-1,1]\).</li>
+<li>The trapezoidal rule is exact for constants and linear poynomials but only approximate for higher order polynomials.</li>
+<li>It is said to be &ldquo;second-order accurate&rdquo;.</li>
 </ul>
-</section>
-<section id="slide-orgf953e72">
-<h4 id="orgf953e72">Simpson&rsquo;s Rule</h4>
-<ul>
-<li class="fragment appear"><div>
-\begin{align}
+</div>
+</div>
+<div id="outline-container-org49d4ce3" class="outline-4">
+<h4 id="org49d4ce3">Simpson&rsquo;s Rule</h4>
+<div class="outline-text-4" id="text-org49d4ce3">
+<ul class="org-ul">
+<li>\begin{align}
 n_\mathrm{int} & = 3\\
 \tilde{\xi}_1 & = -1\\
 \tilde\xi_2 & = 0\\
@@ -403,167 +667,145 @@ n_\mathrm{int} & = 3\\
 W_1 = W_3 & = 1/3\\
 W_2 & = 4/3\\
 R & = \frac{-g^{(4)}(\tilde\xi)}{90}
-\end{align}
-
-</div></li>
-<li class="fragment appear">\(g^{(4)} = g_{,\xi\xi\xi\xi}\). Simpson&rsquo;s rule integrates general cubic polynomials exactly and is thus said to be &ldquo;fourth-order accurate&rdquo;</li>
-<li class="fragment appear">Trapezoidal and Simpson&rsquo;s rules are widely used, but there exists integration rules that are just as accurate but involve fewer integration points.</li>
-
+\end{align}</li>
+<li>\(g^{(4)} = g_{,\xi\xi\xi\xi}\). Simpson&rsquo;s rule integrates general cubic polynomials exactly and is thus said to be &ldquo;fourth-order accurate&rdquo;</li>
+<li>Trapezoidal and Simpson&rsquo;s rules are widely used, but there exists integration rules that are just as accurate but involve fewer integration points.</li>
 </ul>
-</section>
-<section id="slide-org915b107">
-<h3 id="org915b107">Gaussian Quadrature Rules</h3>
+</div>
+</div>
+</div>
+<div id="outline-container-orgf1bc23e" class="outline-3">
+<h3 id="orgf1bc23e">Gaussian Quadrature Rules</h3>
+<div class="outline-text-3" id="text-orgf1bc23e">
 
-<div id="org6a009c7" class="figure">
-<p><img src="./6.fig19-gauss1d12.png" alt="6.fig19-gauss1d12.png" />
+<div id="org851974d" class="figure">
+<p><img src="./6.fig19-gauss1d12.png" alt="6.fig19-gauss1d12.png" width="700px" style="&quot;display: block; margin: auto&quot;" />
 </p>
 </div>
 
-</section>
-<section>
 
-<div id="org2c2e42f" class="figure">
-<p><img src="./6.fig20-gauss1d3.png" alt="6.fig20-gauss1d3.png" />
+<div id="org8a0c19f" class="figure">
+<p><img src="./6.fig20-gauss1d3.png" alt="6.fig20-gauss1d3.png" width="700px" style="&quot;display: block; margin: auto&quot;" />
 </p>
 </div>
-</section>
-<section id="slide-org4fe74fb">
-<h4 id="org4fe74fb">Example Derivation for \(n_\mathrm{int}=2\)</h4>
+</div>
+<div id="outline-container-org58a7687" class="outline-4">
+<h4 id="org58a7687">Example Derivation for \(n_\mathrm{int}=2\)</h4>
+<div class="outline-text-4" id="text-org58a7687">
 
-<div id="org9b44afa" class="figure">
-<p><img src="./6.fig21-gauss1d2example.png" alt="6.fig21-gauss1d2example.png" />
+<div id="org0389703" class="figure">
+<p><img src="./6.fig21-gauss1d2example.png" alt="6.fig21-gauss1d2example.png" width="700px" style="&quot;display: block; margin: auto&quot;" />
 </p>
 </div>
-</section>
-<section id="slide-orga34a437">
-<h3 id="orga34a437">Gauss Quadrature in Several Dimensions</h3>
+</div>
+</div>
+</div>
+<div id="outline-container-org235fb39" class="outline-3">
+<h3 id="org235fb39">Gauss Quadrature in Several Dimensions</h3>
+<div class="outline-text-3" id="text-org235fb39">
 <p>
 Gaussian rules for integrals in several dimensions are constructed by employing one-dimensional Gaussian rules on each coordinate separately. For example in two dimensions
-<img src="./6.fig22-gaussndrule.png" alt="6.fig22-gaussndrule.png" />
 </p>
 
-</section>
-<section>
+<div id="org57691fd" class="figure">
+<p><img src="./6.fig22-gaussndrule.png" alt="6.fig22-gaussndrule.png" width="700px" style="&quot;display: block; margin: auto&quot;" />
+</p>
+</div>
+
 <p>
 It is frequently preferable to tabulate multidimensional rules in terms of a single index so that we would have
-<img src="./6.fig23-gauss2drule1sum.png" alt="6.fig23-gauss2drule1sum.png" />
 </p>
-</section>
-</section>
-<section>
-<section id="slide-shape_subroutines">
+
+<div id="org84a9fb7" class="figure">
+<p><img src="./6.fig23-gauss2drule1sum.png" alt="6.fig23-gauss2drule1sum.png" width="700px" style="&quot;display: block; margin: auto&quot;" />
+</p>
+</div>
+</div>
+</div>
+</div>
+<div id="outline-container-shape_subroutines" class="outline-2">
 <h2 id="shape_subroutines">(\(\S3.9\)) Shape Function Subroutines</h2>
-<ul>
-<li class="fragment appear"><p>
+<div class="outline-text-2" id="text-shape_subroutines">
+<ul class="org-ul">
+<li><p>
 Calculation of shape functions and their derivatives are needed at the element level. Consider the case \(n_{sd}=2\) for simplicity. The derivatives of \(N_a\) with respect to \(x\) and \(y\) may be evaluated with the ais of the chain rule.
 </p>
-<div>
 \begin{align}
 N_{a,x} = N_{a,\xi} \xi_{,x} + N_{a,\eta} \eta_{,x} \\
 N_{a,y} = N_{a,\xi} \xi_{,y} + N_{a,\eta} \eta_{,y}
-\end{align}
-
-</div></li>
-<li class="fragment appear">These relations may be recast in the following matrix form
+\end{align}</li>
+<li>These relations may be recast in the following matrix form
 \[ \langle N_{a,x}, N_{a,y}\rangle = \langle N_{a,\xi}, N_{a,\eta} \rangle \begin{bmatrix} \xi_{,x} & \xi_{,y} \\ \eta_{,x} & \eta_{,y} \end{bmatrix} \]</li>
-<li class="fragment appear">The derivatives of \(N_{a,\xi}\) and \(N_{a,\eta}\) may be explicitly computed. However, the terms in the (Jacobian) matrix cannot be directly computed since we do not have explicit expressions \(\xi=\xi(x,y)\) and \(\eta=\eta(x,y)\).</li>
-
+<li>The derivatives of \(N_{a,\xi}\) and \(N_{a,\eta}\) may be explicitly computed. However, the terms in the (Jacobian) matrix cannot be directly computed since we do not have explicit expressions \(\xi=\xi(x,y)\) and \(\eta=\eta(x,y)\).</li>
 </ul>
 
-</section>
-<section>
 
-<div id="org4d2a84d" class="figure">
-<p><img src="./6.fig24-computejacobian.png" alt="6.fig24-computejacobian.png" />
+<div id="org61cd44e" class="figure">
+<p><img src="./6.fig24-computejacobian.png" alt="6.fig24-computejacobian.png" width="700px" style="&quot;display: block; margin: auto&quot;" />
 </p>
 </div>
 
-</section>
-<section>
-<ul>
-<li>All the preceding relations are typically evaluated in <b><i>shape function subroutines</i></b>. It is convenient to segregate the calculations into those which can be perfomed once and for all elements of the same type (i.e., and <b><i>element group</i></b>) and those which need to be repeated for each element.
-<img src="./6.fig25-elementcommoncalc.png" alt="6.fig25-elementcommoncalc.png" /></li>
+<ul class="org-ul">
+<li><p>
+All the preceding relations are typically evaluated in <b><i>shape function subroutines</i></b>. It is convenient to segregate the calculations into those which can be perfomed once and for all elements of the same type (i.e., and <b><i>element group</i></b>) and those which need to be repeated for each element.
+</p>
+
+<div id="orgd5e6150" class="figure">
+<p><img src="./6.fig25-elementcommoncalc.png" alt="6.fig25-elementcommoncalc.png" width="700px" style="&quot;display: block; margin: auto&quot;" />
+</p>
+</div></li>
 <li>The subroutine QDCSHL performs these calculations for the four-node bilinear quadrilateral element in program DLEARN (see <a href="textbook/Ch11.pdf">Chapter 11</a>).</li>
-
 </ul>
 
-</section>
-<section>
 
-<div id="org26d021d" class="figure">
-<p><img src="./6.fig26-elementspecificcalc.png" alt="6.fig26-elementspecificcalc.png" />
+<div id="org5dfce10" class="figure">
+<p><img src="./6.fig26-elementspecificcalc.png" alt="6.fig26-elementspecificcalc.png" width="700px" style="&quot;display: block; margin: auto&quot;" />
 </p>
 </div>
-</section>
-</section>
-<section>
-<section id="slide-orgc847484">
-<h2 id="orgc847484">(\(\S3.10\)) Stiffness Coding Styles</h2>
-<ul>
-<li>Programming an element stiffness matrix is an essential step in learning the finite element method. Below is one way to go about this.
-<img src="./6.fig27-implementation1.png" alt="6.fig27-implementation1.png" /></li>
+</div>
+</div>
+<div id="outline-container-org4bbad54" class="outline-2">
+<h2 id="org4bbad54">(\(\S3.10\)) Stiffness Coding Styles</h2>
+<div class="outline-text-2" id="text-org4bbad54">
+<ul class="org-ul">
+<li><p>
+Programming an element stiffness matrix is an essential step in learning the finite element method. Below is one way to go about this.
+</p>
 
+<div id="orgff28ca4" class="figure">
+<p><img src="./6.fig27-implementation1.png" alt="6.fig27-implementation1.png" width="700px" style="&quot;display: block; margin: auto&quot;" />
+</p>
+</div></li>
 </ul>
 
-</section>
-<section>
 
-<div id="orgcfcc8df" class="figure">
-<p><img src="./6.fig28-implementation1steps.png" alt="6.fig28-implementation1steps.png" />
+<div id="orgd1e9559" class="figure">
+<p><img src="./6.fig28-implementation1steps.png" alt="6.fig28-implementation1steps.png" width="700px" style="&quot;display: block; margin: auto&quot;" />
 </p>
 </div>
-</section>
-<section id="slide-orgc3ab700">
-<h3 id="orgc3ab700">Example</h3>
+</div>
+<div id="outline-container-orgdbe801e" class="outline-3">
+<h3 id="orgdbe801e">Example</h3>
+<div class="outline-text-3" id="text-orgdbe801e">
 
-<div id="org342dc21" class="figure">
-<p><img src="./6.fig29-example-p1.png" alt="6.fig29-example-p1.png" />
+<div id="orge7e046d" class="figure">
+<p><img src="./6.fig29-example-p1.png" alt="6.fig29-example-p1.png" width="700px" style="&quot;display: block; margin: auto&quot;" />
 </p>
 </div>
 
-</section>
-<section>
 
-<div id="org5569d46" class="figure">
-<p><img src="./6.fig30-example-p2.png" alt="6.fig30-example-p2.png" />
+<div id="orgc57c27a" class="figure">
+<p><img src="./6.fig30-example-p2.png" alt="6.fig30-example-p2.png" width="700px" style="&quot;display: block; margin: auto&quot;" />
 </p>
 </div>
-</section>
-</section>
 </div>
 </div>
-<script src="https://cdn.jsdelivr.net/npm/reveal.js/dist/reveal.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/reveal.js/plugin/notes/notes.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/reveal.js/plugin/math/math.js"></script>
-<script>
-// Full list of configuration options available here:
-// https://github.com/hakimel/reveal.js#configuration
-Reveal.initialize({
-
-controls: true,
-progress: true,
-history: false,
-center: true,
-slideNumber: 'c',
-rollingLinks: false,
-keyboard: true,
-mouseWheel: false,
-fragmentInURL: false,
-hashOneBasedIndex: false,
-pdfSeparateFragments: true,
-overview: true,
-
-transition: 'convex',
-transitionSpeed: 'default',
-
-// Plugins with reveal.js 4.x and later
-plugins: [ RevealNotes, RevealMath ],
-
-// Optional libraries used to extend reveal.js
-dependencies: [
-]
-
-});
-</script>
+</div>
+</div>
+<div id="postamble" class="status">
+<p class="date">Date: 2026 Fall</p>
+<p class="author">Author: Fethi Okyar</p>
+<p class="validation"><a href="https://validator.w3.org/check?uri=referer">Validate</a></p>
+</div>
 </body>
 </html>

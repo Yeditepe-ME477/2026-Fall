@@ -57,12 +57,12 @@ Remarks:
 #+ATTR_REVEAL: :frag (appear)
 - In the weak formulation $\boldsymbol{x}$ is suppressed as an argument of $\boldsymbol{u}$. Thus $u(0)$ represents the funcion $\boldsymbol{u}$ of $\boldsymbol{x}$ at time 0 [i.e., $u(0) = u(\cdot,0)$].
 - The superposed dot is used to denote time differentiation.
-- Equation (7.1.11) is the weak formulation of the heat equation (7.1.5). and the heat-conduction boundary condition (7.1.7).
+- Equation (7.1.11) is the weak formulation of the heat equation (7.1.5) and the heat-conduction boundary condition (7.1.7).
 - (7.1.12) is the weak form of the initial condition (7.1.8).
 *** Conversion to the Galerkin Form
 #+ATTR_REVEAL: :frag (appear)
 - To develop the analogous Galerkin formulation, we proceed as in $\S2.4$.
-- The approximate weighting function space, $\mathcal{V}^h$, is identical to before.
+- The approximate weighting function space, $\mathcal{V}^h$, is identical as before.
 - Functions $u^h\in\mathcal\delta^h$ are built up in the usual way
   \[ u^h = v^h + \mathscr{g}^h \]
   where $v^h(t) \in \mathcal{V}^h$ (i.e., for each fixed $t$, $v^h(\cdot,t)$ is a function in $\mathscr{V}^h$) and $\mathscr{g}$ enables satisfaction of the temperature boundary condition.
@@ -97,7 +97,7 @@ Observe that the terms on the right-hand side of (8.1.9) are known. Once $v_{n+1
 ** Modal Reduction Technique
 #+ATTR_REVEAL: :frag (appear)
 - Recall that the generalized eigenvalue problem of the resulting matrix system is
-  \[ (\boldsymbol{K}] - \lambda_l^h \boldsymbol{M}) \boldsymbol{\psi}_l = \boldsymbol{0}, \hspace{2em} l\in\{1,2,\ldots,n_{eq}\} \]
+  \[ (\boldsymbol{K} - \lambda_l^h \boldsymbol{M}) \boldsymbol{\psi}_l = \boldsymbol{0}, \hspace{2em} l\in\{1,2,\ldots,n_{eq}\} \]
   where
   \[ 0\leq\lambda_1^h\leq\lambda_2^h\cdots\leq\lambda_{n_{eq}}^h \]
   and
@@ -109,15 +109,15 @@ Observe that the terms on the right-hand side of (8.1.9) are known. Once $v_{n+1
 *** Reconstructing the Solution
 #+ATTR_REVEAL: :frag (appear)
 - Let
-  \[ \boldsymbol{d}(t) = \sum_{(m=1)}^{n_{eq}} d_{(m)}(t) \boldsymbol\psi_m \]
+  \[ \boldsymbol{d}(t) = \sum_{m=1}^{n_{eq}} d_{(m)}(t) \boldsymbol\psi_m \]
   from which it follows
-  \[ \dot{\boldsymbol{d}}(t) = \sum_{(m=1)}^{n_{eq}} \dot{d}_{(m)}(t) \boldsymbol\psi_m \]
+  \[ \dot{\boldsymbol{d}}(t) = \sum_{m=1}^{n_{eq}} \dot{d}_{(m)}(t) \boldsymbol\psi_m \]
 - The scalar-valued functions $d_{(m)}(t)$ (*/Fourier coefficients/*) are obtained by premultiplying by $\boldsymbol\psi_m^T \boldsymbol{M}$ and invoking the orthonormality giving
   \[ d_{(l)}(t) = \boldsymbol\psi_l^T \boldsymbol{M} \boldsymbol{d}(t) \hspace{2em} \dot{d}_{(l)}(t) = \boldsymbol\psi_l^T \boldsymbol{M} \dot{\boldsymbol{d}}(t) \]
 *** Transforming the Governing Equations  
 #+ATTR_REVEAL: :frag (appear)
 - By the substitution of the above transformations the governing equation is transformed into a new form that reads
-  \[ \sum_{(m=1)}^{n_{eq}} (\dot{d}_{(m)} \boldsymbol\psi_l^T \boldsymbol{M} \boldsymbol\psi_m + d_{(m)} \boldsymbol\psi_l^T \boldsymbol{K} \boldsymbol\psi_m) = \boldsymbol\psi_l^T \boldsymbol{F} \]
+  \[ \sum_{m=1}^{n_{eq}} (\dot{d}_{(m)} \boldsymbol\psi_l^T \boldsymbol{M} \boldsymbol\psi_m + d_{(m)} \boldsymbol\psi_l^T \boldsymbol{K} \boldsymbol\psi_m) = \boldsymbol\psi_l^T \boldsymbol{F} \]
 - The $l^\mathrm{th}$ modal equation follows as
   \[ \dot{d}_{(l)} + \lambda_l^h d_{(l)} = F_{(l)} \hspace{2em} l=1,2,\ldots,n_{eq} \]
   where $F_{(l)}=\boldsymbol\psi_l^T \boldsymbol{F}(t)$.

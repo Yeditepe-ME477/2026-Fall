@@ -29,18 +29,18 @@ pre.src { font-size: 0.8em; color: white; background: black; padding: 10px; }
 <h2>Table of Contents</h2>
 <div id="text-table-of-contents" role="doc-toc">
 <ul>
-<li><a href="#/slide-orgbdbddc4">What Remains Ahead?</a></li>
-<li><a href="#/slide-orgcdf3168">(\(\S7.1\)) Parabolic Case: Heat Equation</a></li>
-<li><a href="#/slide-orga3234be">Algorithms for Solving Parabolic Problems</a></li>
-<li><a href="#/slide-orgef2e335">(\(\S8.2\)) Analysis of the Generalized Trapeziodal Method</a></li>
-<li><a href="#/slide-orgc272d64">(\(\S8.5\)) Modal Analysis</a></li>
+<li><a href="#/slide-orga86cb8d">What Remains Ahead?</a></li>
+<li><a href="#/slide-org5161777">(\(\S7.1\)) Parabolic Case: Heat Equation</a></li>
+<li><a href="#/slide-org555c609">Algorithms for Solving Parabolic Problems</a></li>
+<li><a href="#/slide-org99e5f02">(\(\S8.2\)) Analysis of the Generalized Trapeziodal Method</a></li>
+<li><a href="#/slide-orgdf6f004">(\(\S8.5\)) Modal Analysis</a></li>
 </ul>
 </div>
 </div>
 </section>
 <section>
-<section id="slide-orgbdbddc4">
-<h2 id="orgbdbddc4">What Remains Ahead?</h2>
+<section id="slide-orga86cb8d">
+<h2 id="orga86cb8d">What Remains Ahead?</h2>
 <p>
 <a href="./6.elementaryconcepts.html">\(\leftarrow\) Previous Lecture</a>, Next Lecture \(\rightarrow\)
 </p>
@@ -55,8 +55,8 @@ pre.src { font-size: 0.8em; color: white; background: black; padding: 10px; }
 </section>
 </section>
 <section>
-<section id="slide-orgcdf3168">
-<h2 id="orgcdf3168">(\(\S7.1\)) Parabolic Case: Heat Equation</h2>
+<section id="slide-org5161777">
+<h2 id="org5161777">(\(\S7.1\)) Parabolic Case: Heat Equation</h2>
 <ul>
 <li class="fragment appear">The heat equation is the prototypical &ldquo;parabolic&rdquo; partial differential equation of mathematical physics.</li>
 <li class="fragment appear">While the heat conduction of Ch.2 was restricted to &ldquo;steady&rdquo; heat conduction, it will be generalized here to a time dependent, &ldquo;transient&rdquo; heat conduction process.</li>
@@ -76,8 +76,8 @@ which means \(\mathscr{f}\) is a function of \(\boldsymbol{x}\in\Omega\) and \(t
 
 </ul>
 </section>
-<section id="slide-org6cb44c9">
-<h3 id="org6cb44c9">Initial Boundary Value Problems</h3>
+<section id="slide-org2d1166d">
+<h3 id="org2d1166d">Initial Boundary Value Problems</h3>
 <ul>
 <li class="fragment appear">By way of introducing time, \(t\) into our problem, it will be called an <i>initial</i> boundary value problem, which indicates that an <i>initialization</i> needs to be performed at the start of time, \(T=0\).</li>
 <li class="fragment appear">The <b><i>initial condition</i></b> on temperature is denoted by
@@ -87,16 +87,16 @@ which means \(\mathscr{f}\) is a function of \(\boldsymbol{x}\in\Omega\) and \(t
 
 </ul>
 </section>
-<section id="slide-org7ca1f05">
-<h3 id="org7ca1f05">The Strong Form</h3>
+<section id="slide-org073227b">
+<h3 id="org073227b">The Strong Form</h3>
 
-<div id="org5f7a0ab" class="figure">
+<div id="orgbe6bb58" class="figure">
 <p><img src="./7.fig1-strongform.png" alt="7.fig1-strongform.png" />
 </p>
 </div>
 </section>
-<section id="slide-orgac336ff">
-<h4 id="orgac336ff">Conversion to the Weak Form</h4>
+<section id="slide-org1565828">
+<h4 id="org1565828">Conversion to the Weak Form</h4>
 <ul>
 <li class="fragment appear">Let \(\mathcal{V}\) denote the usual space of weighting (test) functions satisfying zero-temperature (\(\mathscr{g}\) type/essential) boundary conditions.</li>
 <li class="fragment appear">Note that functions in \(\mathcal{V}\) <i>do not</i> depend on time in any way.</li>
@@ -105,8 +105,8 @@ which means \(\mathscr{f}\) is a function of \(\boldsymbol{x}\in\Omega\) and \(t
 
 </ul>
 </section>
-<section id="slide-orgfef0240">
-<h3 id="orgfef0240">The Weak Form</h3>
+<section id="slide-org66b1ffd">
+<h3 id="org66b1ffd">The Weak Form</h3>
 <p>
 <img src="./7.fig2-weakform.png" alt="7.fig2-weakform.png" />
 Remarks:
@@ -114,32 +114,32 @@ Remarks:
 <ul>
 <li class="fragment appear">In the weak formulation \(\boldsymbol{x}\) is suppressed as an argument of \(\boldsymbol{u}\). Thus \(u(0)\) represents the funcion \(\boldsymbol{u}\) of \(\boldsymbol{x}\) at time 0 [i.e., \(u(0) = u(\cdot,0)\)].</li>
 <li class="fragment appear">The superposed dot is used to denote time differentiation.</li>
-<li class="fragment appear">Equation (7.1.11) is the weak formulation of the heat equation (7.1.5). and the heat-conduction boundary condition (7.1.7).</li>
+<li class="fragment appear">Equation (7.1.11) is the weak formulation of the heat equation (7.1.5) and the heat-conduction boundary condition (7.1.7).</li>
 <li class="fragment appear">(7.1.12) is the weak form of the initial condition (7.1.8).</li>
 
 </ul>
 </section>
-<section id="slide-orge1e8575">
-<h4 id="orge1e8575">Conversion to the Galerkin Form</h4>
+<section id="slide-org46b04dc">
+<h4 id="org46b04dc">Conversion to the Galerkin Form</h4>
 <ul>
 <li class="fragment appear">To develop the analogous Galerkin formulation, we proceed as in \(\S2.4\).</li>
-<li class="fragment appear">The approximate weighting function space, \(\mathcal{V}^h\), is identical to before.</li>
+<li class="fragment appear">The approximate weighting function space, \(\mathcal{V}^h\), is identical as before.</li>
 <li class="fragment appear">Functions \(u^h\in\mathcal\delta^h\) are built up in the usual way
 \[ u^h = v^h + \mathscr{g}^h \]
 where \(v^h(t) \in \mathcal{V}^h\) (i.e., for each fixed \(t\), \(v^h(\cdot,t)\) is a function in \(\mathscr{V}^h\)) and \(\mathscr{g}\) enables satisfaction of the temperature boundary condition.</li>
 
 </ul>
 </section>
-<section id="slide-orga3b551e">
-<h3 id="orga3b551e">The Galerkin Form</h3>
+<section id="slide-org8fe59df">
+<h3 id="org8fe59df">The Galerkin Form</h3>
 
-<div id="orga5d5044" class="figure">
+<div id="org32fe87f" class="figure">
 <p><img src="./7.fig3-galerkinform.png" alt="7.fig3-galerkinform.png" />
 </p>
 </div>
 </section>
-<section id="slide-org9d80c03">
-<h4 id="org9d80c03">Conversion to Matrix Form</h4>
+<section id="slide-org446a0b2">
+<h4 id="org446a0b2">Conversion to Matrix Form</h4>
 <ul>
 <li class="fragment appear">The matrix equations require representations of \(v^h\) and \(\mathscr{g}^h\) in terms of basis functions.</li>
 <li class="fragment appear"><p>
@@ -157,75 +157,75 @@ v^h(\boldsymbol{x},t) = \sum_{A\in\eta-\eta_g} N_A(\boldsymbol{x})\,d_A(t) \\
 
 </ul>
 </section>
-<section id="slide-org5eb6869">
-<h3 id="org5eb6869">The Matrix Form</h3>
+<section id="slide-orge083fa5">
+<h3 id="orge083fa5">The Matrix Form</h3>
 
-<div id="orgf41e160" class="figure">
+<div id="org3e252bd" class="figure">
 <p><img src="./7.fig4-matrixform.png" alt="7.fig4-matrixform.png" />
 </p>
 </div>
 </section>
-<section id="slide-orgad0354b">
-<h4 id="orgad0354b">Remarks</h4>
+<section id="slide-org9ed0709">
+<h4 id="org9ed0709">Remarks</h4>
 
-<div id="org2a9fb51" class="figure">
+<div id="org33b889a" class="figure">
 <p><img src="./7.fig5-remarks.png" alt="7.fig5-remarks.png" />
 </p>
 </div>
 </section>
 </section>
 <section>
-<section id="slide-orga3234be">
-<h2 id="orga3234be">Algorithms for Solving Parabolic Problems</h2>
-<div class="outline-text-2" id="text-orga3234be">
+<section id="slide-org555c609">
+<h2 id="org555c609">Algorithms for Solving Parabolic Problems</h2>
+<div class="outline-text-2" id="text-org555c609">
 </div>
 </section>
-<section id="slide-org6cf5d63">
-<h3 id="org6cf5d63">(\(\S8.1\)) The One-Step Algorithm for the Semidiscrete Heat Equation</h3>
+<section id="slide-org42e4f59">
+<h3 id="org42e4f59">(\(\S8.1\)) The One-Step Algorithm for the Semidiscrete Heat Equation</h3>
 
-<div id="org7231a6e" class="figure">
+<div id="org9ff5f63" class="figure">
 <p><img src="./7.fig6-p459.png" alt="7.fig6-p459.png" />
 </p>
 </div>
 </section>
-<section id="slide-orgd41bb9d">
-<h4 id="orgd41bb9d">General Trapeziodal Family of Methods</h4>
+<section id="slide-org00e173f">
+<h4 id="org00e173f">General Trapeziodal Family of Methods</h4>
 
-<div id="orgb94fdf3" class="figure">
+<div id="org25efbd3" class="figure">
 <p><img src="./7.fig7-p460top.png" alt="7.fig7-p460top.png" />
 </p>
 </div>
 </section>
-<section id="slide-org7aa7bbf">
-<h4 id="org7aa7bbf">Implentation 1: v-form</h4>
+<section id="slide-org28dca57">
+<h4 id="org28dca57">Implentation 1: v-form</h4>
 <p>
 <img src="./7.fig8-p460bot.png" alt="7.fig8-p460bot.png" />
 Observe that the terms on the right-hand side of (8.1.9) are known. Once \(v_{n+1}\) is determined, (8.1.8) serves to define \(\boldsymbol{d}_{n+1}\) and so on.
 </p>
 </section>
-<section id="slide-org33c1ab5">
-<h4 id="org33c1ab5">Remarks</h4>
+<section id="slide-orgaf554d6">
+<h4 id="orgaf554d6">Remarks</h4>
 
-<div id="org41d7892" class="figure">
+<div id="org608889a" class="figure">
 <p><img src="./7.fig9-p461top.png" alt="7.fig9-p461top.png" />
 </p>
 </div>
 </section>
 </section>
 <section>
-<section id="slide-orgef2e335">
-<h2 id="orgef2e335">(\(\S8.2\)) Analysis of the Generalized Trapeziodal Method</h2>
+<section id="slide-org99e5f02">
+<h2 id="org99e5f02">(\(\S8.2\)) Analysis of the Generalized Trapeziodal Method</h2>
 
-<div id="org94c3536" class="figure">
+<div id="orgf11f877" class="figure">
 <p><img src="./7.fig10-gtmethodanalysis.png" alt="7.fig10-gtmethodanalysis.png" />
 </p>
 </div>
 </section>
-<section id="slide-org6aa6bbd">
-<h3 id="org6aa6bbd">Modal Reduction Technique</h3>
+<section id="slide-org62b7801">
+<h3 id="org62b7801">Modal Reduction Technique</h3>
 <ul>
 <li class="fragment appear">Recall that the generalized eigenvalue problem of the resulting matrix system is
-\[ (\boldsymbol{K}] - \lambda_l^h \boldsymbol{M}) \boldsymbol{\psi}_l = \boldsymbol{0}, \hspace{2em} l\in\{1,2,\ldots,n_{eq}\} \]
+\[ (\boldsymbol{K} - \lambda_l^h \boldsymbol{M}) \boldsymbol{\psi}_l = \boldsymbol{0}, \hspace{2em} l\in\{1,2,\ldots,n_{eq}\} \]
 where
 \[ 0\leq\lambda_1^h\leq\lambda_2^h\cdots\leq\lambda_{n_{eq}}^h \]
 and
@@ -237,23 +237,23 @@ and
 
 </ul>
 </section>
-<section id="slide-orga68462a">
-<h4 id="orga68462a">Reconstructing the Solution</h4>
+<section id="slide-org5303023">
+<h4 id="org5303023">Reconstructing the Solution</h4>
 <ul>
 <li class="fragment appear">Let
-\[ \boldsymbol{d}(t) = \sum_{(m=1)}^{n_{eq}} d_{(m)}(t) \boldsymbol\psi_m \]
+\[ \boldsymbol{d}(t) = \sum_{m=1}^{n_{eq}} d_{(m)}(t) \boldsymbol\psi_m \]
 from which it follows
-\[ \dot{\boldsymbol{d}}(t) = \sum_{(m=1)}^{n_{eq}} \dot{d}_{(m)}(t) \boldsymbol\psi_m \]</li>
+\[ \dot{\boldsymbol{d}}(t) = \sum_{m=1}^{n_{eq}} \dot{d}_{(m)}(t) \boldsymbol\psi_m \]</li>
 <li class="fragment appear">The scalar-valued functions \(d_{(m)}(t)\) (<b><i>Fourier coefficients</i></b>) are obtained by premultiplying by \(\boldsymbol\psi_m^T \boldsymbol{M}\) and invoking the orthonormality giving
 \[ d_{(l)}(t) = \boldsymbol\psi_l^T \boldsymbol{M} \boldsymbol{d}(t) \hspace{2em} \dot{d}_{(l)}(t) = \boldsymbol\psi_l^T \boldsymbol{M} \dot{\boldsymbol{d}}(t) \]</li>
 
 </ul>
 </section>
-<section id="slide-org14809ec">
-<h4 id="org14809ec">Transforming the Governing Equations</h4>
+<section id="slide-orge1a1543">
+<h4 id="orge1a1543">Transforming the Governing Equations</h4>
 <ul>
 <li class="fragment appear">By the substitution of the above transformations the governing equation is transformed into a new form that reads
-\[ \sum_{(m=1)}^{n_{eq}} (\dot{d}_{(m)} \boldsymbol\psi_l^T \boldsymbol{M} \boldsymbol\psi_m + d_{(m)} \boldsymbol\psi_l^T \boldsymbol{K} \boldsymbol\psi_m) = \boldsymbol\psi_l^T \boldsymbol{F} \]</li>
+\[ \sum_{m=1}^{n_{eq}} (\dot{d}_{(m)} \boldsymbol\psi_l^T \boldsymbol{M} \boldsymbol\psi_m + d_{(m)} \boldsymbol\psi_l^T \boldsymbol{K} \boldsymbol\psi_m) = \boldsymbol\psi_l^T \boldsymbol{F} \]</li>
 <li class="fragment appear">The \(l^\mathrm{th}\) modal equation follows as
 \[ \dot{d}_{(l)} + \lambda_l^h d_{(l)} = F_{(l)} \hspace{2em} l=1,2,\ldots,n_{eq} \]
 where \(F_{(l)}=\boldsymbol\psi_l^T \boldsymbol{F}(t)\).</li>
@@ -262,16 +262,16 @@ where \(F_{(l)}=\boldsymbol\psi_l^T \boldsymbol{F}(t)\).</li>
 
 </ul>
 </section>
-<section id="slide-org56c6ff4">
-<h4 id="org56c6ff4">Operational Symmetry</h4>
+<section id="slide-orgd29381b">
+<h4 id="orgd29381b">Operational Symmetry</h4>
 
-<div id="org3fb93ac" class="figure">
+<div id="orgf23b9ce" class="figure">
 <p><img src="./7.fig11-operationalsymmetry.png" alt="7.fig11-operationalsymmetry.png" />
 </p>
 </div>
 </section>
-<section id="slide-org9007324">
-<h3 id="org9007324">Stability</h3>
+<section id="slide-orgc278498">
+<h3 id="orgc278498">Stability</h3>
 <ul>
 <li class="fragment appear">As a result of temporal discretization followed by modal decomposition, or vice versa, a so-called <i>homogeneous temporally discrete model equation</i> is found, which is stated
 \[ (1+\alpha\Delta t \lambda^h) d_{n+1} = (1-(1-\alpha)\delta t\ \lambda^h) d_n \]
@@ -282,33 +282,33 @@ where \(A = (1-(1-\alpha)\delta t\ \lambda^h)/(1+\alpha\Delta t \lambda^h)\) is 
 
 </ul>
 </section>
-<section id="slide-org0970667">
-<h4 id="org0970667">Stability Ruleset</h4>
+<section id="slide-orgb072c26">
+<h4 id="orgb072c26">Stability Ruleset</h4>
 <p>
 The outcome of the analysis in terms of method&rsquo;s stability is summarized below.
 <img src="./7.fig12-stabilityruleset.png" alt="7.fig12-stabilityruleset.png" />
 </p>
 </section>
-<section id="slide-org2cfc72e">
-<h4 id="org2cfc72e">Stability Diagram</h4>
+<section id="slide-org1db9864">
+<h4 id="org1db9864">Stability Diagram</h4>
 
-<div id="org6415897" class="figure">
+<div id="orgddf3b42" class="figure">
 <p><img src="./7.fig13-stabilitydiagram.png" alt="7.fig13-stabilitydiagram.png" />
 </p>
 </div>
 </section>
-<section id="slide-org71f26c0">
-<h3 id="org71f26c0">Convergence</h3>
+<section id="slide-org0aa9ebe">
+<h3 id="org0aa9ebe">Convergence</h3>
 
-<div id="org65afeb5" class="figure">
+<div id="orge9a6583" class="figure">
 <p><img src="./7.fig14-convergence.png" alt="7.fig14-convergence.png" />
 </p>
 </div>
 </section>
 </section>
 <section>
-<section id="slide-orgc272d64">
-<h2 id="orgc272d64">(\(\S8.5\)) Modal Analysis</h2>
+<section id="slide-orgdf6f004">
+<h2 id="orgdf6f004">(\(\S8.5\)) Modal Analysis</h2>
 </section>
 </section>
 </div>
