@@ -1,350 +1,556 @@
-<!DOCTYPE html>
-<html lang="en">
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN"
+"http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en">
 <head>
-<meta charset="utf-8"/>
-<title><a href="https://yeditepe-me477.github.io/2026-Fall/7.parabolic.html">Formulation of Parabolic Problems</a></title>
-<meta name="author" content="Fethi Okyar"/>
-<meta name="description" content="Mathematical Language used in Continuum Mechanics and thus in modern Finite Element Method"/>
+<meta http-equiv="Content-Type" content="text/html;charset=utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>[[https://yeditepe-me477.github.io/2026-Fall/7.parabolic.html][Formulation of Parabolic Problems]]</title>
+<meta name="author" content="Fethi Okyar" />
+<meta name="description" content="Mathematical Language used in Continuum Mechanics and thus in modern Finite Element Method" />
+<meta name="generator" content="Org Mode" />
 <style type="text/css">
-.underline { text-decoration: underline; }
+  #content { max-width: 60em; margin: auto; }
+  .title  { text-align: center;
+             margin-bottom: .2em; }
+  .subtitle { text-align: center;
+              font-size: medium;
+              font-weight: bold;
+              margin-top:0; }
+  .todo   { font-family: monospace; color: red; }
+  .done   { font-family: monospace; color: green; }
+  .priority { font-family: monospace; color: orange; }
+  .tag    { background-color: #eee; font-family: monospace;
+            padding: 2px; font-size: 80%; font-weight: normal; }
+  .timestamp { color: #bebebe; }
+  .timestamp-kwd { color: #5f9ea0; }
+  .org-right  { margin-left: auto; margin-right: 0px;  text-align: right; }
+  .org-left   { margin-left: 0px;  margin-right: auto; text-align: left; }
+  .org-center { margin-left: auto; margin-right: auto; text-align: center; }
+  .underline { text-decoration: underline; }
+  #postamble p, #preamble p { font-size: 90%; margin: .2em; }
+  p.verse { margin-left: 3%; }
+  pre {
+    border: 1px solid #e6e6e6;
+    border-radius: 3px;
+    background-color: #f2f2f2;
+    padding: 8pt;
+    font-family: monospace;
+    overflow: auto;
+    margin: 1.2em;
+  }
+  pre.src {
+    position: relative;
+    overflow: auto;
+  }
+  pre.src:before {
+    display: none;
+    position: absolute;
+    top: -8px;
+    right: 12px;
+    padding: 3px;
+    color: #555;
+    background-color: #f2f2f299;
+  }
+  pre.src:hover:before { display: inline; margin-top: 14px;}
+  /* Languages per Org manual */
+  pre.src-asymptote:before { content: 'Asymptote'; }
+  pre.src-awk:before { content: 'Awk'; }
+  pre.src-authinfo::before { content: 'Authinfo'; }
+  pre.src-c:before { content: 'C'; }
+  pre.src-C:before { content: 'C'; }
+  /* pre.src-C++ doesn't work in CSS */
+  pre.src-clojure:before { content: 'Clojure'; }
+  pre.src-css:before { content: 'CSS'; }
+  pre.src-D:before { content: 'D'; }
+  pre.src-ditaa:before { content: 'ditaa'; }
+  pre.src-dot:before { content: 'Graphviz'; }
+  pre.src-calc:before { content: 'Emacs Calc'; }
+  pre.src-emacs-lisp:before { content: 'Emacs Lisp'; }
+  pre.src-fortran:before { content: 'Fortran'; }
+  pre.src-gnuplot:before { content: 'gnuplot'; }
+  pre.src-haskell:before { content: 'Haskell'; }
+  pre.src-hledger:before { content: 'hledger'; }
+  pre.src-java:before { content: 'Java'; }
+  pre.src-js:before { content: 'JavaScript'; }
+  pre.src-latex:before { content: 'LaTeX'; }
+  pre.src-ledger:before { content: 'Ledger'; }
+  pre.src-lisp:before { content: 'Lisp'; }
+  pre.src-lilypond:before { content: 'Lilypond'; }
+  pre.src-lua:before { content: 'Lua'; }
+  pre.src-matlab:before { content: 'MATLAB'; }
+  pre.src-mscgen:before { content: 'Mscgen'; }
+  pre.src-ocaml:before { content: 'Objective Caml'; }
+  pre.src-octave:before { content: 'Octave'; }
+  pre.src-org:before { content: 'Org mode'; }
+  pre.src-oz:before { content: 'OZ'; }
+  pre.src-plantuml:before { content: 'Plantuml'; }
+  pre.src-processing:before { content: 'Processing.js'; }
+  pre.src-python:before { content: 'Python'; }
+  pre.src-R:before { content: 'R'; }
+  pre.src-ruby:before { content: 'Ruby'; }
+  pre.src-sass:before { content: 'Sass'; }
+  pre.src-scheme:before { content: 'Scheme'; }
+  pre.src-screen:before { content: 'Gnu Screen'; }
+  pre.src-sed:before { content: 'Sed'; }
+  pre.src-sh:before { content: 'shell'; }
+  pre.src-sql:before { content: 'SQL'; }
+  pre.src-sqlite:before { content: 'SQLite'; }
+  /* additional languages in org.el's org-babel-load-languages alist */
+  pre.src-forth:before { content: 'Forth'; }
+  pre.src-io:before { content: 'IO'; }
+  pre.src-J:before { content: 'J'; }
+  pre.src-makefile:before { content: 'Makefile'; }
+  pre.src-maxima:before { content: 'Maxima'; }
+  pre.src-perl:before { content: 'Perl'; }
+  pre.src-picolisp:before { content: 'Pico Lisp'; }
+  pre.src-scala:before { content: 'Scala'; }
+  pre.src-shell:before { content: 'Shell Script'; }
+  pre.src-ebnf2ps:before { content: 'ebfn2ps'; }
+  /* additional language identifiers per "defun org-babel-execute"
+       in ob-*.el */
+  pre.src-cpp:before  { content: 'C++'; }
+  pre.src-abc:before  { content: 'ABC'; }
+  pre.src-coq:before  { content: 'Coq'; }
+  pre.src-groovy:before  { content: 'Groovy'; }
+  /* additional language identifiers from org-babel-shell-names in
+     ob-shell.el: ob-shell is the only babel language using a lambda to put
+     the execution function name together. */
+  pre.src-bash:before  { content: 'bash'; }
+  pre.src-csh:before  { content: 'csh'; }
+  pre.src-ash:before  { content: 'ash'; }
+  pre.src-dash:before  { content: 'dash'; }
+  pre.src-ksh:before  { content: 'ksh'; }
+  pre.src-mksh:before  { content: 'mksh'; }
+  pre.src-posh:before  { content: 'posh'; }
+  /* Additional Emacs modes also supported by the LaTeX listings package */
+  pre.src-ada:before { content: 'Ada'; }
+  pre.src-asm:before { content: 'Assembler'; }
+  pre.src-caml:before { content: 'Caml'; }
+  pre.src-delphi:before { content: 'Delphi'; }
+  pre.src-html:before { content: 'HTML'; }
+  pre.src-idl:before { content: 'IDL'; }
+  pre.src-mercury:before { content: 'Mercury'; }
+  pre.src-metapost:before { content: 'MetaPost'; }
+  pre.src-modula-2:before { content: 'Modula-2'; }
+  pre.src-pascal:before { content: 'Pascal'; }
+  pre.src-ps:before { content: 'PostScript'; }
+  pre.src-prolog:before { content: 'Prolog'; }
+  pre.src-simula:before { content: 'Simula'; }
+  pre.src-tcl:before { content: 'tcl'; }
+  pre.src-tex:before { content: 'TeX'; }
+  pre.src-plain-tex:before { content: 'Plain TeX'; }
+  pre.src-verilog:before { content: 'Verilog'; }
+  pre.src-vhdl:before { content: 'VHDL'; }
+  pre.src-xml:before { content: 'XML'; }
+  pre.src-nxml:before { content: 'XML'; }
+  /* add a generic configuration mode; LaTeX export needs an additional
+     (add-to-list 'org-latex-listings-langs '(conf " ")) in .emacs */
+  pre.src-conf:before { content: 'Configuration File'; }
+
+  table { border-collapse:collapse; }
+  caption.t-above { caption-side: top; }
+  caption.t-bottom { caption-side: bottom; }
+  td, th { vertical-align:top;  }
+  th.org-right  { text-align: center;  }
+  th.org-left   { text-align: center;   }
+  th.org-center { text-align: center; }
+  td.org-right  { text-align: right;  }
+  td.org-left   { text-align: left;   }
+  td.org-center { text-align: center; }
+  dt { font-weight: bold; }
+  .footpara { display: inline; }
+  .footdef  { margin-bottom: 1em; }
+  .figure { padding: 1em; }
+  .figure p { text-align: center; }
+  .equation-container {
+    display: table;
+    text-align: center;
+    width: 100%;
+  }
+  .equation {
+    vertical-align: middle;
+  }
+  .equation-label {
+    display: table-cell;
+    text-align: right;
+    vertical-align: middle;
+  }
+  .inlinetask {
+    padding: 10px;
+    border: 2px solid gray;
+    margin: 10px;
+    background: #ffffcc;
+  }
+  #org-div-home-and-up
+   { text-align: right; font-size: 70%; white-space: nowrap; }
+  textarea { overflow-x: auto; }
+  .linenr { font-size: smaller }
+  .code-highlighted { background-color: #ffff00; }
+  .org-info-js_info-navigation { border-style: none; }
+  #org-info-js_console-label
+    { font-size: 10px; font-weight: bold; white-space: nowrap; }
+  .org-info-js_search-highlight
+    { background-color: #ffff00; color: #000000; font-weight: bold; }
+  .org-svg { }
 </style>
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js/dist/reveal.css"/>
-
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js/dist/theme/simple.css" id="theme"/>
-
-<link rel="stylesheet" href="./style.css"/>
-<script>MathJax = { tex: { tags: 'ams' } };</script>
 <style>
 pre.src { font-size: 0.8em; color: white; background: black; padding: 10px; }
 </style>
+<script>
+  window.MathJax = {
+    tex: {
+      ams: {
+        multlineWidth: '85%'
+      },
+      tags: 'ams',
+      tagSide: 'right',
+      tagIndent: '.8em'
+    },
+    chtml: {
+      scale: 1.0,
+      displayAlign: 'center',
+      displayIndent: '0em'
+    },
+    svg: {
+      scale: 1.0,
+      displayAlign: 'center',
+      displayIndent: '0em'
+    },
+    output: {
+      font: 'mathjax-modern',
+      displayOverflow: 'overflow'
+    }
+  };
+</script>
+
+<script
+  id="MathJax-script"
+  async
+  src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js">
+</script>
 </head>
 <body>
-<div class="reveal">
-<div class="slides">
-<section id="sec-title-slide">
-<h2><a href="https://yeditepe-me477.github.io/2026-Fall/7.parabolic.html">Formulation of Parabolic Problems</a></h2> <h3>Finite Element Method, ME 477</h3> <h4>2026 Fall</h4>
-</section>
-<section id="table-of-contents-section">
+<div id="content" class="content">
+<h1 class="title"><a href="https://yeditepe-me477.github.io/2026-Fall/7.parabolic.html">Formulation of Parabolic Problems</a>
+<br />
+<span class="subtitle">Finite Element Method, ME 477</span>
+</h1>
 <div id="table-of-contents" role="doc-toc">
 <h2>Table of Contents</h2>
 <div id="text-table-of-contents" role="doc-toc">
 <ul>
-<li><a href="#/slide-orga86cb8d">What Remains Ahead?</a></li>
-<li><a href="#/slide-org5161777">(\(\S7.1\)) Parabolic Case: Heat Equation</a></li>
-<li><a href="#/slide-org555c609">Algorithms for Solving Parabolic Problems</a></li>
-<li><a href="#/slide-org99e5f02">(\(\S8.2\)) Analysis of the Generalized Trapeziodal Method</a></li>
-<li><a href="#/slide-orgdf6f004">(\(\S8.5\)) Modal Analysis</a></li>
+<li><a href="#orgffc28ef">What Remains Ahead?</a></li>
+<li><a href="#org3acc6c7">(\(\S7.1\)) Parabolic Case: Heat Equation</a></li>
+<li><a href="#orgf2bfe8d">Algorithms for Solving Parabolic Problems</a></li>
+<li><a href="#org15f1c3f">(\(\S8.2\)) Analysis of the Generalized Trapeziodal Method</a></li>
+<li><a href="#org0271e9e">(\(\S8.5\)) Modal Analysis</a></li>
 </ul>
 </div>
 </div>
-</section>
-<section>
-<section id="slide-orga86cb8d">
-<h2 id="orga86cb8d">What Remains Ahead?</h2>
+<div id="outline-container-orgffc28ef" class="outline-2">
+<h2 id="orgffc28ef">What Remains Ahead?</h2>
+<div class="outline-text-2" id="text-orgffc28ef">
 <p>
 <a href="./6.elementaryconcepts.html">\(\leftarrow\) Previous Lecture</a>, Next Lecture \(\rightarrow\)
 </p>
-<ul>
-<li class="fragment appear">So far, we have dealt with <b><i>elliptic</i></b> partial differential equations (the strong form) of the <i>heat conduction</i> as well as <i>elastostatic</i> type problems</li>
-<li class="fragment appear">There was no <i>time</i> involved in these problems.</li>
-<li class="fragment appear">When time gets involved in the heat equation it becomes a <i>transient</i> solution and the problem type changes to <b><i>parabolic</i></b>. This will be the topic in the remaining part of this lecture.</li>
-<li class="fragment appear">Similarly, elastodynamic problems involve time, and they fall under the <b><i>hyperbolic</i></b> problem type. This will be taken in the next lecture.</li>
-<li class="fragment appear">Finally, it is of much interest in mechanics to perform an eigenvalue analsis of  <b><i>elliptic</i></b> type boundary-value problems. This will be topic of our final lecture in this course.</li>
-
+<ul class="org-ul">
+<li>So far, we have dealt with <b><i>elliptic</i></b> partial differential equations (the strong form) of the <i>heat conduction</i> as well as <i>elastostatic</i> type problems</li>
+<li>There was no <i>time</i> involved in these problems.</li>
+<li>When time gets involved in the heat equation it becomes a <i>transient</i> solution and the problem type changes to <b><i>parabolic</i></b>. This will be the topic in the remaining part of this lecture.</li>
+<li>Similarly, elastodynamic problems involve time, and they fall under the <b><i>hyperbolic</i></b> problem type. This will be taken in the next lecture.</li>
+<li>Finally, it is of much interest in mechanics to perform an eigenvalue analsis of  <b><i>elliptic</i></b> type boundary-value problems. This will be topic of our final lecture in this course.</li>
 </ul>
-</section>
-</section>
-<section>
-<section id="slide-org5161777">
-<h2 id="org5161777">(\(\S7.1\)) Parabolic Case: Heat Equation</h2>
-<ul>
-<li class="fragment appear">The heat equation is the prototypical &ldquo;parabolic&rdquo; partial differential equation of mathematical physics.</li>
-<li class="fragment appear">While the heat conduction of Ch.2 was restricted to &ldquo;steady&rdquo; heat conduction, it will be generalized here to a time dependent, &ldquo;transient&rdquo; heat conduction process.</li>
-<li class="fragment appear"><p>
+</div>
+</div>
+<div id="outline-container-org3acc6c7" class="outline-2">
+<h2 id="org3acc6c7">(\(\S7.1\)) Parabolic Case: Heat Equation</h2>
+<div class="outline-text-2" id="text-org3acc6c7">
+<ul class="org-ul">
+<li>The heat equation is the prototypical &ldquo;parabolic&rdquo; partial differential equation of mathematical physics.</li>
+<li>While the heat conduction of Ch.2 was restricted to &ldquo;steady&rdquo; heat conduction, it will be generalized here to a time dependent, &ldquo;transient&rdquo; heat conduction process.</li>
+<li><p>
 Here the data is viewed as a function of time, \(t\) as well as space, for example, the heat source term \(\mathscr{f}\) is written as
 \[ \mathscr{f}:\Omega\,\times\,]0,T[\,\to\mathbb{R} \]
 which means \(\mathscr{f}\) is a function of \(\boldsymbol{x}\in\Omega\) and \(t\in\,]0,T[\). Similarly the boundary data is also time-dependent:
 </p>
-<div>
 \begin{align}
 \mathscr{g}:\Gamma_g\,\times\,]0,T[\,\to\mathbb{R} \\
 \mathscr{h}:\Gamma_h\,\times\,]0,T[\,\to\mathbb{R} 
-\end{align}
-
-</div></li>
-<li class="fragment appear">Note that \(\Gamma_g\) and \(\Gamma_h\) are assumed <i>not</i> to vary with time.</li>
-
+\end{align}</li>
+<li>Note that \(\Gamma_g\) and \(\Gamma_h\) are assumed <i>not</i> to vary with time.</li>
 </ul>
-</section>
-<section id="slide-org2d1166d">
-<h3 id="org2d1166d">Initial Boundary Value Problems</h3>
-<ul>
-<li class="fragment appear">By way of introducing time, \(t\) into our problem, it will be called an <i>initial</i> boundary value problem, which indicates that an <i>initialization</i> needs to be performed at the start of time, \(T=0\).</li>
-<li class="fragment appear">The <b><i>initial condition</i></b> on temperature is denoted by
+</div>
+<div id="outline-container-org8fe74a8" class="outline-3">
+<h3 id="org8fe74a8">Initial Boundary Value Problems</h3>
+<div class="outline-text-3" id="text-org8fe74a8">
+<ul class="org-ul">
+<li>By way of introducing time, \(t\) into our problem, it will be called an <i>initial</i> boundary value problem, which indicates that an <i>initialization</i> needs to be performed at the start of time, \(T=0\).</li>
+<li>The <b><i>initial condition</i></b> on temperature is denoted by
 \[ u_0:\Omega\to\mathbb{R} \]</li>
-<li class="fragment appear">Two other material properties come into play: The <b><i>density</i></b>, \(\rho\), and <b><i>capacity</i></b>, \(c\); both are assumed positive functions of \(\boldsymbol{x}\in\Omega\).</li>
-<li class="fragment appear">Now the strong form may be set up next.</li>
-
+<li>Two other material properties come into play: The <b><i>density</i></b>, \(\rho\), and <b><i>capacity</i></b>, \(c\); both are assumed positive functions of \(\boldsymbol{x}\in\Omega\).</li>
+<li>Now the strong form may be set up next.</li>
 </ul>
-</section>
-<section id="slide-org073227b">
-<h3 id="org073227b">The Strong Form</h3>
+</div>
+</div>
+<div id="outline-container-orgda3d13d" class="outline-3">
+<h3 id="orgda3d13d">The Strong Form</h3>
+<div class="outline-text-3" id="text-orgda3d13d">
 
-<div id="orgbe6bb58" class="figure">
-<p><img src="./7.fig1-strongform.png" alt="7.fig1-strongform.png" />
+<div id="org7d8a640" class="figure">
+<p><img src="./7.fig1-strongform.png" alt="7.fig1-strongform.png" width="700px" style="&quot;display: block; margin: auto&quot;" />
 </p>
 </div>
-</section>
-<section id="slide-org1565828">
-<h4 id="org1565828">Conversion to the Weak Form</h4>
-<ul>
-<li class="fragment appear">Let \(\mathcal{V}\) denote the usual space of weighting (test) functions satisfying zero-temperature (\(\mathscr{g}\) type/essential) boundary conditions.</li>
-<li class="fragment appear">Note that functions in \(\mathcal{V}\) <i>do not</i> depend on time in any way.</li>
-<li class="fragment appear">Let \(\mathcal{\delta}\) denote the usual space of trial solutions where
+</div>
+<div id="outline-container-org5711794" class="outline-4">
+<h4 id="org5711794">Conversion to the Weak Form</h4>
+<div class="outline-text-4" id="text-org5711794">
+<ul class="org-ul">
+<li>Let \(\mathcal{V}\) denote the usual space of weighting (test) functions satisfying zero-temperature (\(\mathscr{g}\) type/essential) boundary conditions.</li>
+<li>Note that functions in \(\mathcal{V}\) <i>do not</i> depend on time in any way.</li>
+<li>Let \(\mathcal{\delta}\) denote the usual space of trial solutions where
 \[ \mathcal\delta = \left\{ \boldsymbol{u}(\cdot,t) | \boldsymbol{u}(\boldsymbol{x},t) = \mathscr{g}(\boldsymbol{x},t),\, \boldsymbol{x} \in \Gamma_g,\, \boldsymbol{u}(\cdot,t) \in H^1(\Omega) \right\} \]</li>
-
 </ul>
-</section>
-<section id="slide-org66b1ffd">
-<h3 id="org66b1ffd">The Weak Form</h3>
-<p>
-<img src="./7.fig2-weakform.png" alt="7.fig2-weakform.png" />
+</div>
+</div>
+</div>
+<div id="outline-container-orgc64124d" class="outline-3">
+<h3 id="orgc64124d">The Weak Form</h3>
+<div class="outline-text-3" id="text-orgc64124d">
+<p width="700px" style="&quot;display: block; margin: auto&quot;">
+<img src="./7.fig2-weakform.png" alt="7.fig2-weakform.png" width="700px" style="&quot;display: block; margin: auto&quot;" />
 Remarks:
 </p>
-<ul>
-<li class="fragment appear">In the weak formulation \(\boldsymbol{x}\) is suppressed as an argument of \(\boldsymbol{u}\). Thus \(u(0)\) represents the funcion \(\boldsymbol{u}\) of \(\boldsymbol{x}\) at time 0 [i.e., \(u(0) = u(\cdot,0)\)].</li>
-<li class="fragment appear">The superposed dot is used to denote time differentiation.</li>
-<li class="fragment appear">Equation (7.1.11) is the weak formulation of the heat equation (7.1.5) and the heat-conduction boundary condition (7.1.7).</li>
-<li class="fragment appear">(7.1.12) is the weak form of the initial condition (7.1.8).</li>
-
+<ul class="org-ul">
+<li>In the weak formulation \(\boldsymbol{x}\) is suppressed as an argument of \(\boldsymbol{u}\). Thus \(u(0)\) represents the funcion \(\boldsymbol{u}\) of \(\boldsymbol{x}\) at time 0 [i.e., \(u(0) = u(\cdot,0)\)].</li>
+<li>The superposed dot is used to denote time differentiation.</li>
+<li>Equation (7.1.11) is the weak formulation of the heat equation (7.1.5) and the heat-conduction boundary condition (7.1.7).</li>
+<li>(7.1.12) is the weak form of the initial condition (7.1.8).</li>
 </ul>
-</section>
-<section id="slide-org46b04dc">
-<h4 id="org46b04dc">Conversion to the Galerkin Form</h4>
-<ul>
-<li class="fragment appear">To develop the analogous Galerkin formulation, we proceed as in \(\S2.4\).</li>
-<li class="fragment appear">The approximate weighting function space, \(\mathcal{V}^h\), is identical as before.</li>
-<li class="fragment appear">Functions \(u^h\in\mathcal\delta^h\) are built up in the usual way
+</div>
+<div id="outline-container-org4895eb1" class="outline-4">
+<h4 id="org4895eb1">Conversion to the Galerkin Form</h4>
+<div class="outline-text-4" id="text-org4895eb1">
+<ul class="org-ul">
+<li>To develop the analogous Galerkin formulation, we proceed as in \(\S2.4\).</li>
+<li>The approximate weighting function space, \(\mathcal{V}^h\), is identical as before.</li>
+<li>Functions \(u^h\in\mathcal\delta^h\) are built up in the usual way
 \[ u^h = v^h + \mathscr{g}^h \]
 where \(v^h(t) \in \mathcal{V}^h\) (i.e., for each fixed \(t\), \(v^h(\cdot,t)\) is a function in \(\mathscr{V}^h\)) and \(\mathscr{g}\) enables satisfaction of the temperature boundary condition.</li>
-
 </ul>
-</section>
-<section id="slide-org8fe59df">
-<h3 id="org8fe59df">The Galerkin Form</h3>
+</div>
+</div>
+</div>
+<div id="outline-container-org677939c" class="outline-3">
+<h3 id="org677939c">The Galerkin Form</h3>
+<div class="outline-text-3" id="text-org677939c">
 
-<div id="org32fe87f" class="figure">
-<p><img src="./7.fig3-galerkinform.png" alt="7.fig3-galerkinform.png" />
+<div id="orgeb1f188" class="figure">
+<p><img src="./7.fig3-galerkinform.png" alt="7.fig3-galerkinform.png" width="700px" style="&quot;display: block; margin: auto&quot;" />
 </p>
 </div>
-</section>
-<section id="slide-org446a0b2">
-<h4 id="org446a0b2">Conversion to Matrix Form</h4>
-<ul>
-<li class="fragment appear">The matrix equations require representations of \(v^h\) and \(\mathscr{g}^h\) in terms of basis functions.</li>
-<li class="fragment appear"><p>
+</div>
+<div id="outline-container-org7702964" class="outline-4">
+<h4 id="org7702964">Conversion to Matrix Form</h4>
+<div class="outline-text-4" id="text-org7702964">
+<ul class="org-ul">
+<li>The matrix equations require representations of \(v^h\) and \(\mathscr{g}^h\) in terms of basis functions.</li>
+<li><p>
 These are given by
 </p>
-<div>
 \begin{align}
 v^h(\boldsymbol{x},t) = \sum_{A\in\eta-\eta_g} N_A(\boldsymbol{x})\,d_A(t) \\
 \mathscr{g}^h(\boldsymbol{x},t) = \sum_{A\in\eta_g} N_A(\boldsymbol{x})\, \mathscr{g}_A(t)
-\end{align}
-
-</div></li>
-<li class="fragment appear">Note that the time dependence is carried by the nodal values (i.e., the \(d_A\) and \(\mathscr{g}_A\) terms).</li>
-<li class="fragment appear">The shape functions are identical to those used previously, and they are <i>not</i> time-dependent.</li>
-
+\end{align}</li>
+<li>Note that the time dependence is carried by the nodal values (i.e., the \(d_A\) and \(\mathscr{g}_A\) terms).</li>
+<li>The shape functions are identical to those used previously, and they are <i>not</i> time-dependent.</li>
 </ul>
-</section>
-<section id="slide-orge083fa5">
-<h3 id="orge083fa5">The Matrix Form</h3>
+</div>
+</div>
+</div>
+<div id="outline-container-org866a5b3" class="outline-3">
+<h3 id="org866a5b3">The Matrix Form</h3>
+<div class="outline-text-3" id="text-org866a5b3">
 
-<div id="org3e252bd" class="figure">
-<p><img src="./7.fig4-matrixform.png" alt="7.fig4-matrixform.png" />
+<div id="org8fa3b25" class="figure">
+<p><img src="./7.fig4-matrixform.png" alt="7.fig4-matrixform.png" width="700px" style="&quot;display: block; margin: auto&quot;" />
 </p>
 </div>
-</section>
-<section id="slide-org9ed0709">
-<h4 id="org9ed0709">Remarks</h4>
+</div>
+<div id="outline-container-org0afce94" class="outline-4">
+<h4 id="org0afce94">Remarks</h4>
+<div class="outline-text-4" id="text-org0afce94">
 
-<div id="org33b889a" class="figure">
-<p><img src="./7.fig5-remarks.png" alt="7.fig5-remarks.png" />
+<div id="orgc2c3c94" class="figure">
+<p><img src="./7.fig5-remarks.png" alt="7.fig5-remarks.png" width="700px" style="&quot;display: block; margin: auto&quot;" />
 </p>
 </div>
-</section>
-</section>
-<section>
-<section id="slide-org555c609">
-<h2 id="org555c609">Algorithms for Solving Parabolic Problems</h2>
-<div class="outline-text-2" id="text-org555c609">
 </div>
-</section>
-<section id="slide-org42e4f59">
-<h3 id="org42e4f59">(\(\S8.1\)) The One-Step Algorithm for the Semidiscrete Heat Equation</h3>
+</div>
+</div>
+</div>
+<div id="outline-container-orgf2bfe8d" class="outline-2">
+<h2 id="orgf2bfe8d">Algorithms for Solving Parabolic Problems</h2>
+<div class="outline-text-2" id="text-orgf2bfe8d">
+</div>
+<div id="outline-container-orga638e94" class="outline-3">
+<h3 id="orga638e94">(\(\S8.1\)) The One-Step Algorithm for the Semidiscrete Heat Equation</h3>
+<div class="outline-text-3" id="text-orga638e94">
 
-<div id="org9ff5f63" class="figure">
-<p><img src="./7.fig6-p459.png" alt="7.fig6-p459.png" />
+<div id="orgd07367b" class="figure">
+<p><img src="./7.fig6-p459.png" alt="7.fig6-p459.png" width="700px" style="&quot;display: block; margin: auto&quot;" />
 </p>
 </div>
-</section>
-<section id="slide-org00e173f">
-<h4 id="org00e173f">General Trapeziodal Family of Methods</h4>
+</div>
+<div id="outline-container-org1b5c5df" class="outline-4">
+<h4 id="org1b5c5df">General Trapeziodal Family of Methods</h4>
+<div class="outline-text-4" id="text-org1b5c5df">
 
-<div id="org25efbd3" class="figure">
-<p><img src="./7.fig7-p460top.png" alt="7.fig7-p460top.png" />
+<div id="orgf3f2393" class="figure">
+<p><img src="./7.fig7-p460top.png" alt="7.fig7-p460top.png" width="700px" style="&quot;display: block; margin: auto&quot;" />
 </p>
 </div>
-</section>
-<section id="slide-org28dca57">
-<h4 id="org28dca57">Implentation 1: v-form</h4>
-<p>
-<img src="./7.fig8-p460bot.png" alt="7.fig8-p460bot.png" />
+</div>
+</div>
+<div id="outline-container-orgd7451af" class="outline-4">
+<h4 id="orgd7451af">Implentation 1: v-form</h4>
+<div class="outline-text-4" id="text-orgd7451af">
+<p width="700px" style="&quot;display: block; margin: auto&quot;">
+<img src="./7.fig8-p460bot.png" alt="7.fig8-p460bot.png" width="700px" style="&quot;display: block; margin: auto&quot;" />
 Observe that the terms on the right-hand side of (8.1.9) are known. Once \(v_{n+1}\) is determined, (8.1.8) serves to define \(\boldsymbol{d}_{n+1}\) and so on.
 </p>
-</section>
-<section id="slide-orgaf554d6">
-<h4 id="orgaf554d6">Remarks</h4>
+</div>
+</div>
+<div id="outline-container-orgc928488" class="outline-4">
+<h4 id="orgc928488">Remarks</h4>
+<div class="outline-text-4" id="text-orgc928488">
 
-<div id="org608889a" class="figure">
-<p><img src="./7.fig9-p461top.png" alt="7.fig9-p461top.png" />
+<div id="orgfa556ba" class="figure">
+<p><img src="./7.fig9-p461top.png" alt="7.fig9-p461top.png" width="700px" style="&quot;display: block; margin: auto&quot;" />
 </p>
 </div>
-</section>
-</section>
-<section>
-<section id="slide-org99e5f02">
-<h2 id="org99e5f02">(\(\S8.2\)) Analysis of the Generalized Trapeziodal Method</h2>
+</div>
+</div>
+</div>
+</div>
+<div id="outline-container-org15f1c3f" class="outline-2">
+<h2 id="org15f1c3f">(\(\S8.2\)) Analysis of the Generalized Trapeziodal Method</h2>
+<div class="outline-text-2" id="text-org15f1c3f">
 
-<div id="orgf11f877" class="figure">
-<p><img src="./7.fig10-gtmethodanalysis.png" alt="7.fig10-gtmethodanalysis.png" />
+<div id="org1daae16" class="figure">
+<p><img src="./7.fig10-gtmethodanalysis.png" alt="7.fig10-gtmethodanalysis.png" width="700px" style="&quot;display: block; margin: auto&quot;" />
 </p>
 </div>
-</section>
-<section id="slide-org62b7801">
-<h3 id="org62b7801">Modal Reduction Technique</h3>
-<ul>
-<li class="fragment appear">Recall that the generalized eigenvalue problem of the resulting matrix system is
+</div>
+<div id="outline-container-org0430ac8" class="outline-3">
+<h3 id="org0430ac8">Modal Reduction Technique</h3>
+<div class="outline-text-3" id="text-org0430ac8">
+<ul class="org-ul">
+<li>Recall that the generalized eigenvalue problem of the resulting matrix system is
 \[ (\boldsymbol{K} - \lambda_l^h \boldsymbol{M}) \boldsymbol{\psi}_l = \boldsymbol{0}, \hspace{2em} l\in\{1,2,\ldots,n_{eq}\} \]
 where
 \[ 0\leq\lambda_1^h\leq\lambda_2^h\cdots\leq\lambda_{n_{eq}}^h \]
 and
 \[ \boldsymbol{\psi}_l^T \boldsymbol{M} \boldsymbol{\psi}_m = \delta_{lm} \hspace{2em} \mathrm{(orthonormality)} \]</li>
-<li class="fragment appear">The eigenvectors constitute a <i>basis</i> for \(\mathbb{R}^{n_{eq}}\), meaning that any element in this space can be written as a linear combination of the eigenvectors.</li>
-<li class="fragment appear">From orthonormality, it follows that 
+<li>The eigenvectors constitute a <i>basis</i> for \(\mathbb{R}^{n_{eq}}\), meaning that any element in this space can be written as a linear combination of the eigenvectors.</li>
+<li>From orthonormality, it follows that 
 \[ \boldsymbol{\psi}_l^T \boldsymbol{K} \boldsymbol{\psi}_m = \lambda_l^h \delta_{lm} \hspace{2em} \mathrm{(no\,sum)} \]</li>
-<li class="fragment appear">These properties will be used to decompose the semi-discrete heat equation.</li>
-
+<li>These properties will be used to decompose the semi-discrete heat equation.</li>
 </ul>
-</section>
-<section id="slide-org5303023">
-<h4 id="org5303023">Reconstructing the Solution</h4>
-<ul>
-<li class="fragment appear">Let
+</div>
+<div id="outline-container-org03dc3b6" class="outline-4">
+<h4 id="org03dc3b6">Reconstructing the Solution</h4>
+<div class="outline-text-4" id="text-org03dc3b6">
+<ul class="org-ul">
+<li>Let
 \[ \boldsymbol{d}(t) = \sum_{m=1}^{n_{eq}} d_{(m)}(t) \boldsymbol\psi_m \]
 from which it follows
 \[ \dot{\boldsymbol{d}}(t) = \sum_{m=1}^{n_{eq}} \dot{d}_{(m)}(t) \boldsymbol\psi_m \]</li>
-<li class="fragment appear">The scalar-valued functions \(d_{(m)}(t)\) (<b><i>Fourier coefficients</i></b>) are obtained by premultiplying by \(\boldsymbol\psi_m^T \boldsymbol{M}\) and invoking the orthonormality giving
+<li>The scalar-valued functions \(d_{(m)}(t)\) (<b><i>Fourier coefficients</i></b>) are obtained by premultiplying by \(\boldsymbol\psi_m^T \boldsymbol{M}\) and invoking the orthonormality giving
 \[ d_{(l)}(t) = \boldsymbol\psi_l^T \boldsymbol{M} \boldsymbol{d}(t) \hspace{2em} \dot{d}_{(l)}(t) = \boldsymbol\psi_l^T \boldsymbol{M} \dot{\boldsymbol{d}}(t) \]</li>
-
 </ul>
-</section>
-<section id="slide-orge1a1543">
-<h4 id="orge1a1543">Transforming the Governing Equations</h4>
-<ul>
-<li class="fragment appear">By the substitution of the above transformations the governing equation is transformed into a new form that reads
+</div>
+</div>
+<div id="outline-container-orgcdbb5ac" class="outline-4">
+<h4 id="orgcdbb5ac">Transforming the Governing Equations</h4>
+<div class="outline-text-4" id="text-orgcdbb5ac">
+<ul class="org-ul">
+<li>By the substitution of the above transformations the governing equation is transformed into a new form that reads
 \[ \sum_{m=1}^{n_{eq}} (\dot{d}_{(m)} \boldsymbol\psi_l^T \boldsymbol{M} \boldsymbol\psi_m + d_{(m)} \boldsymbol\psi_l^T \boldsymbol{K} \boldsymbol\psi_m) = \boldsymbol\psi_l^T \boldsymbol{F} \]</li>
-<li class="fragment appear">The \(l^\mathrm{th}\) modal equation follows as
+<li>The \(l^\mathrm{th}\) modal equation follows as
 \[ \dot{d}_{(l)} + \lambda_l^h d_{(l)} = F_{(l)} \hspace{2em} l=1,2,\ldots,n_{eq} \]
 where \(F_{(l)}=\boldsymbol\psi_l^T \boldsymbol{F}(t)\).</li>
-<li class="fragment appear">The initial condition of this equation is obtained as
+<li>The initial condition of this equation is obtained as
 \[ d_{(l)}(0) = \boldsymbol\psi_l^T \boldsymbol{M} \boldsymbol{d}_0 \]</li>
-
 </ul>
-</section>
-<section id="slide-orgd29381b">
-<h4 id="orgd29381b">Operational Symmetry</h4>
+</div>
+</div>
+<div id="outline-container-orgbc3eef9" class="outline-4">
+<h4 id="orgbc3eef9">Operational Symmetry</h4>
+<div class="outline-text-4" id="text-orgbc3eef9">
 
-<div id="orgf23b9ce" class="figure">
-<p><img src="./7.fig11-operationalsymmetry.png" alt="7.fig11-operationalsymmetry.png" />
+<div id="org1b7e2ab" class="figure">
+<p><img src="./7.fig11-operationalsymmetry.png" alt="7.fig11-operationalsymmetry.png" width="700px" style="&quot;display: block; margin: auto&quot;" />
 </p>
 </div>
-</section>
-<section id="slide-orgc278498">
-<h3 id="orgc278498">Stability</h3>
-<ul>
-<li class="fragment appear">As a result of temporal discretization followed by modal decomposition, or vice versa, a so-called <i>homogeneous temporally discrete model equation</i> is found, which is stated
+</div>
+</div>
+</div>
+<div id="outline-container-orgaa34670" class="outline-3">
+<h3 id="orgaa34670">Stability</h3>
+<div class="outline-text-3" id="text-orgaa34670">
+<ul class="org-ul">
+<li>As a result of temporal discretization followed by modal decomposition, or vice versa, a so-called <i>homogeneous temporally discrete model equation</i> is found, which is stated
 \[ (1+\alpha\Delta t \lambda^h) d_{n+1} = (1-(1-\alpha)\delta t\ \lambda^h) d_n \]
 which can be written as
 \[ d_{n+1} = A d_n \]
 where \(A = (1-(1-\alpha)\delta t\ \lambda^h)/(1+\alpha\Delta t \lambda^h)\) is the <b><i>amplification factor</i></b>.</li>
-<li class="fragment appear">An algorith for which stability imposes a time step restriction is called <b><i>conditionally stable</i></b>. An algorithm for which there is no time restriction imposed by stability is called <b><i>unconditionally stable</i></b>.</li>
-
+<li>An algorith for which stability imposes a time step restriction is called <b><i>conditionally stable</i></b>. An algorithm for which there is no time restriction imposed by stability is called <b><i>unconditionally stable</i></b>.</li>
 </ul>
-</section>
-<section id="slide-orgb072c26">
-<h4 id="orgb072c26">Stability Ruleset</h4>
+</div>
+<div id="outline-container-orge2b78e9" class="outline-4">
+<h4 id="orge2b78e9">Stability Ruleset</h4>
+<div class="outline-text-4" id="text-orge2b78e9">
 <p>
 The outcome of the analysis in terms of method&rsquo;s stability is summarized below.
-<img src="./7.fig12-stabilityruleset.png" alt="7.fig12-stabilityruleset.png" />
 </p>
-</section>
-<section id="slide-org1db9864">
-<h4 id="org1db9864">Stability Diagram</h4>
 
-<div id="orgddf3b42" class="figure">
-<p><img src="./7.fig13-stabilitydiagram.png" alt="7.fig13-stabilitydiagram.png" />
+<div id="org31622b8" class="figure">
+<p><img src="./7.fig12-stabilityruleset.png" alt="7.fig12-stabilityruleset.png" width="700px" style="&quot;display: block; margin: auto&quot;" />
 </p>
 </div>
-</section>
-<section id="slide-org0aa9ebe">
-<h3 id="org0aa9ebe">Convergence</h3>
+</div>
+</div>
+<div id="outline-container-org2459d05" class="outline-4">
+<h4 id="org2459d05">Stability Diagram</h4>
+<div class="outline-text-4" id="text-org2459d05">
 
-<div id="orge9a6583" class="figure">
-<p><img src="./7.fig14-convergence.png" alt="7.fig14-convergence.png" />
+<div id="orgd729bf0" class="figure">
+<p><img src="./7.fig13-stabilitydiagram.png" alt="7.fig13-stabilitydiagram.png" width="700px" style="&quot;display: block; margin: auto&quot;" />
 </p>
 </div>
-</section>
-</section>
-<section>
-<section id="slide-orgdf6f004">
-<h2 id="orgdf6f004">(\(\S8.5\)) Modal Analysis</h2>
-</section>
-</section>
 </div>
 </div>
-<script src="https://cdn.jsdelivr.net/npm/reveal.js/dist/reveal.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/reveal.js/plugin/notes/notes.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/reveal.js/plugin/math/math.js"></script>
-<script>
-// Full list of configuration options available here:
-// https://github.com/hakimel/reveal.js#configuration
-Reveal.initialize({
+</div>
+<div id="outline-container-org8d82027" class="outline-3">
+<h3 id="org8d82027">Convergence</h3>
+<div class="outline-text-3" id="text-org8d82027">
 
-controls: true,
-progress: true,
-history: false,
-center: true,
-slideNumber: 'c',
-rollingLinks: false,
-keyboard: true,
-mouseWheel: false,
-fragmentInURL: false,
-hashOneBasedIndex: false,
-pdfSeparateFragments: true,
-overview: true,
-
-transition: 'convex',
-transitionSpeed: 'default',
-
-// Plugins with reveal.js 4.x and later
-plugins: [ RevealNotes, RevealMath ],
-
-// Optional libraries used to extend reveal.js
-dependencies: [
-]
-
-});
-</script>
+<div id="org7638317" class="figure">
+<p><img src="./7.fig14-convergence.png" alt="7.fig14-convergence.png" width="700px" style="&quot;display: block; margin: auto&quot;" />
+</p>
+</div>
+</div>
+</div>
+</div>
+<div id="outline-container-org0271e9e" class="outline-2">
+<h2 id="org0271e9e">(\(\S8.5\)) Modal Analysis</h2>
+</div>
+</div>
+<div id="postamble" class="status">
+<p class="date">Date: 2026 Fall</p>
+<p class="author">Author: Fethi Okyar</p>
+<p class="validation"><a href="https://validator.w3.org/check?uri=referer">Validate</a></p>
+</div>
 </body>
 </html>

@@ -17,7 +17,7 @@
 #+REVEAL_HEAD_PREAMBLE: <script>MathJax = { tex: { tags: 'ams' } };</script>
 
 * What Remains Ahead?
-[[./6.elementaryconcepts.html][$\leftarrow$ Previous Lecture]], Next Lecture $\rightarrow$
+[[./6.elementaryconcepts.html][$\leftarrow$ Previous Lecture]], [[file:8.hyperbolic.html][Next Lecture $\rightarrow$]]
 #+ATTR_REVEAL: :frag (appear)
 - So far, we have dealt with */elliptic/* partial differential equations (the strong form) of the /heat conduction/ as well as /elastostatic/ type problems
 - There was no /time/ involved in these problems.
@@ -44,6 +44,7 @@
 - Two other material properties come into play: The */density/*, $\rho$, and */capacity/*, $c$; both are assumed positive functions of $\boldsymbol{x}\in\Omega$.
 - Now the strong form may be set up next.
 ** The Strong Form
+#+ATTR_HTML: :width 700px :style "display: block; margin: auto"
 [[./7.fig1-strongform.png]]
 *** Conversion to the Weak Form
 #+ATTR_REVEAL: :frag (appear)
@@ -52,6 +53,7 @@
 - Let $\mathcal{\delta}$ denote the usual space of trial solutions where
   \[ \mathcal\delta = \left\{ \boldsymbol{u}(\cdot,t) | \boldsymbol{u}(\boldsymbol{x},t) = \mathscr{g}(\boldsymbol{x},t),\, \boldsymbol{x} \in \Gamma_g,\, \boldsymbol{u}(\cdot,t) \in H^1(\Omega) \right\} \]
 ** The Weak Form
+#+ATTR_HTML: :width 700px :style "display: block; margin: auto"
 [[./7.fig2-weakform.png]]
 Remarks:
 #+ATTR_REVEAL: :frag (appear)
@@ -67,6 +69,7 @@ Remarks:
   \[ u^h = v^h + \mathscr{g}^h \]
   where $v^h(t) \in \mathcal{V}^h$ (i.e., for each fixed $t$, $v^h(\cdot,t)$ is a function in $\mathscr{V}^h$) and $\mathscr{g}$ enables satisfaction of the temperature boundary condition.
 ** The Galerkin Form
+#+ATTR_HTML: :width 700px :style "display: block; margin: auto"
 [[./7.fig3-galerkinform.png]]
 *** Conversion to Matrix Form
 #+ATTR_REVEAL: :frag (appear)
@@ -79,20 +82,27 @@ Remarks:
 - Note that the time dependence is carried by the nodal values (i.e., the $d_A$ and $\mathscr{g}_A$ terms).
 - The shape functions are identical to those used previously, and they are /not/ time-dependent.
 ** The Matrix Form
+#+ATTR_HTML: :width 700px :style "display: block; margin: auto"
 [[./7.fig4-matrixform.png]]
 *** Remarks
+#+ATTR_HTML: :width 700px :style "display: block; margin: auto"
 [[./7.fig5-remarks.png]]
 * Algorithms for Solving Parabolic Problems
 ** ($\S8.1$) The One-Step Algorithm for the Semidiscrete Heat Equation
+#+ATTR_HTML: :width 700px :style "display: block; margin: auto"
 [[./7.fig6-p459.png]]
 *** General Trapeziodal Family of Methods
+#+ATTR_HTML: :width 700px :style "display: block; margin: auto"
 [[./7.fig7-p460top.png]]
 *** Implentation 1: v-form
+#+ATTR_HTML: :width 700px :style "display: block; margin: auto"
 [[./7.fig8-p460bot.png]]
 Observe that the terms on the right-hand side of (8.1.9) are known. Once $v_{n+1}$ is determined, (8.1.8) serves to define $\boldsymbol{d}_{n+1}$ and so on.
 *** Remarks
+#+ATTR_HTML: :width 700px :style "display: block; margin: auto"
 [[./7.fig9-p461top.png]]
 * ($\S8.2$) Analysis of the Generalized Trapeziodal Method
+#+ATTR_HTML: :width 700px :style "display: block; margin: auto"
 [[./7.fig10-gtmethodanalysis.png]]
 ** Modal Reduction Technique
 #+ATTR_REVEAL: :frag (appear)
@@ -124,6 +134,7 @@ Observe that the terms on the right-hand side of (8.1.9) are known. Once $v_{n+1
 - The initial condition of this equation is obtained as
   \[ d_{(l)}(0) = \boldsymbol\psi_l^T \boldsymbol{M} \boldsymbol{d}_0 \]
 *** Operational Symmetry
+#+ATTR_HTML: :width 700px :style "display: block; margin: auto"
 [[./7.fig11-operationalsymmetry.png]]
 ** Stability
 #+ATTR_REVEAL: :frag (appear)
@@ -135,9 +146,12 @@ Observe that the terms on the right-hand side of (8.1.9) are known. Once $v_{n+1
 - An algorith for which stability imposes a time step restriction is called */conditionally stable/*. An algorithm for which there is no time restriction imposed by stability is called */unconditionally stable/*.
 *** Stability Ruleset
 The outcome of the analysis in terms of method's stability is summarized below.
+#+ATTR_HTML: :width 700px :style "display: block; margin: auto"
 [[./7.fig12-stabilityruleset.png]]
 *** Stability Diagram
+#+ATTR_HTML: :width 700px :style "display: block; margin: auto"
 [[./7.fig13-stabilitydiagram.png]]
 ** Convergence
+#+ATTR_HTML: :width 700px :style "display: block; margin: auto"
 [[./7.fig14-convergence.png]]
 * ($\S8.5$) Modal Analysis

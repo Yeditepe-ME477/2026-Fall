@@ -46,11 +46,11 @@
 |      7 | [[./4.heat_equation.html][Heat Equation]]        | 2-D Formulation of scalar BVP's  | [[./assignments/cw3.toyheatconduction.html][CW#3]], [[./assignments/hw3.heatincalculix.html][HW#3]]  | [[file:textbook/Ch2_p1.pdf][Ch2-1]], [[https://dhondt.de][CalculiX]]  |
 |      8 | [[./5.elastostatics.html][Elastostatics]]        | 2-D Formulation of vector BVP's  | [[file:assignments/hw4.planestrain.html][HW#4]]        | [[file:textbook/Ch2_p2.pdf][Ch2-2]], [[file:assignments/4-2dps/lab_notes.md][Lab Notes]] |
 |      9 | [[file:6.elementaryconcepts.html][Element Concepts]]     | Isoparametric Ideas, Quadrature  | Quiz 2      | [[file:textbook/Ch3_p1.pdf][Ch3-1]], [[file:textbook/Ch3_p2.pdf][Ch3-2]]     |
-|     10 | [[./6.elementaryconcepts.html#/shape_subroutines][Programming Concepts]] | Shape Function Subroutines, etc. | [[file:assignments/cw5.inflatedcylinder.html][CW#5]], HW#5  | [[./textbook/Ch7.pdf][Ch7]], [[./textbook/Ch8.pdf][Ch8]]         |
-|     11 | Sample Model         | A Cylindrical Vessel             |             | [[https://calculix.discourse.group/t/nonlinear-axial-compression-buckling-of-a-cylinder-not-converging/4027][THD#4027]]         |
-| 11 (S) |                      |                                  |             |                  |
-|     12 |                      |                                  |             |                  |
-|     13 |                      |                                  |             |                  |
+|     10 | [[./6.elementaryconcepts.html#/shape_subroutines][Programming Concepts]] | Shape Function Subroutines, etc. | [[file:assignments/cw5.inflatedcylinder.html][CW#5]], HW#5  |                  |
+|     11 | [[file:7.parabolic.html][Unsteady Conduction]]  | Parabolic PDEs                   |             | [[./textbook/Ch7.pdf][Ch7]], [[./textbook/Ch8.pdf][Ch8]]         |
+|     12 | [[file:8.hyperbolic.html][Elastodynamics]]       | Hyperbolic PDEs                  | Quiz 3      | [[file:textbook/Ch9.pdf][Ch9]]              |
+| 12 (S) |                      |                                  |             |                  |
+|     13 | Sample Model         | A Cylindrical Vessel             |             | [[https://calculix.discourse.group/t/nonlinear-axial-compression-buckling-of-a-cylinder-not-converging/4027][THD#4027]]         |
 
 * Assignments
 A total of six assignments are targeted until the end of the semester. Some of these assignments will consists of trivial tasks defined by a particular procedure provided by the assignment. Some others may be handwritten homework papers dealing with mathematical problems. Yet some others may require preparation of an input file aimed to achieve a desired objective as laid out in the assignment.
