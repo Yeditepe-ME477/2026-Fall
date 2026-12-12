@@ -29,14 +29,15 @@ pre.src { font-size: 0.8em; color: white; background: black; padding: 10px; }
 <h2>Table of Contents</h2>
 <div id="text-table-of-contents" role="doc-toc">
 <ul>
-<li><a href="#/slide-orgdf7ebec">(\(\S7.2\)) Hyperbolic Case: Elastodynamics</a></li>
+<li><a href="#/slide-org1a65286">(\(\S7.2\)) Hyperbolic Case: Elastodynamics</a></li>
+<li><a href="#/slide-org0aaa91d">Algorithms for Solving Hyperbolic Problems</a></li>
 </ul>
 </div>
 </div>
 </section>
 <section>
-<section id="slide-orgdf7ebec">
-<h2 id="orgdf7ebec">(\(\S7.2\)) Hyperbolic Case: Elastodynamics</h2>
+<section id="slide-org1a65286">
+<h2 id="org1a65286">(\(\S7.2\)) Hyperbolic Case: Elastodynamics</h2>
 <p>
 <a href="./7.parabolic.html">\(\leftarrow\) Previous Lecture</a>, Next Lecture \(\rightarrow\)
 </p>
@@ -44,6 +45,127 @@ pre.src { font-size: 0.8em; color: white; background: black; padding: 10px; }
 <li class="fragment appear"></li>
 
 </ul>
+<p>
+<a href="./7.parabolic.html">\(\leftarrow\) Previous Lecture</a>, Next Lecture \(\rightarrow\)
+</p>
+
+
+<div id="orgeccb8b4" class="figure">
+<p><img src="./8.fig1-initialconditions.png" alt="8.fig1-initialconditions.png" />
+</p>
+</div>
+</section>
+<section id="slide-org89c0806">
+<h4 id="org89c0806">Prescribed Data</h4>
+
+<div id="orgef468e0" class="figure">
+<p><img src="./8.fig2-givendata.png" alt="8.fig2-givendata.png" />
+</p>
+</div>
+</section>
+<section id="slide-org33545b1">
+<h3 id="org33545b1">Strong Form</h3>
+<p>
+The <b><i>strong form</i></b> of the initial/boundary-value problem is
+</p>
+
+<p>
+<img src="./8.fig3-strongform.png" alt="8.fig3-strongform.png" />
+Recall that
+\[ \sigma_{ij} = c_{ijkl} u_{(k,l)} \]
+where \(c_{ijkl}\) is not necessarily constant in \(\Omega\).
+</p>
+</section>
+<section id="slide-org6b33672">
+<h3 id="org6b33672">Weak Form</h3>
+<p>
+The corresponding <b><i>weak formulation</i></b> is
+</p>
+
+
+<div id="orga60f644" class="figure">
+<p><img src="./8.fig4-weakform.png" alt="8.fig4-weakform.png" />
+</p>
+</div>
+</section>
+<section id="slide-orge28ae82">
+<h3 id="orge28ae82">Galerkin Form</h3>
+<p>
+The <b><i>semidiscrete Galerkin formulation of elastodynamics</i></b> is:
+</p>
+
+
+<div id="org7272f0f" class="figure">
+<p><img src="./8.fig5-galerkinform.png" alt="8.fig5-galerkinform.png" />
+</p>
+</div>
+</section>
+<section id="slide-org51f64e3">
+<h4 id="org51f64e3">Test and Trial Functions</h4>
+<ul>
+<li><p>
+The representations of these functions are given by
+</p>
+<div>
+\begin{align}
+v_i^h(\boldsymbol{x},t) = \sum_{A\in\eta-\eta_g} N_A(\boldsymbol{x})\,d_iA(t) \\
+\mathscr{g}_i^h(\boldsymbol{x},t) = \sum_{A\in\eta_g} N_A(\boldsymbol{x})\, \mathscr{g}_iA(t)
+\end{align}
+
+</div></li>
+
+</ul>
+</section>
+<section id="slide-orgba6da02">
+<h3 id="orgba6da02">Matrix Form</h3>
+<p>
+The usual arguments lead to the */matrix problem*/:
+<img src="./8.fig6-matrixformmain.png" alt="8.fig6-matrixformmain.png" />
+as well as \(\dot{\boldsymbol{d}}(0) = \dot{\boldsymbol{d}}_0\).
+</p>
+</section>
+<section id="slide-orgf6724ea">
+<h4 id="orgf6724ea">The Mass Matrix Assembly</h4>
+
+<div id="orgc57f97c" class="figure">
+<p><img src="./8-fig7-matrixformmass.png" alt="8-fig7-matrixformmass.png" />
+</p>
+</div>
+</section>
+<section id="slide-org2a099b7">
+<h4 id="org2a099b7">The Stiffness Matrix Assembly</h4>
+
+<div id="org07c60f5" class="figure">
+<p><img src="./8.fig8-matrixformstiffness.png" alt="8.fig8-matrixformstiffness.png" />
+</p>
+</div>
+</section>
+<section id="slide-org05ecf09">
+<h4 id="org05ecf09">The Force Vector Assembly</h4>
+
+<div id="org972df50" class="figure">
+<p><img src="./8.fig9-matrixformforce.png" alt="8.fig9-matrixformforce.png" />
+</p>
+</div>
+</section>
+<section id="slide-orgd1beb28">
+<h4 id="orgd1beb28">Remarks</h4>
+</section>
+<section id="slide-orga661290">
+<h3 id="orga661290">Viscous Damping</h3>
+
+<div id="org80c35dd" class="figure">
+<p><img src="./8.fig10-viscousdamping.png" alt="8.fig10-viscousdamping.png" />
+</p>
+</div>
+</section>
+<section id="slide-orge6b3698">
+<h4 id="orge6b3698">Theoretical Form</h4>
+</section>
+</section>
+<section>
+<section id="slide-org0aaa91d">
+<h2 id="org0aaa91d">Algorithms for Solving Hyperbolic Problems</h2>
 </section>
 </section>
 </div>

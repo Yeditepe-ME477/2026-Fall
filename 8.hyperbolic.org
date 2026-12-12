@@ -20,3 +20,44 @@
 [[./7.parabolic.html][$\leftarrow$ Previous Lecture]], Next Lecture $\rightarrow$
 #+ATTR_REVEAL: :frag (appear)
 - 
+[[./7.parabolic.html][$\leftarrow$ Previous Lecture]], Next Lecture $\rightarrow$
+
+[[./8.fig1-initialconditions.png]]
+*** Prescribed Data
+[[./8.fig2-givendata.png]]
+** Strong Form
+The */strong form/* of the initial/boundary-value problem is
+
+[[./8.fig3-strongform.png]]
+Recall that
+\[ \sigma_{ij} = c_{ijkl} u_{(k,l)} \]
+where $c_{ijkl}$ is not necessarily constant in $\Omega$.
+** Weak Form
+The corresponding */weak formulation/* is
+
+[[./8.fig4-weakform.png]]
+** Galerkin Form
+The */semidiscrete Galerkin formulation of elastodynamics/* is:
+
+[[./8.fig5-galerkinform.png]]
+*** Test and Trial Functions
+- The representations of these functions are given by
+  \begin{align}
+  v_i^h(\boldsymbol{x},t) = \sum_{A\in\eta-\eta_g} N_A(\boldsymbol{x})\,d_iA(t) \\
+  \mathscr{g}_i^h(\boldsymbol{x},t) = \sum_{A\in\eta_g} N_A(\boldsymbol{x})\, \mathscr{g}_iA(t)
+  \end{align}
+** Matrix Form
+The usual arguments lead to the */matrix problem*/:
+[[./8.fig6-matrixformmain.png]]
+as well as $\dot{\boldsymbol{d}}(0) = \dot{\boldsymbol{d}}_0$.
+*** The Mass Matrix Assembly
+[[./8-fig7-matrixformmass.png]]
+*** The Stiffness Matrix Assembly
+[[./8.fig8-matrixformstiffness.png]]
+*** The Force Vector Assembly
+[[./8.fig9-matrixformforce.png]]
+*** Remarks
+** Viscous Damping
+[[./8.fig10-viscousdamping.png]]
+*** Theoretical Form
+* Algorithms for Solving Hyperbolic Problems
