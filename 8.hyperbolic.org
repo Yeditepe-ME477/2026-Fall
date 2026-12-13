@@ -1,6 +1,6 @@
 #+TITLE:  [[https://yeditepe-me477.github.io/2026-Fall/8.hyperbolic.html][Formulation of Hyperbolic Problems]]
 #+AUTHOR: Fethi Okyar
-#+DATE: 2026 Fall
+#+DATE: [[file:README.html][2026 Fall]]
 #+SUBTITLE: Finite Element Method, ME 477
 #+DESCRIPTION: Mathematical Language used in Continuum Mechanics and thus in modern Finite Element Method
 #+STARTUP: overview

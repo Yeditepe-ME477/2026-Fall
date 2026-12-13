@@ -22,45 +22,45 @@ pre.src { font-size: 0.8em; color: white; background: black; padding: 10px; }
 <div class="reveal">
 <div class="slides">
 <section id="sec-title-slide">
-<h2><a href="https://yeditepe-me477.github.io/2026-Fall/8.hyperbolic.html">Formulation of Hyperbolic Problems</a></h2> <h3>Finite Element Method, ME 477</h3> <h4>2026 Fall</h4>
+<h2><a href="https://yeditepe-me477.github.io/2026-Fall/8.hyperbolic.html">Formulation of Hyperbolic Problems</a></h2> <h3>Finite Element Method, ME 477</h3> <h4><a href="README.html">2026 Fall</a></h4>
 </section>
 <section id="table-of-contents-section">
 <div id="table-of-contents" role="doc-toc">
 <h2>Table of Contents</h2>
 <div id="text-table-of-contents" role="doc-toc">
 <ul>
-<li><a href="#/slide-org10d43d4">(\(\S7.2\)) Hyperbolic Case: Elastodynamics</a></li>
-<li><a href="#/slide-org37f4bdd">Examples and Exercises</a></li>
-<li><a href="#/slide-orgb3b246c">Algorithms for Solving Hyperbolic Problems</a></li>
-<li><a href="#/slide-orgcc08b6e">Analysis of the Newmark Algorithm</a></li>
-<li><a href="#/slide-org1e76b6d">Modal Analysis in Structural Dynamics</a></li>
+<li><a href="#/slide-org2c49c26">(\(\S7.2\)) Hyperbolic Case: Elastodynamics</a></li>
+<li><a href="#/slide-orgbb61a85">Examples and Exercises</a></li>
+<li><a href="#/slide-orgab441d3">Algorithms for Solving Hyperbolic Problems</a></li>
+<li><a href="#/slide-org8e6d2b1">Analysis of the Newmark Algorithm</a></li>
+<li><a href="#/slide-orga1c72e8">Modal Analysis in Structural Dynamics</a></li>
 </ul>
 </div>
 </div>
 </section>
 <section>
-<section id="slide-org10d43d4">
-<h2 id="org10d43d4">(\(\S7.2\)) Hyperbolic Case: Elastodynamics</h2>
+<section id="slide-org2c49c26">
+<h2 id="org2c49c26">(\(\S7.2\)) Hyperbolic Case: Elastodynamics</h2>
 <p>
 <a href="./7.parabolic.html">\(\leftarrow\) Previous Lecture</a>, Next Lecture \(\rightarrow\)
 </p>
 
 
-<div id="orge32fbbf" class="figure">
+<div id="orga689cb3" class="figure">
 <p><img src="./8.fig1-initialconditions.png" alt="8.fig1-initialconditions.png" />
 </p>
 </div>
 </section>
-<section id="slide-org1ee78e6">
-<h4 id="org1ee78e6">Prescribed Data</h4>
+<section id="slide-org8bd9a38">
+<h4 id="org8bd9a38">Prescribed Data</h4>
 
-<div id="orga874fc0" class="figure">
+<div id="orgbea57bb" class="figure">
 <p><img src="./8.fig2-givendata.png" alt="8.fig2-givendata.png" />
 </p>
 </div>
 </section>
-<section id="slide-org6135a80">
-<h3 id="org6135a80">Strong Form</h3>
+<section id="slide-orgd65e528">
+<h3 id="orgd65e528">Strong Form</h3>
 <p>
 The <b><i>strong form</i></b> of the initial/boundary-value problem is
 </p>
@@ -70,32 +70,32 @@ The <b><i>strong form</i></b> of the initial/boundary-value problem is
 Recall that \(\sigma_{ij} = c_{ijkl} u_{(k,l)}\) where \(c_{ijkl}\) is not necessarily constant in \(\Omega\).
 </p>
 </section>
-<section id="slide-org0583b06">
-<h3 id="org0583b06">Weak Form</h3>
+<section id="slide-org57638ec">
+<h3 id="org57638ec">Weak Form</h3>
 <p>
 The corresponding <b><i>weak formulation</i></b> is
 </p>
 
 
-<div id="org96dc22d" class="figure">
+<div id="org1c66606" class="figure">
 <p><img src="./8.fig4-weakform.png" alt="8.fig4-weakform.png" />
 </p>
 </div>
 </section>
-<section id="slide-orgcc17456">
-<h3 id="orgcc17456">Galerkin Form</h3>
+<section id="slide-orgf14aa36">
+<h3 id="orgf14aa36">Galerkin Form</h3>
 <p>
 The <b><i>semidiscrete Galerkin formulation of elastodynamics</i></b> is:
 </p>
 
 
-<div id="org5f28407" class="figure">
+<div id="org0817f81" class="figure">
 <p><img src="./8.fig5-galerkinform.png" alt="8.fig5-galerkinform.png" />
 </p>
 </div>
 </section>
-<section id="slide-org9e2879f">
-<h4 id="org9e2879f">Test and Trial Functions</h4>
+<section id="slide-org7e4ab37">
+<h4 id="org7e4ab37">Test and Trial Functions</h4>
 <ul>
 <li><p>
 The representations of these functions are given by
@@ -110,8 +110,8 @@ v_i^h(\boldsymbol{x},t) = \sum_{A\in\eta-\eta_g} N_A(\boldsymbol{x})\,d_{iA}(t) 
 
 </ul>
 </section>
-<section id="slide-org53c0f62">
-<h3 id="org53c0f62">Matrix Form</h3>
+<section id="slide-org74dd558">
+<h3 id="org74dd558">Matrix Form</h3>
 <p>
 The usual arguments lead to the <b><i>matrix problem</i></b>:
 <img src="./8.fig6-matrixformmain.png" alt="8.fig6-matrixformmain.png" />
@@ -121,32 +121,32 @@ The usual arguments lead to the <b><i>matrix problem</i></b>:
 as well as \[\dot{\boldsymbol{d}}(0) = \dot{\boldsymbol{d}}_0 \ .\]
 </p>
 </section>
-<section id="slide-org177f593">
-<h4 id="org177f593">The Mass Matrix Assembly</h4>
+<section id="slide-org8406d98">
+<h4 id="org8406d98">The Mass Matrix Assembly</h4>
 
-<div id="orgf4e5bdb" class="figure">
+<div id="org564cfb4" class="figure">
 <p><img src="./8.fig7-matrixformmass.png" alt="8.fig7-matrixformmass.png" />
 </p>
 </div>
 </section>
-<section id="slide-org56eed89">
-<h4 id="org56eed89">The Stiffness Matrix Assembly</h4>
+<section id="slide-orgf130612">
+<h4 id="orgf130612">The Stiffness Matrix Assembly</h4>
 
-<div id="orgc67978c" class="figure">
+<div id="orgecd6f5d" class="figure">
 <p><img src="./8.fig8-matrixformstiffness.png" alt="8.fig8-matrixformstiffness.png" />
 </p>
 </div>
 </section>
-<section id="slide-orga7868a7">
-<h4 id="orga7868a7">The Force Vector Assembly</h4>
+<section id="slide-org9fd57f8">
+<h4 id="org9fd57f8">The Force Vector Assembly</h4>
 
-<div id="org5c37570" class="figure">
+<div id="orgd8fa444" class="figure">
 <p><img src="./8.fig9-matrixformforce.png" alt="8.fig9-matrixformforce.png" />
 </p>
 </div>
 </section>
-<section id="slide-orgdcb0c1a">
-<h4 id="orgdcb0c1a">Remarks</h4>
+<section id="slide-org3f49fc3">
+<h4 id="org3f49fc3">Remarks</h4>
 <ul>
 <li class="fragment appear">The main addition in the elastostatic formulation is the addition of the <b><i>mass matrix</i></b>, \(\boldsymbol{M}\).</li>
 <li class="fragment appear">\(\boldsymbol{M}\) is symmetric and positive-definite.</li>
@@ -164,16 +164,16 @@ The origin of the Kroenecker delta can be traced back to the formulation phase
 
 </ul>
 </section>
-<section id="slide-org294b12d">
-<h3 id="org294b12d">Viscous Damping</h3>
+<section id="slide-org27d9b84">
+<h3 id="org27d9b84">Viscous Damping</h3>
 
-<div id="orgad7fd0e" class="figure">
+<div id="orgb73d42b" class="figure">
 <p><img src="./8.fig10-viscousdamping.png" alt="8.fig10-viscousdamping.png" />
 </p>
 </div>
 </section>
-<section id="slide-org29491f6">
-<h4 id="org29491f6">Theoretical Form</h4>
+<section id="slide-org8ed35ec">
+<h4 id="org8ed35ec">Theoretical Form</h4>
 <ul>
 <li class="fragment appear">To enlarge the theoretical framework to include Rayleigh damping, the necessary modifications are as follows:</li>
 <li class="fragment appear">Replace the equation of motion, by
@@ -189,21 +189,21 @@ where
 </section>
 </section>
 <section>
-<section id="slide-org37f4bdd">
-<h2 id="org37f4bdd">Examples and Exercises</h2>
-<div class="outline-text-2" id="text-org37f4bdd">
+<section id="slide-orgbb61a85">
+<h2 id="orgbb61a85">Examples and Exercises</h2>
+<div class="outline-text-2" id="text-orgbb61a85">
 </div>
 </section>
-<section id="slide-org9caa62d">
-<h3 id="org9caa62d">The wave equation</h3>
+<section id="slide-orgf45f890">
+<h3 id="orgf45f890">The wave equation</h3>
 
-<div id="org9710bcd" class="figure">
+<div id="org95fc982" class="figure">
 <p><img src="./8.fig11-waveequation.png" alt="8.fig11-waveequation.png" />
 </p>
 </div>
 </section>
-<section id="slide-org60ff665">
-<h4 id="org60ff665">The Resulting Arrays</h4>
+<section id="slide-orge030518">
+<h4 id="orge030518">The Resulting Arrays</h4>
 <div>
 \begin{align}
 m_{ab}^e & = \int_{\Omega^e} N_a \rho N_b\, d\Omega \\
@@ -213,8 +213,8 @@ f_a^e   & = \int_{\Omega^e} N_a \mathscr{f} d\Omega - N_a(0)\delta_{e1} \mathscr
 
 </div>
 </section>
-<section id="slide-org79c8c95">
-<h4 id="org79c8c95">Exercise 3</h4>
+<section id="slide-org676e84f">
+<h4 id="org676e84f">Exercise 3</h4>
 <ul>
 <li class="fragment appear">In the previous chapters, the element stiffness matrix (7.2.53) was evaluated (without \(E\)) for typical \(C^0\) shape functions. Assuming \(\rho\) is constant, evaluate the element mass matrix, \(\boldsymbol{m}^e\), for piecewise linear and piecewise quadratic shape functions.</li>
 <li class="fragment appear">Answers:
@@ -222,8 +222,8 @@ f_a^e   & = \int_{\Omega^e} N_a \mathscr{f} d\Omega - N_a(0)\delta_{e1} \mathscr
 
 </ul>
 </section>
-<section id="slide-org778de6f">
-<h4 id="org778de6f">Exercise 4</h4>
+<section id="slide-orgd1823ab">
+<h4 id="orgd1823ab">Exercise 4</h4>
 <p>
 The initial/boundary value problem for the deflection of an <b><i>elastic membrane of a Winkler foundation</i></b> is stated as follows:
 <img src="./8.fig13-exercise4.png" alt="8.fig13-exercise4.png" />
@@ -231,16 +231,16 @@ The initial/boundary value problem for the deflection of an <b><i>elastic membra
 </section>
 </section>
 <section>
-<section id="slide-orgb3b246c">
-<h2 id="orgb3b246c">Algorithms for Solving Hyperbolic Problems</h2>
+<section id="slide-orgab441d3">
+<h2 id="orgab441d3">Algorithms for Solving Hyperbolic Problems</h2>
 
-<div id="orgfdd74db" class="figure">
+<div id="org59c307f" class="figure">
 <p><img src="./8.fig14-recallmatrixform.png" alt="8.fig14-recallmatrixform.png" />
 </p>
 </div>
 </section>
-<section id="slide-org74cea0b">
-<h3 id="org74cea0b">(\(\S9.1\)) One-Step Algorithms for the Semidiscrete Equation of Motion</h3>
+<section id="slide-org67fe551">
+<h3 id="org67fe551">(\(\S9.1\)) One-Step Algorithms for the Semidiscrete Equation of Motion</h3>
 <ul>
 <li class="fragment appear"><p>
 Perhaps the most widely used family of direct methods for solving the matrix problem is the <b><i>Newmark family</i></b> [1], which consist of the following equations:
@@ -260,8 +260,8 @@ where \(\boldsymbol{d}_n\), \(\boldsymbol{v}_n\), and \(\boldsymbol{a}_n\) are t
 
 </ul>
 </section>
-<section id="slide-org8d38057">
-<h4 id="org8d38057">Implementation: a-form</h4>
+<section id="slide-org431ecde">
+<h4 id="org431ecde">Implementation: a-form</h4>
 <p>
 Define <b><i>predictors</i></b>:
 <img src="./8.fig15-implementationaform.png" alt="8.fig15-implementationaform.png" />
@@ -269,8 +269,8 @@ Define <b><i>predictors</i></b>:
 </section>
 </section>
 <section>
-<section id="slide-orgcc08b6e">
-<h2 id="orgcc08b6e">Analysis of the Newmark Algorithm</h2>
+<section id="slide-org8e6d2b1">
+<h2 id="org8e6d2b1">Analysis of the Newmark Algorithm</h2>
 <ul>
 <li class="fragment appear">Analysis is similar to the convergence analysis given in the previous lecture.</li>
 <li class="fragment appear">The main steps are:
@@ -284,8 +284,8 @@ Define <b><i>predictors</i></b>:
 
 </ul>
 </section>
-<section id="slide-org5b09219">
-<h3 id="org5b09219">Stability</h3>
+<section id="slide-org75b110d">
+<h3 id="org75b110d">Stability</h3>
 <p>
 A summary of stability conditions for the Newmark method follows
 </p>
@@ -309,16 +309,16 @@ where \(\omega\) is the undamped frequency of vibrations and  \(\Omega_\textrm{c
 
 </ul>
 </section>
-<section id="slide-org1dfe812">
-<h4 id="org1dfe812">Stability Table</h4>
+<section id="slide-org806f2ec">
+<h4 id="org806f2ec">Stability Table</h4>
 
-<div id="orga95ff47" class="figure">
+<div id="orgbc07f75" class="figure">
 <p><img src="./8.fig16-stabilitytable.png" alt="8.fig16-stabilitytable.png" />
 </p>
 </div>
 </section>
-<section id="slide-org178194a">
-<h3 id="org178194a">Remarks</h3>
+<section id="slide-orgf472c08">
+<h3 id="orgf472c08">Remarks</h3>
 <ul>
 <li class="fragment appear">Note that we have shown only a minute amount of detail in regards to the algorithms for solving semidiscrete hyperbolic problems are given, the chapter is nearly 80 pages and contains much more information in this topic.</li>
 
@@ -326,8 +326,8 @@ where \(\omega\) is the undamped frequency of vibrations and  \(\Omega_\textrm{c
 </section>
 </section>
 <section>
-<section id="slide-org1e76b6d">
-<h2 id="org1e76b6d">Modal Analysis in Structural Dynamics</h2>
+<section id="slide-orga1c72e8">
+<h2 id="orga1c72e8">Modal Analysis in Structural Dynamics</h2>
 <ul>
 <li class="fragment appear">The frequencies and mode shapes need to be computed for structural design purposes.</li>
 <li class="fragment appear">Their availability eliminates the most costly constituent on modal analysis&ndash;solution of the eigenproblem.</li>
