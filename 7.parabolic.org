@@ -139,10 +139,10 @@ Observe that the terms on the right-hand side of (8.1.9) are known. Once $v_{n+1
 ** Stability
 #+ATTR_REVEAL: :frag (appear)
 - As a result of temporal discretization followed by modal decomposition, or vice versa, a so-called /homogeneous temporally discrete model equation/ is found, which is stated
-  \[ (1+\alpha\Delta t \lambda^h) d_{n+1} = (1-(1-\alpha)\delta t\ \lambda^h) d_n \]
+  \[ (1+\alpha\Delta t \lambda^h) d_{n+1} = (1-(1-\alpha)\Delta t\ \lambda^h) d_n \]
   which can be written as
   \[ d_{n+1} = A d_n \]
-  where $A = (1-(1-\alpha)\delta t\ \lambda^h)/(1+\alpha\Delta t \lambda^h)$ is the */amplification factor/*.
+  where $A = (1-(1-\alpha)\Delta t\ \lambda^h)/(1+\alpha\Delta t \lambda^h)$ is the */amplification factor/*.
 - An algorith for which stability imposes a time step restriction is called */conditionally stable/*. An algorithm for which there is no time restriction imposed by stability is called */unconditionally stable/*.
 *** Stability Ruleset
 The outcome of the analysis in terms of method's stability is summarized below.

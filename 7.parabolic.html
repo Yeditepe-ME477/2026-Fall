@@ -240,19 +240,19 @@ pre.src { font-size: 0.8em; color: white; background: black; padding: 10px; }
 <h2>Table of Contents</h2>
 <div id="text-table-of-contents" role="doc-toc">
 <ul>
-<li><a href="#orgffc28ef">What Remains Ahead?</a></li>
-<li><a href="#org3acc6c7">(\(\S7.1\)) Parabolic Case: Heat Equation</a></li>
-<li><a href="#orgf2bfe8d">Algorithms for Solving Parabolic Problems</a></li>
-<li><a href="#org15f1c3f">(\(\S8.2\)) Analysis of the Generalized Trapeziodal Method</a></li>
-<li><a href="#org0271e9e">(\(\S8.5\)) Modal Analysis</a></li>
+<li><a href="#org003e183">What Remains Ahead?</a></li>
+<li><a href="#org65176ac">(\(\S7.1\)) Parabolic Case: Heat Equation</a></li>
+<li><a href="#org6b8c0d8">Algorithms for Solving Parabolic Problems</a></li>
+<li><a href="#org2a686d4">(\(\S8.2\)) Analysis of the Generalized Trapeziodal Method</a></li>
+<li><a href="#org7a00283">(\(\S8.5\)) Modal Analysis</a></li>
 </ul>
 </div>
 </div>
-<div id="outline-container-orgffc28ef" class="outline-2">
-<h2 id="orgffc28ef">What Remains Ahead?</h2>
-<div class="outline-text-2" id="text-orgffc28ef">
+<div id="outline-container-org003e183" class="outline-2">
+<h2 id="org003e183">What Remains Ahead?</h2>
+<div class="outline-text-2" id="text-org003e183">
 <p>
-<a href="./6.elementaryconcepts.html">\(\leftarrow\) Previous Lecture</a>, Next Lecture \(\rightarrow\)
+<a href="./6.elementaryconcepts.html">\(\leftarrow\) Previous Lecture</a>, <a href="8.hyperbolic.html">Next Lecture \(\rightarrow\)</a>
 </p>
 <ul class="org-ul">
 <li>So far, we have dealt with <b><i>elliptic</i></b> partial differential equations (the strong form) of the <i>heat conduction</i> as well as <i>elastostatic</i> type problems</li>
@@ -263,9 +263,9 @@ pre.src { font-size: 0.8em; color: white; background: black; padding: 10px; }
 </ul>
 </div>
 </div>
-<div id="outline-container-org3acc6c7" class="outline-2">
-<h2 id="org3acc6c7">(\(\S7.1\)) Parabolic Case: Heat Equation</h2>
-<div class="outline-text-2" id="text-org3acc6c7">
+<div id="outline-container-org65176ac" class="outline-2">
+<h2 id="org65176ac">(\(\S7.1\)) Parabolic Case: Heat Equation</h2>
+<div class="outline-text-2" id="text-org65176ac">
 <ul class="org-ul">
 <li>The heat equation is the prototypical &ldquo;parabolic&rdquo; partial differential equation of mathematical physics.</li>
 <li>While the heat conduction of Ch.2 was restricted to &ldquo;steady&rdquo; heat conduction, it will be generalized here to a time dependent, &ldquo;transient&rdquo; heat conduction process.</li>
@@ -281,9 +281,9 @@ which means \(\mathscr{f}\) is a function of \(\boldsymbol{x}\in\Omega\) and \(t
 <li>Note that \(\Gamma_g\) and \(\Gamma_h\) are assumed <i>not</i> to vary with time.</li>
 </ul>
 </div>
-<div id="outline-container-org8fe74a8" class="outline-3">
-<h3 id="org8fe74a8">Initial Boundary Value Problems</h3>
-<div class="outline-text-3" id="text-org8fe74a8">
+<div id="outline-container-orga3ef92f" class="outline-3">
+<h3 id="orga3ef92f">Initial Boundary Value Problems</h3>
+<div class="outline-text-3" id="text-orga3ef92f">
 <ul class="org-ul">
 <li>By way of introducing time, \(t\) into our problem, it will be called an <i>initial</i> boundary value problem, which indicates that an <i>initialization</i> needs to be performed at the start of time, \(T=0\).</li>
 <li>The <b><i>initial condition</i></b> on temperature is denoted by
@@ -293,18 +293,18 @@ which means \(\mathscr{f}\) is a function of \(\boldsymbol{x}\in\Omega\) and \(t
 </ul>
 </div>
 </div>
-<div id="outline-container-orgda3d13d" class="outline-3">
-<h3 id="orgda3d13d">The Strong Form</h3>
-<div class="outline-text-3" id="text-orgda3d13d">
+<div id="outline-container-org36eccfc" class="outline-3">
+<h3 id="org36eccfc">The Strong Form</h3>
+<div class="outline-text-3" id="text-org36eccfc">
 
-<div id="org7d8a640" class="figure">
+<div id="orgc634ece" class="figure">
 <p><img src="./7.fig1-strongform.png" alt="7.fig1-strongform.png" width="700px" style="&quot;display: block; margin: auto&quot;" />
 </p>
 </div>
 </div>
-<div id="outline-container-org5711794" class="outline-4">
-<h4 id="org5711794">Conversion to the Weak Form</h4>
-<div class="outline-text-4" id="text-org5711794">
+<div id="outline-container-org83c882a" class="outline-4">
+<h4 id="org83c882a">Conversion to the Weak Form</h4>
+<div class="outline-text-4" id="text-org83c882a">
 <ul class="org-ul">
 <li>Let \(\mathcal{V}\) denote the usual space of weighting (test) functions satisfying zero-temperature (\(\mathscr{g}\) type/essential) boundary conditions.</li>
 <li>Note that functions in \(\mathcal{V}\) <i>do not</i> depend on time in any way.</li>
@@ -314,9 +314,9 @@ which means \(\mathscr{f}\) is a function of \(\boldsymbol{x}\in\Omega\) and \(t
 </div>
 </div>
 </div>
-<div id="outline-container-orgc64124d" class="outline-3">
-<h3 id="orgc64124d">The Weak Form</h3>
-<div class="outline-text-3" id="text-orgc64124d">
+<div id="outline-container-orge1359d7" class="outline-3">
+<h3 id="orge1359d7">The Weak Form</h3>
+<div class="outline-text-3" id="text-orge1359d7">
 <p width="700px" style="&quot;display: block; margin: auto&quot;">
 <img src="./7.fig2-weakform.png" alt="7.fig2-weakform.png" width="700px" style="&quot;display: block; margin: auto&quot;" />
 Remarks:
@@ -328,9 +328,9 @@ Remarks:
 <li>(7.1.12) is the weak form of the initial condition (7.1.8).</li>
 </ul>
 </div>
-<div id="outline-container-org4895eb1" class="outline-4">
-<h4 id="org4895eb1">Conversion to the Galerkin Form</h4>
-<div class="outline-text-4" id="text-org4895eb1">
+<div id="outline-container-org856689c" class="outline-4">
+<h4 id="org856689c">Conversion to the Galerkin Form</h4>
+<div class="outline-text-4" id="text-org856689c">
 <ul class="org-ul">
 <li>To develop the analogous Galerkin formulation, we proceed as in \(\S2.4\).</li>
 <li>The approximate weighting function space, \(\mathcal{V}^h\), is identical as before.</li>
@@ -341,18 +341,18 @@ where \(v^h(t) \in \mathcal{V}^h\) (i.e., for each fixed \(t\), \(v^h(\cdot,t)\)
 </div>
 </div>
 </div>
-<div id="outline-container-org677939c" class="outline-3">
-<h3 id="org677939c">The Galerkin Form</h3>
-<div class="outline-text-3" id="text-org677939c">
+<div id="outline-container-orgfa706ee" class="outline-3">
+<h3 id="orgfa706ee">The Galerkin Form</h3>
+<div class="outline-text-3" id="text-orgfa706ee">
 
-<div id="orgeb1f188" class="figure">
+<div id="org91828e6" class="figure">
 <p><img src="./7.fig3-galerkinform.png" alt="7.fig3-galerkinform.png" width="700px" style="&quot;display: block; margin: auto&quot;" />
 </p>
 </div>
 </div>
-<div id="outline-container-org7702964" class="outline-4">
-<h4 id="org7702964">Conversion to Matrix Form</h4>
-<div class="outline-text-4" id="text-org7702964">
+<div id="outline-container-org8100a4c" class="outline-4">
+<h4 id="org8100a4c">Conversion to Matrix Form</h4>
+<div class="outline-text-4" id="text-org8100a4c">
 <ul class="org-ul">
 <li>The matrix equations require representations of \(v^h\) and \(\mathscr{g}^h\) in terms of basis functions.</li>
 <li><p>
@@ -368,20 +368,20 @@ v^h(\boldsymbol{x},t) = \sum_{A\in\eta-\eta_g} N_A(\boldsymbol{x})\,d_A(t) \\
 </div>
 </div>
 </div>
-<div id="outline-container-org866a5b3" class="outline-3">
-<h3 id="org866a5b3">The Matrix Form</h3>
-<div class="outline-text-3" id="text-org866a5b3">
+<div id="outline-container-orge95ff8f" class="outline-3">
+<h3 id="orge95ff8f">The Matrix Form</h3>
+<div class="outline-text-3" id="text-orge95ff8f">
 
-<div id="org8fa3b25" class="figure">
+<div id="org856ca88" class="figure">
 <p><img src="./7.fig4-matrixform.png" alt="7.fig4-matrixform.png" width="700px" style="&quot;display: block; margin: auto&quot;" />
 </p>
 </div>
 </div>
-<div id="outline-container-org0afce94" class="outline-4">
-<h4 id="org0afce94">Remarks</h4>
-<div class="outline-text-4" id="text-org0afce94">
+<div id="outline-container-org6cecd6a" class="outline-4">
+<h4 id="org6cecd6a">Remarks</h4>
+<div class="outline-text-4" id="text-org6cecd6a">
 
-<div id="orgc2c3c94" class="figure">
+<div id="org3864eb4" class="figure">
 <p><img src="./7.fig5-remarks.png" alt="7.fig5-remarks.png" width="700px" style="&quot;display: block; margin: auto&quot;" />
 </p>
 </div>
@@ -389,43 +389,43 @@ v^h(\boldsymbol{x},t) = \sum_{A\in\eta-\eta_g} N_A(\boldsymbol{x})\,d_A(t) \\
 </div>
 </div>
 </div>
-<div id="outline-container-orgf2bfe8d" class="outline-2">
-<h2 id="orgf2bfe8d">Algorithms for Solving Parabolic Problems</h2>
-<div class="outline-text-2" id="text-orgf2bfe8d">
+<div id="outline-container-org6b8c0d8" class="outline-2">
+<h2 id="org6b8c0d8">Algorithms for Solving Parabolic Problems</h2>
+<div class="outline-text-2" id="text-org6b8c0d8">
 </div>
-<div id="outline-container-orga638e94" class="outline-3">
-<h3 id="orga638e94">(\(\S8.1\)) The One-Step Algorithm for the Semidiscrete Heat Equation</h3>
-<div class="outline-text-3" id="text-orga638e94">
+<div id="outline-container-orgbdc39ff" class="outline-3">
+<h3 id="orgbdc39ff">(\(\S8.1\)) The One-Step Algorithm for the Semidiscrete Heat Equation</h3>
+<div class="outline-text-3" id="text-orgbdc39ff">
 
-<div id="orgd07367b" class="figure">
+<div id="org8b9ae9c" class="figure">
 <p><img src="./7.fig6-p459.png" alt="7.fig6-p459.png" width="700px" style="&quot;display: block; margin: auto&quot;" />
 </p>
 </div>
 </div>
-<div id="outline-container-org1b5c5df" class="outline-4">
-<h4 id="org1b5c5df">General Trapeziodal Family of Methods</h4>
-<div class="outline-text-4" id="text-org1b5c5df">
+<div id="outline-container-org0ab89ae" class="outline-4">
+<h4 id="org0ab89ae">General Trapeziodal Family of Methods</h4>
+<div class="outline-text-4" id="text-org0ab89ae">
 
-<div id="orgf3f2393" class="figure">
+<div id="org44a7a46" class="figure">
 <p><img src="./7.fig7-p460top.png" alt="7.fig7-p460top.png" width="700px" style="&quot;display: block; margin: auto&quot;" />
 </p>
 </div>
 </div>
 </div>
-<div id="outline-container-orgd7451af" class="outline-4">
-<h4 id="orgd7451af">Implentation 1: v-form</h4>
-<div class="outline-text-4" id="text-orgd7451af">
+<div id="outline-container-orgc61e8d5" class="outline-4">
+<h4 id="orgc61e8d5">Implentation 1: v-form</h4>
+<div class="outline-text-4" id="text-orgc61e8d5">
 <p width="700px" style="&quot;display: block; margin: auto&quot;">
 <img src="./7.fig8-p460bot.png" alt="7.fig8-p460bot.png" width="700px" style="&quot;display: block; margin: auto&quot;" />
 Observe that the terms on the right-hand side of (8.1.9) are known. Once \(v_{n+1}\) is determined, (8.1.8) serves to define \(\boldsymbol{d}_{n+1}\) and so on.
 </p>
 </div>
 </div>
-<div id="outline-container-orgc928488" class="outline-4">
-<h4 id="orgc928488">Remarks</h4>
-<div class="outline-text-4" id="text-orgc928488">
+<div id="outline-container-org0c00ac6" class="outline-4">
+<h4 id="org0c00ac6">Remarks</h4>
+<div class="outline-text-4" id="text-org0c00ac6">
 
-<div id="orgfa556ba" class="figure">
+<div id="orgb4bea34" class="figure">
 <p><img src="./7.fig9-p461top.png" alt="7.fig9-p461top.png" width="700px" style="&quot;display: block; margin: auto&quot;" />
 </p>
 </div>
@@ -433,18 +433,18 @@ Observe that the terms on the right-hand side of (8.1.9) are known. Once \(v_{n+
 </div>
 </div>
 </div>
-<div id="outline-container-org15f1c3f" class="outline-2">
-<h2 id="org15f1c3f">(\(\S8.2\)) Analysis of the Generalized Trapeziodal Method</h2>
-<div class="outline-text-2" id="text-org15f1c3f">
+<div id="outline-container-org2a686d4" class="outline-2">
+<h2 id="org2a686d4">(\(\S8.2\)) Analysis of the Generalized Trapeziodal Method</h2>
+<div class="outline-text-2" id="text-org2a686d4">
 
-<div id="org1daae16" class="figure">
+<div id="org452d9d5" class="figure">
 <p><img src="./7.fig10-gtmethodanalysis.png" alt="7.fig10-gtmethodanalysis.png" width="700px" style="&quot;display: block; margin: auto&quot;" />
 </p>
 </div>
 </div>
-<div id="outline-container-org0430ac8" class="outline-3">
-<h3 id="org0430ac8">Modal Reduction Technique</h3>
-<div class="outline-text-3" id="text-org0430ac8">
+<div id="outline-container-org26556a4" class="outline-3">
+<h3 id="org26556a4">Modal Reduction Technique</h3>
+<div class="outline-text-3" id="text-org26556a4">
 <ul class="org-ul">
 <li>Recall that the generalized eigenvalue problem of the resulting matrix system is
 \[ (\boldsymbol{K} - \lambda_l^h \boldsymbol{M}) \boldsymbol{\psi}_l = \boldsymbol{0}, \hspace{2em} l\in\{1,2,\ldots,n_{eq}\} \]
@@ -458,9 +458,9 @@ and
 <li>These properties will be used to decompose the semi-discrete heat equation.</li>
 </ul>
 </div>
-<div id="outline-container-org03dc3b6" class="outline-4">
-<h4 id="org03dc3b6">Reconstructing the Solution</h4>
-<div class="outline-text-4" id="text-org03dc3b6">
+<div id="outline-container-org2d40059" class="outline-4">
+<h4 id="org2d40059">Reconstructing the Solution</h4>
+<div class="outline-text-4" id="text-org2d40059">
 <ul class="org-ul">
 <li>Let
 \[ \boldsymbol{d}(t) = \sum_{m=1}^{n_{eq}} d_{(m)}(t) \boldsymbol\psi_m \]
@@ -471,9 +471,9 @@ from which it follows
 </ul>
 </div>
 </div>
-<div id="outline-container-orgcdbb5ac" class="outline-4">
-<h4 id="orgcdbb5ac">Transforming the Governing Equations</h4>
-<div class="outline-text-4" id="text-orgcdbb5ac">
+<div id="outline-container-org12c9c2f" class="outline-4">
+<h4 id="org12c9c2f">Transforming the Governing Equations</h4>
+<div class="outline-text-4" id="text-org12c9c2f">
 <ul class="org-ul">
 <li>By the substitution of the above transformations the governing equation is transformed into a new form that reads
 \[ \sum_{m=1}^{n_{eq}} (\dot{d}_{(m)} \boldsymbol\psi_l^T \boldsymbol{M} \boldsymbol\psi_m + d_{(m)} \boldsymbol\psi_l^T \boldsymbol{K} \boldsymbol\psi_m) = \boldsymbol\psi_l^T \boldsymbol{F} \]</li>
@@ -485,66 +485,66 @@ where \(F_{(l)}=\boldsymbol\psi_l^T \boldsymbol{F}(t)\).</li>
 </ul>
 </div>
 </div>
-<div id="outline-container-orgbc3eef9" class="outline-4">
-<h4 id="orgbc3eef9">Operational Symmetry</h4>
-<div class="outline-text-4" id="text-orgbc3eef9">
+<div id="outline-container-org0a6ade3" class="outline-4">
+<h4 id="org0a6ade3">Operational Symmetry</h4>
+<div class="outline-text-4" id="text-org0a6ade3">
 
-<div id="org1b7e2ab" class="figure">
+<div id="org5c52fc1" class="figure">
 <p><img src="./7.fig11-operationalsymmetry.png" alt="7.fig11-operationalsymmetry.png" width="700px" style="&quot;display: block; margin: auto&quot;" />
 </p>
 </div>
 </div>
 </div>
 </div>
-<div id="outline-container-orgaa34670" class="outline-3">
-<h3 id="orgaa34670">Stability</h3>
-<div class="outline-text-3" id="text-orgaa34670">
+<div id="outline-container-org30fc3d2" class="outline-3">
+<h3 id="org30fc3d2">Stability</h3>
+<div class="outline-text-3" id="text-org30fc3d2">
 <ul class="org-ul">
 <li>As a result of temporal discretization followed by modal decomposition, or vice versa, a so-called <i>homogeneous temporally discrete model equation</i> is found, which is stated
-\[ (1+\alpha\Delta t \lambda^h) d_{n+1} = (1-(1-\alpha)\delta t\ \lambda^h) d_n \]
+\[ (1+\alpha\Delta t \lambda^h) d_{n+1} = (1-(1-\alpha)\Delta t\ \lambda^h) d_n \]
 which can be written as
 \[ d_{n+1} = A d_n \]
-where \(A = (1-(1-\alpha)\delta t\ \lambda^h)/(1+\alpha\Delta t \lambda^h)\) is the <b><i>amplification factor</i></b>.</li>
+where \(A = (1-(1-\alpha)\Delta t\ \lambda^h)/(1+\alpha\Delta t \lambda^h)\) is the <b><i>amplification factor</i></b>.</li>
 <li>An algorith for which stability imposes a time step restriction is called <b><i>conditionally stable</i></b>. An algorithm for which there is no time restriction imposed by stability is called <b><i>unconditionally stable</i></b>.</li>
 </ul>
 </div>
-<div id="outline-container-orge2b78e9" class="outline-4">
-<h4 id="orge2b78e9">Stability Ruleset</h4>
-<div class="outline-text-4" id="text-orge2b78e9">
+<div id="outline-container-org7487490" class="outline-4">
+<h4 id="org7487490">Stability Ruleset</h4>
+<div class="outline-text-4" id="text-org7487490">
 <p>
 The outcome of the analysis in terms of method&rsquo;s stability is summarized below.
 </p>
 
-<div id="org31622b8" class="figure">
+<div id="org2b08db2" class="figure">
 <p><img src="./7.fig12-stabilityruleset.png" alt="7.fig12-stabilityruleset.png" width="700px" style="&quot;display: block; margin: auto&quot;" />
 </p>
 </div>
 </div>
 </div>
-<div id="outline-container-org2459d05" class="outline-4">
-<h4 id="org2459d05">Stability Diagram</h4>
-<div class="outline-text-4" id="text-org2459d05">
+<div id="outline-container-orgee22da4" class="outline-4">
+<h4 id="orgee22da4">Stability Diagram</h4>
+<div class="outline-text-4" id="text-orgee22da4">
 
-<div id="orgd729bf0" class="figure">
+<div id="org7e1bc0e" class="figure">
 <p><img src="./7.fig13-stabilitydiagram.png" alt="7.fig13-stabilitydiagram.png" width="700px" style="&quot;display: block; margin: auto&quot;" />
 </p>
 </div>
 </div>
 </div>
 </div>
-<div id="outline-container-org8d82027" class="outline-3">
-<h3 id="org8d82027">Convergence</h3>
-<div class="outline-text-3" id="text-org8d82027">
+<div id="outline-container-org70a5c85" class="outline-3">
+<h3 id="org70a5c85">Convergence</h3>
+<div class="outline-text-3" id="text-org70a5c85">
 
-<div id="org7638317" class="figure">
+<div id="org16e1b60" class="figure">
 <p><img src="./7.fig14-convergence.png" alt="7.fig14-convergence.png" width="700px" style="&quot;display: block; margin: auto&quot;" />
 </p>
 </div>
 </div>
 </div>
 </div>
-<div id="outline-container-org0271e9e" class="outline-2">
-<h2 id="org0271e9e">(\(\S8.5\)) Modal Analysis</h2>
+<div id="outline-container-org7a00283" class="outline-2">
+<h2 id="org7a00283">(\(\S8.5\)) Modal Analysis</h2>
 </div>
 </div>
 <div id="postamble" class="status">
