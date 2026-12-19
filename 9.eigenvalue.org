@@ -1,4 +1,4 @@
-#+TITLE:  [[https://yeditepe-me477.github.io/2026-Fall/8.hyperbolic.html][Formulation of Elliptic Eigenvalue Problems]]
+#+TITLE:  [[https://yeditepe-me477.github.io/2026-Fall/9.eigenvalue.html][Formulation of Elliptic Eigenvalue Problems]]
 #+AUTHOR: Fethi Okyar
 #+DATE: [[file:README.html][2026 Fall]]
 #+SUBTITLE: Finite Element Method, ME 477
