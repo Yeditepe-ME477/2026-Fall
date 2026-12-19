@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<title><a href="https://yeditepe-me477.github.io/2026-Fall/8.hyperbolic.html">Formulation of Elliptic Eigenvalue Problems</a></title>
+<meta name="author" content="Fethi Okyar"/>
+<meta name="description" content="Mathematical Language used in Continuum Mechanics and thus in modern Finite Element Method"/>
+<style type="text/css">
+.underline { text-decoration: underline; }
+</style>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js/dist/reveal.css"/>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js/dist/theme/simple.css" id="theme"/>
+
+<link rel="stylesheet" href="./style.css"/>
+<script>MathJax = { tex: { tags: 'ams' } };</script>
+<style>
+pre.src { font-size: 0.8em; color: white; background: black; padding: 10px; }
+</style>
+</head>
+<body>
+<div class="reveal">
+<div class="slides">
+<section id="sec-title-slide">
+<h2><a href="https://yeditepe-me477.github.io/2026-Fall/8.hyperbolic.html">Formulation of Elliptic Eigenvalue Problems</a></h2> <h3>Finite Element Method, ME 477</h3> <h4><a href="README.html">2026 Fall</a></h4>
+</section>
+<section id="table-of-contents-section">
+<div id="table-of-contents" role="doc-toc">
+<h2>Table of Contents</h2>
+<div id="text-table-of-contents" role="doc-toc">
+<ul>
+<li><a href="#/slide-org0d0ca80">(\(\S7.3\)) Eigenvalue Problems: Frequency Analysis and Buckling</a></li>
+<li><a href="#/slide-org88ab066">Standard Error Estimates</a></li>
+<li><a href="#/slide-org2b44387">Alternative Definitions of the Mass Matrix</a></li>
+</ul>
+</div>
+</div>
+</section>
+<section>
+<section id="slide-org0d0ca80">
+<h2 id="org0d0ca80">(\(\S7.3\)) Eigenvalue Problems: Frequency Analysis and Buckling</h2>
+<p>
+<a href="./8.hyperbolic.html">\(\leftarrow\) Previous Lecture</a>
+</p>
+</section>
+<section id="slide-orgc956511">
+<h3 id="orgc956511">Motivation</h3>
+<ul>
+<li>To each of the problems considered in the last two lectures, there are corresponding eigenvalue problems.</li>
+<li>These play particularly important roles in the analysis of elastic solids and structures.</li>
+<li>The natural frequencies and mode shapes of free vibration poses an eigenvalue problem.</li>
+<li>The buckling loads and modes in compressed structures poses another eigenvalue problem.</li>
+
+</ul>
+</section>
+<section id="slide-orgc1ffa12">
+<h3 id="orgc1ffa12">Free Vibration of an Elastic Rod</h3>
+
+<div id="orge60de81" class="figure">
+<p><img src="./9.fig1-freevibrationbar.png" alt="9.fig1-freevibrationbar.png" />
+</p>
+</div>
+</section>
+<section id="slide-org3d79702">
+<h4 id="org3d79702">Natural Frequency, \(\omega\)</h4>
+<ul>
+<li class="fragment appear">The eigenvalue \(\lambda_k = \omega_k^2\) where \(\omega_k\) is the \(k\text{th}\) natural frequency and \(u_{(k)}\) is the corresponding normal mode shape.</li>
+<li class="fragment appear">The eigenfunctions are determined only up to a  multiplicative constant.</li>
+<li class="fragment appear">The arbitrariness may be removed by the normalization
+\[ \int_0^L \rho u^2 dx = 1 \hspace{1em} \textrm{or} \hspace{1em} \max_{x\in[0,L]} |u(x)| = 1 \]</li>
+
+</ul>
+</section>
+<section id="slide-orgb6e6878">
+<h4 id="orgb6e6878">The Weak Formulation (Vibration)</h4>
+
+<div id="orga91dc1e" class="figure">
+<p><img src="./9.fig2-weakformvib.png" alt="9.fig2-weakformvib.png" />
+</p>
+</div>
+</section>
+<section id="slide-orgea2e542">
+<h4 id="orgea2e542">Galerkin Formulation (Vibration)</h4>
+
+<div id="org8c02467" class="figure">
+<p><img src="./9.fig3-galerkinformvib.png" alt="9.fig3-galerkinformvib.png" />
+</p>
+</div>
+</section>
+<section id="slide-orgd727380">
+<h3 id="orgd727380">Buckling of a Thin Beam</h3>
+
+<div id="org52095b0" class="figure">
+<p><img src="./9.fig4-bucklingbeam.png" alt="9.fig4-bucklingbeam.png" />
+</p>
+</div>
+</section>
+<section id="slide-org3364088">
+<h4 id="org3364088">The Weak Formulation (Buckling)</h4>
+
+<div id="org6fa9801" class="figure">
+<p><img src="./9.fig5-weakformbuc.png" alt="9.fig5-weakformbuc.png" />
+</p>
+</div>
+</section>
+<section id="slide-org1dc544e">
+<h4 id="org1dc544e">The Galerkin Formulation (Buckling)</h4>
+
+<div id="org8516f20" class="figure">
+<p><img src="./9.fig6-galerkinformbuc.png" alt="9.fig6-galerkinformbuc.png" />
+</p>
+</div>
+</section>
+<section id="slide-org6f77fe0">
+<h4 id="org6f77fe0">Exercise 1</h4>
+<p>
+Evaluate \(\boldsymbol{m}^e\) using Lagrange cubics. (Observe that three-point Gauss quadrature enables exact integration.)
+</p>
+</section>
+<section id="slide-orgf1de391">
+<h3 id="orgf1de391">Free Vibration of a Thin Beam</h3>
+
+<div id="orge508629" class="figure">
+<p><img src="./9.fig7-freevibrationbeam.png" alt="9.fig7-freevibrationbeam.png" />
+</p>
+</div>
+</section>
+<section id="slide-org1ab4bb8">
+<h4 id="org1ab4bb8">Exercise 2</h4>
+<p>
+Evaluate the mass matrix on the previous page using Lagrange Cubics.
+</p>
+</section>
+</section>
+<section>
+<section id="slide-org88ab066">
+<h2 id="org88ab066">Standard Error Estimates</h2>
+<p>
+For the standard classes of elliptic eigenvalue problems, the main results pertaining to error estimates are provided next.
+</p>
+</section>
+<section id="slide-org66014f8">
+<h3 id="org66014f8">The Main Results</h3>
+<div>
+\begin{align}
+ \lambda_l \leq \lambda_l^h & \leq \lambda_l + c h^{2(k+1-m)} \lambda_l^{(k+1)/m} \\
+ \| u_{(l)}^h - u_{(l)} \|_m & \leq c h^{(k+1-m)} \lambda_l^{(k+1)/2m}
+\end{align}
+
+</div>
+<p>
+where \(c\) is a constant independent of \(h\) and \(\lambda_l\).
+</p>
+</section>
+<section id="slide-org8234c31">
+<h3 id="org8234c31">Remarks</h3>
+<ul>
+<li class="fragment appear">\(m\) denotes the order of derivatives that appear in the stiffness integrands</li>
+<li class="fragment appear">The approximate eigenvalue is bounded from below by the exact eigenvalue.</li>
+<li class="fragment appear">The rate of convergence (i.e. powerof \(h\)) of eigenvalues is <i>twice</i> that of eigenfunctions on the \(H^m\text{-norm}\).</li>
+<li class="fragment appear">The <i>quality</i> of approximations deteriorates for higher modes (recall that eigenvalues are ordered in an increasing way).</li>
+<li class="fragment appear">The rate of convergence for frequencies and eigenvalues are of the same order.</li>
+
+</ul>
+</section>
+<section id="slide-orge239f0d">
+<h4 id="orge239f0d">Example 1</h4>
+<p>
+In an elastic BVP (\(m=1\)) and using linear elements (\(k=1\)), the error estimates take the form:
+</p>
+<div>
+\begin{align}
+ \frac{\omega_l^h}{\omega_l} - 1 & = O(h^2) \\
+ \| u_{(l)}^h - u_{(l)} \|_1 & = O(h)
+\end{align}
+
+</div>
+<p>
+while for quadratic elements (\(k=2\)) we have
+</p>
+<div>
+\begin{align}
+ \frac{\omega_l^h}{\omega_l} - 1 & = O(h^4) \\
+ \| u_{(l)}^h - u_{(l)} \|_1 & = O(h^2)
+\end{align}
+
+</div>
+</section>
+</section>
+<section>
+<section id="slide-org2b44387">
+<h2 id="org2b44387">Alternative Definitions of the Mass Matrix</h2>
+<ul>
+<li>The recipe given by the Galerkin formulation for the mass matrix is sometimes referred to as &ldquo;<i>consistent</i>&rdquo;.</li>
+<li>But, more than often, in finite element analysis, a strong motivation for breaking the basic rules prevails.</li>
+<li>&ldquo;Lumped&rdquo; (or <i>diagonal</i>) mass matrices are often employed due to their general economy, and because they lead to some especially attractive time-integration schemes (so-called explicit methods).</li>
+<li>One way to obtain lumped-mass matrices is by employing nodal quadature rules.</li>
+
+</ul>
+</section>
+<section id="slide-orgacd6cb6">
+<h3 id="orgacd6cb6">Mass Lumping by Nodal Quadrature</h3>
+<ul>
+<li>An integration formula with integration points at the nodes takes the form (see Chapter 3) 
+\[ \int_\Box g(\xi) d\Box \cong \sum_{a=1}^{n_{eq}} g(\xi_a) W_a \]</li>
+<li>The effect of such a rule on the mass matrix is to diagonalize it, viz.,
+<img src="./9.fig8-nodalquadrature.png" alt="9.fig8-nodalquadrature.png" /></li>
+
+</ul>
+</section>
+<section id="slide-org3a240be">
+<h4 id="org3a240be">Conditions of Convergence and Accuracy</h4>
+<p>
+In the one-dimensional case
+</p>
+<ul>
+<li>full rate of convergence is maintained if the rule is capable of exactly integrating polynomials of degree \(2(k-m)\),</li>
+<li>the minimum condition for convergence is a rule that can exactly integrate polynomials of degree \(k-m\).</li>
+
+</ul>
+</section>
+<section id="slide-org72a9ffd">
+<h4 id="org72a9ffd">Example 1</h4>
+
+<div id="org67bb025" class="figure">
+<p><img src="./9.fig9-lumpedexample1.png" alt="9.fig9-lumpedexample1.png" />
+</p>
+</div>
+</section>
+<section id="slide-org90c7162">
+<h4 id="org90c7162">Example 2</h4>
+
+<div id="org8d65266" class="figure">
+<p><img src="./9.fig10-lumpedexample2.png" alt="9.fig10-lumpedexample2.png" />
+</p>
+</div>
+
+</section>
+<section>
+
+<div id="orgc804026" class="figure">
+<p><img src="./9.fig11-convergencerod.png" alt="9.fig11-convergencerod.png" />
+</p>
+</div>
+</section>
+</section>
+</div>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/reveal.js/dist/reveal.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/reveal.js/plugin/notes/notes.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/reveal.js/plugin/math/math.js"></script>
+<script>
+// Full list of configuration options available here:
+// https://github.com/hakimel/reveal.js#configuration
+Reveal.initialize({
+
+controls: true,
+progress: true,
+history: false,
+center: true,
+slideNumber: 'c',
+rollingLinks: false,
+keyboard: true,
+mouseWheel: false,
+fragmentInURL: false,
+hashOneBasedIndex: false,
+pdfSeparateFragments: true,
+overview: true,
+
+transition: 'convex',
+transitionSpeed: 'default',
+
+// Plugins with reveal.js 4.x and later
+plugins: [ RevealNotes, RevealMath ],
+
+// Optional libraries used to extend reveal.js
+dependencies: [
+]
+
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,97 @@
+#+TITLE:  [[https://yeditepe-me477.github.io/2026-Fall/8.hyperbolic.html][Formulation of Elliptic Eigenvalue Problems]]
+#+AUTHOR: Fethi Okyar
+#+DATE: [[file:README.html][2026 Fall]]
+#+SUBTITLE: Finite Element Method, ME 477
+#+DESCRIPTION: Mathematical Language used in Continuum Mechanics and thus in modern Finite Element Method
+#+STARTUP: overview
+#+REVEAL_THEME: simple
+#+REVEAL_INIT_OPTIONS: slideNumber:"c/t", width:1920, height:1080
+#+REVEAL_TITLE_SLIDE: <h2>%t</h2> <h3>%s</h3> <h4>%d</h4>
+#+OPTIONS: timestamp:nil toc:1 num:nil
+#+REVEAL_EXTRA_CSS: ./style.css
+#+REVEAL_ROOT: https://cdn.jsdelivr.net/npm/reveal.js
+#+REVEAL_PLUGINS: (notes math)
+#+HTML_HEAD_EXTRA: <style>
+#+HTML_HEAD_EXTRA: pre.src { font-size: 0.8em; color: white; background: black; padding: 10px; }
+#+HTML_HEAD_EXTRA: </style>
+#+REVEAL_HEAD_PREAMBLE: <script>MathJax = { tex: { tags: 'ams' } };</script>
+
+* ($\S7.3$) Eigenvalue Problems: Frequency Analysis and Buckling
+[[./8.hyperbolic.html][$\leftarrow$ Previous Lecture]]
+** Motivation
+- To each of the problems considered in the last two lectures, there are corresponding eigenvalue problems.
+- These play particularly important roles in the analysis of elastic solids and structures.
+- The natural frequencies and mode shapes of free vibration poses an eigenvalue problem.
+- The buckling loads and modes in compressed structures poses another eigenvalue problem.
+** Free Vibration of an Elastic Rod
+[[./9.fig1-freevibrationbar.png]]
+
+*** Natural Frequency, $\omega$
+#+ATTR_REVEAL: :frag (appear)
+- The eigenvalue $\lambda_k = \omega_k^2$ where $\omega_k$ is the $k\text{th}$ natural frequency and $u_{(k)}$ is the corresponding normal mode shape.
+- The eigenfunctions are determined only up to a  multiplicative constant.
+- The arbitrariness may be removed by the normalization
+  \[ \int_0^L \rho u^2 dx = 1 \hspace{1em} \textrm{or} \hspace{1em} \max_{x\in[0,L]} |u(x)| = 1 \]
+*** The Weak Formulation (Vibration)
+[[./9.fig2-weakformvib.png]]
+*** Galerkin Formulation (Vibration)
+[[./9.fig3-galerkinformvib.png]]
+** Buckling of a Thin Beam
+[[./9.fig4-bucklingbeam.png]]
+*** The Weak Formulation (Buckling)
+[[./9.fig5-weakformbuc.png]]
+*** The Galerkin Formulation (Buckling)
+[[./9.fig6-galerkinformbuc.png]]
+*** Exercise 1
+Evaluate $\boldsymbol{m}^e$ using Lagrange cubics. (Observe that three-point Gauss quadrature enables exact integration.)
+** Free Vibration of a Thin Beam
+[[./9.fig7-freevibrationbeam.png]]
+*** Exercise 2
+Evaluate the mass matrix on the previous page using Lagrange Cubics.
+* Standard Error Estimates
+For the standard classes of elliptic eigenvalue problems, the main results pertaining to error estimates are provided next.
+** The Main Results
+\begin{align}
+ \lambda_l \leq \lambda_l^h & \leq \lambda_l + c h^{2(k+1-m)} \lambda_l^{(k+1)/m} \\
+ \| u_{(l)}^h - u_{(l)} \|_m & \leq c h^{(k+1-m)} \lambda_l^{(k+1)/2m}
+\end{align}
+where $c$ is a constant independent of $h$ and $\lambda_l$.
+** Remarks
+#+ATTR_REVEAL: :frag (appear)
+- $m$ denotes the order of derivatives that appear in the stiffness integrands
+- The approximate eigenvalue is bounded from below by the exact eigenvalue.
+- The rate of convergence (i.e. powerof $h$) of eigenvalues is /twice/ that of eigenfunctions on the $H^m\text{-norm}$.
+- The /quality/ of approximations deteriorates for higher modes (recall that eigenvalues are ordered in an increasing way).
+- The rate of convergence for frequencies and eigenvalues are of the same order.
+*** Example 1
+In an elastic BVP ($m=1$) and using linear elements ($k=1$), the error estimates take the form:
+\begin{align}
+ \frac{\omega_l^h}{\omega_l} - 1 & = O(h^2) \\
+ \| u_{(l)}^h - u_{(l)} \|_1 & = O(h)
+\end{align}
+while for quadratic elements ($k=2$) we have
+\begin{align}
+ \frac{\omega_l^h}{\omega_l} - 1 & = O(h^4) \\
+ \| u_{(l)}^h - u_{(l)} \|_1 & = O(h^2)
+\end{align}
+* Alternative Definitions of the Mass Matrix
+- The recipe given by the Galerkin formulation for the mass matrix is sometimes referred to as "/consistent/".
+- But, more than often, in finite element analysis, a strong motivation for breaking the basic rules prevails.
+- "Lumped" (or /diagonal/) mass matrices are often employed due to their general economy, and because they lead to some especially attractive time-integration schemes (so-called explicit methods).
+- One way to obtain lumped-mass matrices is by employing nodal quadature rules.
+** Mass Lumping by Nodal Quadrature
+- An integration formula with integration points at the nodes takes the form (see Chapter 3) 
+  \[ \int_\Box g(\xi) d\Box \cong \sum_{a=1}^{n_{eq}} g(\xi_a) W_a \]
+- The effect of such a rule on the mass matrix is to diagonalize it, viz.,
+  [[./9.fig8-nodalquadrature.png]]
+*** Conditions of Convergence and Accuracy
+In the one-dimensional case
+- full rate of convergence is maintained if the rule is capable of exactly integrating polynomials of degree $2(k-m)$,
+- the minimum condition for convergence is a rule that can exactly integrate polynomials of degree $k-m$.
+*** Example 1
+[[./9.fig9-lumpedexample1.png]]
+*** Example 2
+[[./9.fig10-lumpedexample2.png]]
+
+#+REVEAL: split
+[[./9.fig11-convergencerod.png]]

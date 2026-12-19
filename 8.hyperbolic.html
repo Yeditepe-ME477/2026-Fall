@@ -1,376 +1,590 @@
-<!DOCTYPE html>
-<html lang="en">
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN"
+"http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en">
 <head>
-<meta charset="utf-8"/>
-<title><a href="https://yeditepe-me477.github.io/2026-Fall/8.hyperbolic.html">Formulation of Hyperbolic Problems</a></title>
-<meta name="author" content="Fethi Okyar"/>
-<meta name="description" content="Mathematical Language used in Continuum Mechanics and thus in modern Finite Element Method"/>
+<meta http-equiv="Content-Type" content="text/html;charset=utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>[[https://yeditepe-me477.github.io/2026-Fall/8.hyperbolic.html][Formulation of Hyperbolic Problems]]</title>
+<meta name="author" content="Fethi Okyar" />
+<meta name="description" content="Mathematical Language used in Continuum Mechanics and thus in modern Finite Element Method" />
+<meta name="generator" content="Org Mode" />
 <style type="text/css">
-.underline { text-decoration: underline; }
+  #content { max-width: 60em; margin: auto; }
+  .title  { text-align: center;
+             margin-bottom: .2em; }
+  .subtitle { text-align: center;
+              font-size: medium;
+              font-weight: bold;
+              margin-top:0; }
+  .todo   { font-family: monospace; color: red; }
+  .done   { font-family: monospace; color: green; }
+  .priority { font-family: monospace; color: orange; }
+  .tag    { background-color: #eee; font-family: monospace;
+            padding: 2px; font-size: 80%; font-weight: normal; }
+  .timestamp { color: #bebebe; }
+  .timestamp-kwd { color: #5f9ea0; }
+  .org-right  { margin-left: auto; margin-right: 0px;  text-align: right; }
+  .org-left   { margin-left: 0px;  margin-right: auto; text-align: left; }
+  .org-center { margin-left: auto; margin-right: auto; text-align: center; }
+  .underline { text-decoration: underline; }
+  #postamble p, #preamble p { font-size: 90%; margin: .2em; }
+  p.verse { margin-left: 3%; }
+  pre {
+    border: 1px solid #e6e6e6;
+    border-radius: 3px;
+    background-color: #f2f2f2;
+    padding: 8pt;
+    font-family: monospace;
+    overflow: auto;
+    margin: 1.2em;
+  }
+  pre.src {
+    position: relative;
+    overflow: auto;
+  }
+  pre.src:before {
+    display: none;
+    position: absolute;
+    top: -8px;
+    right: 12px;
+    padding: 3px;
+    color: #555;
+    background-color: #f2f2f299;
+  }
+  pre.src:hover:before { display: inline; margin-top: 14px;}
+  /* Languages per Org manual */
+  pre.src-asymptote:before { content: 'Asymptote'; }
+  pre.src-awk:before { content: 'Awk'; }
+  pre.src-authinfo::before { content: 'Authinfo'; }
+  pre.src-c:before { content: 'C'; }
+  pre.src-C:before { content: 'C'; }
+  /* pre.src-C++ doesn't work in CSS */
+  pre.src-clojure:before { content: 'Clojure'; }
+  pre.src-css:before { content: 'CSS'; }
+  pre.src-D:before { content: 'D'; }
+  pre.src-ditaa:before { content: 'ditaa'; }
+  pre.src-dot:before { content: 'Graphviz'; }
+  pre.src-calc:before { content: 'Emacs Calc'; }
+  pre.src-emacs-lisp:before { content: 'Emacs Lisp'; }
+  pre.src-fortran:before { content: 'Fortran'; }
+  pre.src-gnuplot:before { content: 'gnuplot'; }
+  pre.src-haskell:before { content: 'Haskell'; }
+  pre.src-hledger:before { content: 'hledger'; }
+  pre.src-java:before { content: 'Java'; }
+  pre.src-js:before { content: 'JavaScript'; }
+  pre.src-latex:before { content: 'LaTeX'; }
+  pre.src-ledger:before { content: 'Ledger'; }
+  pre.src-lisp:before { content: 'Lisp'; }
+  pre.src-lilypond:before { content: 'Lilypond'; }
+  pre.src-lua:before { content: 'Lua'; }
+  pre.src-matlab:before { content: 'MATLAB'; }
+  pre.src-mscgen:before { content: 'Mscgen'; }
+  pre.src-ocaml:before { content: 'Objective Caml'; }
+  pre.src-octave:before { content: 'Octave'; }
+  pre.src-org:before { content: 'Org mode'; }
+  pre.src-oz:before { content: 'OZ'; }
+  pre.src-plantuml:before { content: 'Plantuml'; }
+  pre.src-processing:before { content: 'Processing.js'; }
+  pre.src-python:before { content: 'Python'; }
+  pre.src-R:before { content: 'R'; }
+  pre.src-ruby:before { content: 'Ruby'; }
+  pre.src-sass:before { content: 'Sass'; }
+  pre.src-scheme:before { content: 'Scheme'; }
+  pre.src-screen:before { content: 'Gnu Screen'; }
+  pre.src-sed:before { content: 'Sed'; }
+  pre.src-sh:before { content: 'shell'; }
+  pre.src-sql:before { content: 'SQL'; }
+  pre.src-sqlite:before { content: 'SQLite'; }
+  /* additional languages in org.el's org-babel-load-languages alist */
+  pre.src-forth:before { content: 'Forth'; }
+  pre.src-io:before { content: 'IO'; }
+  pre.src-J:before { content: 'J'; }
+  pre.src-makefile:before { content: 'Makefile'; }
+  pre.src-maxima:before { content: 'Maxima'; }
+  pre.src-perl:before { content: 'Perl'; }
+  pre.src-picolisp:before { content: 'Pico Lisp'; }
+  pre.src-scala:before { content: 'Scala'; }
+  pre.src-shell:before { content: 'Shell Script'; }
+  pre.src-ebnf2ps:before { content: 'ebfn2ps'; }
+  /* additional language identifiers per "defun org-babel-execute"
+       in ob-*.el */
+  pre.src-cpp:before  { content: 'C++'; }
+  pre.src-abc:before  { content: 'ABC'; }
+  pre.src-coq:before  { content: 'Coq'; }
+  pre.src-groovy:before  { content: 'Groovy'; }
+  /* additional language identifiers from org-babel-shell-names in
+     ob-shell.el: ob-shell is the only babel language using a lambda to put
+     the execution function name together. */
+  pre.src-bash:before  { content: 'bash'; }
+  pre.src-csh:before  { content: 'csh'; }
+  pre.src-ash:before  { content: 'ash'; }
+  pre.src-dash:before  { content: 'dash'; }
+  pre.src-ksh:before  { content: 'ksh'; }
+  pre.src-mksh:before  { content: 'mksh'; }
+  pre.src-posh:before  { content: 'posh'; }
+  /* Additional Emacs modes also supported by the LaTeX listings package */
+  pre.src-ada:before { content: 'Ada'; }
+  pre.src-asm:before { content: 'Assembler'; }
+  pre.src-caml:before { content: 'Caml'; }
+  pre.src-delphi:before { content: 'Delphi'; }
+  pre.src-html:before { content: 'HTML'; }
+  pre.src-idl:before { content: 'IDL'; }
+  pre.src-mercury:before { content: 'Mercury'; }
+  pre.src-metapost:before { content: 'MetaPost'; }
+  pre.src-modula-2:before { content: 'Modula-2'; }
+  pre.src-pascal:before { content: 'Pascal'; }
+  pre.src-ps:before { content: 'PostScript'; }
+  pre.src-prolog:before { content: 'Prolog'; }
+  pre.src-simula:before { content: 'Simula'; }
+  pre.src-tcl:before { content: 'tcl'; }
+  pre.src-tex:before { content: 'TeX'; }
+  pre.src-plain-tex:before { content: 'Plain TeX'; }
+  pre.src-verilog:before { content: 'Verilog'; }
+  pre.src-vhdl:before { content: 'VHDL'; }
+  pre.src-xml:before { content: 'XML'; }
+  pre.src-nxml:before { content: 'XML'; }
+  /* add a generic configuration mode; LaTeX export needs an additional
+     (add-to-list 'org-latex-listings-langs '(conf " ")) in .emacs */
+  pre.src-conf:before { content: 'Configuration File'; }
+
+  table { border-collapse:collapse; }
+  caption.t-above { caption-side: top; }
+  caption.t-bottom { caption-side: bottom; }
+  td, th { vertical-align:top;  }
+  th.org-right  { text-align: center;  }
+  th.org-left   { text-align: center;   }
+  th.org-center { text-align: center; }
+  td.org-right  { text-align: right;  }
+  td.org-left   { text-align: left;   }
+  td.org-center { text-align: center; }
+  dt { font-weight: bold; }
+  .footpara { display: inline; }
+  .footdef  { margin-bottom: 1em; }
+  .figure { padding: 1em; }
+  .figure p { text-align: center; }
+  .equation-container {
+    display: table;
+    text-align: center;
+    width: 100%;
+  }
+  .equation {
+    vertical-align: middle;
+  }
+  .equation-label {
+    display: table-cell;
+    text-align: right;
+    vertical-align: middle;
+  }
+  .inlinetask {
+    padding: 10px;
+    border: 2px solid gray;
+    margin: 10px;
+    background: #ffffcc;
+  }
+  #org-div-home-and-up
+   { text-align: right; font-size: 70%; white-space: nowrap; }
+  textarea { overflow-x: auto; }
+  .linenr { font-size: smaller }
+  .code-highlighted { background-color: #ffff00; }
+  .org-info-js_info-navigation { border-style: none; }
+  #org-info-js_console-label
+    { font-size: 10px; font-weight: bold; white-space: nowrap; }
+  .org-info-js_search-highlight
+    { background-color: #ffff00; color: #000000; font-weight: bold; }
+  .org-svg { }
 </style>
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js/dist/reveal.css"/>
-
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js/dist/theme/simple.css" id="theme"/>
-
-<link rel="stylesheet" href="./style.css"/>
-<script>MathJax = { tex: { tags: 'ams' } };</script>
 <style>
 pre.src { font-size: 0.8em; color: white; background: black; padding: 10px; }
 </style>
+<script>
+  window.MathJax = {
+    tex: {
+      ams: {
+        multlineWidth: '85%'
+      },
+      tags: 'ams',
+      tagSide: 'right',
+      tagIndent: '.8em'
+    },
+    chtml: {
+      scale: 1.0,
+      displayAlign: 'center',
+      displayIndent: '0em'
+    },
+    svg: {
+      scale: 1.0,
+      displayAlign: 'center',
+      displayIndent: '0em'
+    },
+    output: {
+      font: 'mathjax-modern',
+      displayOverflow: 'overflow'
+    }
+  };
+</script>
+
+<script
+  id="MathJax-script"
+  async
+  src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js">
+</script>
 </head>
 <body>
-<div class="reveal">
-<div class="slides">
-<section id="sec-title-slide">
-<h2><a href="https://yeditepe-me477.github.io/2026-Fall/8.hyperbolic.html">Formulation of Hyperbolic Problems</a></h2> <h3>Finite Element Method, ME 477</h3> <h4><a href="README.html">2026 Fall</a></h4>
-</section>
-<section id="table-of-contents-section">
+<div id="content" class="content">
+<h1 class="title"><a href="https://yeditepe-me477.github.io/2026-Fall/8.hyperbolic.html">Formulation of Hyperbolic Problems</a>
+<br />
+<span class="subtitle">Finite Element Method, ME 477</span>
+</h1>
 <div id="table-of-contents" role="doc-toc">
 <h2>Table of Contents</h2>
 <div id="text-table-of-contents" role="doc-toc">
 <ul>
-<li><a href="#/slide-org2c49c26">(\(\S7.2\)) Hyperbolic Case: Elastodynamics</a></li>
-<li><a href="#/slide-orgbb61a85">Examples and Exercises</a></li>
-<li><a href="#/slide-orgab441d3">Algorithms for Solving Hyperbolic Problems</a></li>
-<li><a href="#/slide-org8e6d2b1">Analysis of the Newmark Algorithm</a></li>
-<li><a href="#/slide-orga1c72e8">Modal Analysis in Structural Dynamics</a></li>
+<li><a href="#org2f64276">(\(\S7.2\)) Hyperbolic Case: Elastodynamics</a></li>
+<li><a href="#orge7f60d7">Examples and Exercises</a></li>
+<li><a href="#org4c62f79">Algorithms for Solving Hyperbolic Problems</a></li>
+<li><a href="#orgf41ae2d">Analysis of the Newmark Algorithm</a></li>
+<li><a href="#orgddb4d99">Modal Analysis in Structural Dynamics</a></li>
 </ul>
 </div>
 </div>
-</section>
-<section>
-<section id="slide-org2c49c26">
-<h2 id="org2c49c26">(\(\S7.2\)) Hyperbolic Case: Elastodynamics</h2>
+<div id="outline-container-org2f64276" class="outline-2">
+<h2 id="org2f64276">(\(\S7.2\)) Hyperbolic Case: Elastodynamics</h2>
+<div class="outline-text-2" id="text-org2f64276">
 <p>
-<a href="./7.parabolic.html">\(\leftarrow\) Previous Lecture</a>, Next Lecture \(\rightarrow\)
+<a href="./7.parabolic.html">\(\leftarrow\) Previous Lecture</a>, <a href="9.eigenvalue.html">Next Lecture \(\rightarrow\)</a>
 </p>
 
 
-<div id="orga689cb3" class="figure">
-<p><img src="./8.fig1-initialconditions.png" alt="8.fig1-initialconditions.png" />
-</p>
-</div>
-</section>
-<section id="slide-org8bd9a38">
-<h4 id="org8bd9a38">Prescribed Data</h4>
-
-<div id="orgbea57bb" class="figure">
-<p><img src="./8.fig2-givendata.png" alt="8.fig2-givendata.png" />
+<div id="org3b229fe" class="figure">
+<p><img src="./8.fig1-initialconditions.png" alt="8.fig1-initialconditions.png" width="700px" style="&quot;display: block; margin: auto&quot;" />
 </p>
 </div>
-</section>
-<section id="slide-orgd65e528">
-<h3 id="orgd65e528">Strong Form</h3>
+</div>
+<div id="outline-container-org50f4988" class="outline-4">
+<h4 id="org50f4988">Prescribed Data</h4>
+<div class="outline-text-4" id="text-org50f4988">
+
+<div id="orgda7956f" class="figure">
+<p><img src="./8.fig2-givendata.png" alt="8.fig2-givendata.png" width="700px" style="&quot;display: block; margin: auto&quot;" />
+</p>
+</div>
+</div>
+</div>
+<div id="outline-container-orgb43631f" class="outline-3">
+<h3 id="orgb43631f">Strong Form</h3>
+<div class="outline-text-3" id="text-orgb43631f">
 <p>
 The <b><i>strong form</i></b> of the initial/boundary-value problem is
 </p>
 
-<p>
-<img src="./8.fig3-strongform.png" alt="8.fig3-strongform.png" />
+<p width="700px" style="&quot;display: block; margin: auto&quot;">
+<img src="./8.fig3-strongform.png" alt="8.fig3-strongform.png" width="700px" style="&quot;display: block; margin: auto&quot;" />
 Recall that \(\sigma_{ij} = c_{ijkl} u_{(k,l)}\) where \(c_{ijkl}\) is not necessarily constant in \(\Omega\).
 </p>
-</section>
-<section id="slide-org57638ec">
-<h3 id="org57638ec">Weak Form</h3>
+</div>
+</div>
+<div id="outline-container-org2f2894c" class="outline-3">
+<h3 id="org2f2894c">Weak Form</h3>
+<div class="outline-text-3" id="text-org2f2894c">
 <p>
 The corresponding <b><i>weak formulation</i></b> is
 </p>
 
 
-<div id="org1c66606" class="figure">
-<p><img src="./8.fig4-weakform.png" alt="8.fig4-weakform.png" />
+<div id="org960cc0e" class="figure">
+<p><img src="./8.fig4-weakform.png" alt="8.fig4-weakform.png" width="700px" style="&quot;display: block; margin: auto&quot;" />
 </p>
 </div>
-</section>
-<section id="slide-orgf14aa36">
-<h3 id="orgf14aa36">Galerkin Form</h3>
+</div>
+</div>
+<div id="outline-container-orge601b16" class="outline-3">
+<h3 id="orge601b16">Galerkin Form</h3>
+<div class="outline-text-3" id="text-orge601b16">
 <p>
 The <b><i>semidiscrete Galerkin formulation of elastodynamics</i></b> is:
 </p>
 
 
-<div id="org0817f81" class="figure">
-<p><img src="./8.fig5-galerkinform.png" alt="8.fig5-galerkinform.png" />
+<div id="orgf8f83b7" class="figure">
+<p><img src="./8.fig5-galerkinform.png" alt="8.fig5-galerkinform.png" width="700px" style="&quot;display: block; margin: auto&quot;" />
 </p>
 </div>
-</section>
-<section id="slide-org7e4ab37">
-<h4 id="org7e4ab37">Test and Trial Functions</h4>
-<ul>
+</div>
+<div id="outline-container-org1564cf4" class="outline-4">
+<h4 id="org1564cf4">Test and Trial Functions</h4>
+<div class="outline-text-4" id="text-org1564cf4">
+<ul class="org-ul">
 <li><p>
 The representations of these functions are given by
 </p>
-<div>
 \begin{align}
 v_i^h(\boldsymbol{x},t) = \sum_{A\in\eta-\eta_g} N_A(\boldsymbol{x})\,d_{iA}(t) \\
 \mathscr{g}_i^h(\boldsymbol{x},t) = \sum_{A\in\eta_g} N_A(\boldsymbol{x})\, \mathscr{g}_{iA}(t)
-\end{align}
-
-</div></li>
-
+\end{align}</li>
 </ul>
-</section>
-<section id="slide-org74dd558">
-<h3 id="org74dd558">Matrix Form</h3>
+</div>
+</div>
+</div>
+<div id="outline-container-org30d0aba" class="outline-3">
+<h3 id="org30d0aba">Matrix Form</h3>
+<div class="outline-text-3" id="text-org30d0aba">
 <p>
 The usual arguments lead to the <b><i>matrix problem</i></b>:
-<img src="./8.fig6-matrixformmain.png" alt="8.fig6-matrixformmain.png" />
 </p>
+
+<div id="org15a7d35" class="figure">
+<p><img src="./8.fig6-matrixformmain.png" alt="8.fig6-matrixformmain.png" width="700px" style="&quot;display: block; margin: auto&quot;" />
+</p>
+</div>
 
 <p>
 as well as \[\dot{\boldsymbol{d}}(0) = \dot{\boldsymbol{d}}_0 \ .\]
 </p>
-</section>
-<section id="slide-org8406d98">
-<h4 id="org8406d98">The Mass Matrix Assembly</h4>
+</div>
+<div id="outline-container-orgf382f7e" class="outline-4">
+<h4 id="orgf382f7e">The Mass Matrix Assembly</h4>
+<div class="outline-text-4" id="text-orgf382f7e">
 
-<div id="org564cfb4" class="figure">
-<p><img src="./8.fig7-matrixformmass.png" alt="8.fig7-matrixformmass.png" />
+<div id="org5f4a079" class="figure">
+<p><img src="./8.fig7-matrixformmass.png" alt="8.fig7-matrixformmass.png" width="700px" style="&quot;display: block; margin: auto&quot;" />
 </p>
 </div>
-</section>
-<section id="slide-orgf130612">
-<h4 id="orgf130612">The Stiffness Matrix Assembly</h4>
+</div>
+</div>
+<div id="outline-container-org5053940" class="outline-4">
+<h4 id="org5053940">The Stiffness Matrix Assembly</h4>
+<div class="outline-text-4" id="text-org5053940">
 
-<div id="orgecd6f5d" class="figure">
-<p><img src="./8.fig8-matrixformstiffness.png" alt="8.fig8-matrixformstiffness.png" />
+<div id="org4df5cc8" class="figure">
+<p><img src="./8.fig8-matrixformstiffness.png" alt="8.fig8-matrixformstiffness.png" width="700px" style="&quot;display: block; margin: auto&quot;" />
 </p>
 </div>
-</section>
-<section id="slide-org9fd57f8">
-<h4 id="org9fd57f8">The Force Vector Assembly</h4>
+</div>
+</div>
+<div id="outline-container-org6675403" class="outline-4">
+<h4 id="org6675403">The Force Vector Assembly</h4>
+<div class="outline-text-4" id="text-org6675403">
 
-<div id="orgd8fa444" class="figure">
-<p><img src="./8.fig9-matrixformforce.png" alt="8.fig9-matrixformforce.png" />
+<div id="org4d40d2d" class="figure">
+<p><img src="./8.fig9-matrixformforce.png" alt="8.fig9-matrixformforce.png" width="700px" style="&quot;display: block; margin: auto&quot;" />
 </p>
 </div>
-</section>
-<section id="slide-org3f49fc3">
-<h4 id="org3f49fc3">Remarks</h4>
-<ul>
-<li class="fragment appear">The main addition in the elastostatic formulation is the addition of the <b><i>mass matrix</i></b>, \(\boldsymbol{M}\).</li>
-<li class="fragment appear">\(\boldsymbol{M}\) is symmetric and positive-definite.</li>
-<li class="fragment appear"><p>
+</div>
+</div>
+<div id="outline-container-org167ea88" class="outline-4">
+<h4 id="org167ea88">Remarks</h4>
+<div class="outline-text-4" id="text-org167ea88">
+<ul class="org-ul">
+<li>The main addition in the elastostatic formulation is the addition of the <b><i>mass matrix</i></b>, \(\boldsymbol{M}\).</li>
+<li>\(\boldsymbol{M}\) is symmetric and positive-definite.</li>
+<li><p>
 The origin of the Kroenecker delta can be traced back to the formulation phase
 </p>
-<div>
 \begin{align}
 (\boldsymbol{w}^h, \rho\ddot{\boldsymbol{u}}^h)^e & = \int_{\Omega^e} w_i^h \rho \ddot u_i^h d\Omega\\
  & = \delta_{ij} \int_{\Omega^e} w_i^h \rho \ddot{u}_j^h d\Omega \\
  & = \sum_{A,B} c_{iA} \delta_{ij} \int_{\Omega^e} N_A \rho N_B d\Omega \ddot{d}_{jB} \hspace{1em} \textrm{summation over}\,i,j
-\end{align}
-
-</div></li>
-
+\end{align}</li>
 </ul>
-</section>
-<section id="slide-org27d9b84">
-<h3 id="org27d9b84">Viscous Damping</h3>
+</div>
+</div>
+</div>
+<div id="outline-container-org2c76c28" class="outline-3">
+<h3 id="org2c76c28">Viscous Damping</h3>
+<div class="outline-text-3" id="text-org2c76c28">
 
-<div id="orgb73d42b" class="figure">
-<p><img src="./8.fig10-viscousdamping.png" alt="8.fig10-viscousdamping.png" />
+<div id="org31c9530" class="figure">
+<p><img src="./8.fig10-viscousdamping.png" alt="8.fig10-viscousdamping.png" width="700px" style="&quot;display: block; margin: auto&quot;" />
 </p>
 </div>
-</section>
-<section id="slide-org8ed35ec">
-<h4 id="org8ed35ec">Theoretical Form</h4>
-<ul>
-<li class="fragment appear">To enlarge the theoretical framework to include Rayleigh damping, the necessary modifications are as follows:</li>
-<li class="fragment appear">Replace the equation of motion, by
+</div>
+<div id="outline-container-orgeb00c92" class="outline-4">
+<h4 id="orgeb00c92">Theoretical Form</h4>
+<div class="outline-text-4" id="text-orgeb00c92">
+<ul class="org-ul">
+<li>To enlarge the theoretical framework to include Rayleigh damping, the necessary modifications are as follows:</li>
+<li>Replace the equation of motion, by
 \[ \rho u_{i,tt} + a\rho u_{i,t} = \sigma_{ji,j} + f_i \]
 where the generalized Hooke&rsquo;s law is modified to account for the stiffness proportional effect, namely,
 \[ \sigma_{ij} = c_{ijkl} (u_{(k,l)} + b \dot{u}_{(k,l)}) \]</li>
-<li class="fragment appear">In addition tp the appearance of the \(\boldsymbol{C}\dot{\boldsymbol{d}}\) term, the effect of the viscour damping matrix is also felt in modifying the forces due to prescribed displacement boundary conditions. Specifically,
+<li>In addition tp the appearance of the \(\boldsymbol{C}\dot{\boldsymbol{d}}\) term, the effect of the viscour damping matrix is also felt in modifying the forces due to prescribed displacement boundary conditions. Specifically,
 \[f_P^e = \textrm{right-hand side of (7.2.30)} - \sum_{n=1}^{n_{eq}} c_{pq}^e \dot{\mathscr{g}}_q^e \]
 where
 \[ \boldsymbol{c}^e = a \boldsymbol{m}^e + b \boldsymbol{k}^e \]</li>
-
 </ul>
-</section>
-</section>
-<section>
-<section id="slide-orgbb61a85">
-<h2 id="orgbb61a85">Examples and Exercises</h2>
-<div class="outline-text-2" id="text-orgbb61a85">
 </div>
-</section>
-<section id="slide-orgf45f890">
-<h3 id="orgf45f890">The wave equation</h3>
+</div>
+</div>
+</div>
+<div id="outline-container-orge7f60d7" class="outline-2">
+<h2 id="orge7f60d7">Examples and Exercises</h2>
+<div class="outline-text-2" id="text-orge7f60d7">
+</div>
+<div id="outline-container-orga11c251" class="outline-3">
+<h3 id="orga11c251">The wave equation</h3>
+<div class="outline-text-3" id="text-orga11c251">
 
-<div id="org95fc982" class="figure">
-<p><img src="./8.fig11-waveequation.png" alt="8.fig11-waveequation.png" />
+<div id="org661d377" class="figure">
+<p><img src="./8.fig11-waveequation.png" alt="8.fig11-waveequation.png" width="700px" style="&quot;display: block; margin: auto&quot;" />
 </p>
 </div>
-</section>
-<section id="slide-orge030518">
-<h4 id="orge030518">The Resulting Arrays</h4>
-<div>
+</div>
+<div id="outline-container-org98e9668" class="outline-4">
+<h4 id="org98e9668">The Resulting Arrays</h4>
+<div class="outline-text-4" id="text-org98e9668">
 \begin{align}
 m_{ab}^e & = \int_{\Omega^e} N_a \rho N_b\, d\Omega \\
 k_{ab}^e & = \int_{\Omega^e} N_{a,x} E\, N_{b,x} \,d\Omega \\
 f_a^e   & = \int_{\Omega^e} N_a \mathscr{f} d\Omega - N_a(0)\delta_{e1} \mathscr{h} - \sum_{b=1}^{n_{eq}} (k_{ab}^e \mathscr{g}_b^e + m_{ab}^e \ddot{\mathscr{g}}_b^e)
 \end{align}
-
 </div>
-</section>
-<section id="slide-org676e84f">
-<h4 id="org676e84f">Exercise 3</h4>
-<ul>
-<li class="fragment appear">In the previous chapters, the element stiffness matrix (7.2.53) was evaluated (without \(E\)) for typical \(C^0\) shape functions. Assuming \(\rho\) is constant, evaluate the element mass matrix, \(\boldsymbol{m}^e\), for piecewise linear and piecewise quadratic shape functions.</li>
-<li class="fragment appear">Answers:
-<img src="./8.fig12-exercise3answer.png" alt="8.fig12-exercise3answer.png" /></li>
+</div>
+<div id="outline-container-org8424170" class="outline-4">
+<h4 id="org8424170">Exercise 3</h4>
+<div class="outline-text-4" id="text-org8424170">
+<ul class="org-ul">
+<li>In the previous chapters, the element stiffness matrix (7.2.53) was evaluated (without \(E\)) for typical \(C^0\) shape functions. Assuming \(\rho\) is constant, evaluate the element mass matrix, \(\boldsymbol{m}^e\), for piecewise linear and piecewise quadratic shape functions.</li>
+<li><p>
+Answers:
+</p>
 
+<div id="orgef7a06c" class="figure">
+<p><img src="./8.fig12-exercise3answer.png" alt="8.fig12-exercise3answer.png" width="700px" style="&quot;display: block; margin: auto&quot;" />
+</p>
+</div></li>
 </ul>
-</section>
-<section id="slide-orgd1823ab">
-<h4 id="orgd1823ab">Exercise 4</h4>
+</div>
+</div>
+<div id="outline-container-orgb43bf6f" class="outline-4">
+<h4 id="orgb43bf6f">Exercise 4</h4>
+<div class="outline-text-4" id="text-orgb43bf6f">
 <p>
 The initial/boundary value problem for the deflection of an <b><i>elastic membrane of a Winkler foundation</i></b> is stated as follows:
-<img src="./8.fig13-exercise4.png" alt="8.fig13-exercise4.png" />
 </p>
-</section>
-</section>
-<section>
-<section id="slide-orgab441d3">
-<h2 id="orgab441d3">Algorithms for Solving Hyperbolic Problems</h2>
 
-<div id="org59c307f" class="figure">
-<p><img src="./8.fig14-recallmatrixform.png" alt="8.fig14-recallmatrixform.png" />
+<div id="orgfdf6729" class="figure">
+<p><img src="./8.fig13-exercise4.png" alt="8.fig13-exercise4.png" width="700px" style="&quot;display: block; margin: auto&quot;" />
 </p>
 </div>
-</section>
-<section id="slide-org67fe551">
-<h3 id="org67fe551">(\(\S9.1\)) One-Step Algorithms for the Semidiscrete Equation of Motion</h3>
-<ul>
-<li class="fragment appear"><p>
+</div>
+</div>
+</div>
+</div>
+<div id="outline-container-org4c62f79" class="outline-2">
+<h2 id="org4c62f79">Algorithms for Solving Hyperbolic Problems</h2>
+<div class="outline-text-2" id="text-org4c62f79">
+
+<div id="org765d3f5" class="figure">
+<p><img src="./8.fig14-recallmatrixform.png" alt="8.fig14-recallmatrixform.png" width="700px" style="&quot;display: block; margin: auto&quot;" />
+</p>
+</div>
+</div>
+<div id="outline-container-org6cd3c21" class="outline-3">
+<h3 id="org6cd3c21">(\(\S9.1\)) One-Step Algorithms for the Semidiscrete Equation of Motion</h3>
+<div class="outline-text-3" id="text-org6cd3c21">
+<ul class="org-ul">
+<li><p>
 Perhaps the most widely used family of direct methods for solving the matrix problem is the <b><i>Newmark family</i></b> [1], which consist of the following equations:
 </p>
-<div>
 \begin{align}
 \boldsymbol{M}\boldsymbol{a}_{n+1} + \boldsymbol{C} \boldsymbol{v}_{n+1} + \boldsymbol{K} \boldsymbol{d}_{n+1} & = \boldsymbol{F}_{n+1} \\
   \boldsymbol{d}_{n+1} & = \boldsymbol{d}_n + \Delta t v_n + \frac{\Delta t^2}{2} [(1-2\beta)\boldsymbol{a}_n + 2\beta\boldsymbol{a}_{n+1}] \\
   \boldsymbol{v}_{n+1} & = \boldsymbol{v}_n + \Delta t [(1-\gamma)\boldsymbol{a}_n + \gamma\boldsymbol{a}_{n+1}]  
 \end{align}
-
-</div>
 <p>
 where \(\boldsymbol{d}_n\), \(\boldsymbol{v}_n\), and \(\boldsymbol{a}_n\) are the approximations of \(\boldsymbol{d}(t_n)\), \(\dot{\boldsymbol{d}}(t_n)\), \(\ddot{\boldsymbol{d}}(t_n)\).
 </p></li>
-<li class="fragment appear">The parameters \(\beta\) and \(\gamma\) determine the stability and accuracy characteristics of the algorithm.</li>
-
+<li>The parameters \(\beta\) and \(\gamma\) determine the stability and accuracy characteristics of the algorithm.</li>
 </ul>
-</section>
-<section id="slide-org431ecde">
-<h4 id="org431ecde">Implementation: a-form</h4>
+</div>
+<div id="outline-container-orgd08d6ab" class="outline-4">
+<h4 id="orgd08d6ab">Implementation: a-form</h4>
+<div class="outline-text-4" id="text-orgd08d6ab">
 <p>
 Define <b><i>predictors</i></b>:
-<img src="./8.fig15-implementationaform.png" alt="8.fig15-implementationaform.png" />
 </p>
-</section>
-</section>
-<section>
-<section id="slide-org8e6d2b1">
-<h2 id="org8e6d2b1">Analysis of the Newmark Algorithm</h2>
-<ul>
-<li class="fragment appear">Analysis is similar to the convergence analysis given in the previous lecture.</li>
-<li class="fragment appear">The main steps are:
-<ol>
-<li class="fragment appear">reduction to an SDOF model problem;</li>
-<li class="fragment appear">definition of a suitable notion of stability, which is shown to hold under certain circumstances;</li>
-<li class="fragment appear">determination of the local truncation error, from which the order of accuracy is obtained, and</li>
-<li class="fragment appear">use of the latter two conditions to prove convergence for the SDOF problem</li>
 
+<div id="org363fb81" class="figure">
+<p><img src="./8.fig15-implementationaform.png" alt="8.fig15-implementationaform.png" width="700px" style="&quot;display: block; margin: auto&quot;" />
+</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div id="outline-container-orgf41ae2d" class="outline-2">
+<h2 id="orgf41ae2d">Analysis of the Newmark Algorithm</h2>
+<div class="outline-text-2" id="text-orgf41ae2d">
+<ul class="org-ul">
+<li>Analysis is similar to the convergence analysis given in the previous lecture.</li>
+<li>The main steps are:
+<ol class="org-ol">
+<li>reduction to an SDOF model problem;</li>
+<li>definition of a suitable notion of stability, which is shown to hold under certain circumstances;</li>
+<li>determination of the local truncation error, from which the order of accuracy is obtained, and</li>
+<li>use of the latter two conditions to prove convergence for the SDOF problem</li>
 </ol></li>
-
 </ul>
-</section>
-<section id="slide-org75b110d">
-<h3 id="org75b110d">Stability</h3>
+</div>
+<div id="outline-container-org0abfcae" class="outline-3">
+<h3 id="org0abfcae">Stability</h3>
+<div class="outline-text-3" id="text-org0abfcae">
 <p>
 A summary of stability conditions for the Newmark method follows
 </p>
-<ul>
-<li class="fragment appear"><i>Unconditional</i>
+<ul class="org-ul">
+<li><i>Unconditional</i>
 \[ 2\beta \leq \gamma \leq \frac{1}{2} \]</li>
-<li class="fragment appear"><p>
+<li><p>
 <i>Conditional</i>
 </p>
-<div>
 \begin{align}
  \gamma \leq \frac{1}{2} \\
  \beta < \frac{\gamma}{2} \\
  \omega^h \Delta t \leq \Omega_\textrm{crit}
  \end{align}
-
-</div>
 <p>
 where \(\omega\) is the undamped frequency of vibrations and  \(\Omega_\textrm{crit}\) is the <b><i>critical sampling frequency</i></b> which is a function of the Newmark parameters as well as the damping ratio, \(\xi\).
 </p></li>
-
 </ul>
-</section>
-<section id="slide-org806f2ec">
-<h4 id="org806f2ec">Stability Table</h4>
+</div>
+<div id="outline-container-orgc377b9e" class="outline-4">
+<h4 id="orgc377b9e">Stability Table</h4>
+<div class="outline-text-4" id="text-orgc377b9e">
 
-<div id="orgbc07f75" class="figure">
-<p><img src="./8.fig16-stabilitytable.png" alt="8.fig16-stabilitytable.png" />
+<div id="orgb001576" class="figure">
+<p><img src="./8.fig16-stabilitytable.png" alt="8.fig16-stabilitytable.png" width="700px" style="&quot;display: block; margin: auto&quot;" />
 </p>
 </div>
-</section>
-<section id="slide-orgf472c08">
-<h3 id="orgf472c08">Remarks</h3>
-<ul>
-<li class="fragment appear">Note that we have shown only a minute amount of detail in regards to the algorithms for solving semidiscrete hyperbolic problems are given, the chapter is nearly 80 pages and contains much more information in this topic.</li>
-
-</ul>
-</section>
-</section>
-<section>
-<section id="slide-orga1c72e8">
-<h2 id="orga1c72e8">Modal Analysis in Structural Dynamics</h2>
-<ul>
-<li class="fragment appear">The frequencies and mode shapes need to be computed for structural design purposes.</li>
-<li class="fragment appear">Their availability eliminates the most costly constituent on modal analysis&ndash;solution of the eigenproblem.</li>
-<li class="fragment appear">Modal analysis is an ideal method of &ldquo;damping&rdquo; the higher modes without adversely affecting the lower modes.</li>
-<li class="fragment appear">Only the retained low modes may be exactly integrated in time, leaving the contribution of the rest of the modes out of the solution.</li>
-
-</ul>
-</section>
-</section>
 </div>
 </div>
-<script src="https://cdn.jsdelivr.net/npm/reveal.js/dist/reveal.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/reveal.js/plugin/notes/notes.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/reveal.js/plugin/math/math.js"></script>
-<script>
-// Full list of configuration options available here:
-// https://github.com/hakimel/reveal.js#configuration
-Reveal.initialize({
-
-controls: true,
-progress: true,
-history: false,
-center: true,
-slideNumber: 'c',
-rollingLinks: false,
-keyboard: true,
-mouseWheel: false,
-fragmentInURL: false,
-hashOneBasedIndex: false,
-pdfSeparateFragments: true,
-overview: true,
-
-transition: 'convex',
-transitionSpeed: 'default',
-
-// Plugins with reveal.js 4.x and later
-plugins: [ RevealNotes, RevealMath ],
-
-// Optional libraries used to extend reveal.js
-dependencies: [
-]
-
-});
-</script>
+</div>
+<div id="outline-container-org2382737" class="outline-3">
+<h3 id="org2382737">Remarks</h3>
+<div class="outline-text-3" id="text-org2382737">
+<ul class="org-ul">
+<li>Note that we have shown only a minute amount of detail in regards to the algorithms for solving semidiscrete hyperbolic problems are given, the chapter is nearly 80 pages and contains much more information in this topic.</li>
+</ul>
+</div>
+</div>
+</div>
+<div id="outline-container-orgddb4d99" class="outline-2">
+<h2 id="orgddb4d99">Modal Analysis in Structural Dynamics</h2>
+<div class="outline-text-2" id="text-orgddb4d99">
+<ul class="org-ul">
+<li>The frequencies and mode shapes need to be computed for structural design purposes.</li>
+<li>Their availability eliminates the most costly constituent on modal analysis&ndash;solution of the eigenproblem.</li>
+<li>Modal analysis is an ideal method of &ldquo;damping&rdquo; the higher modes without adversely affecting the lower modes.</li>
+<li>Only the retained low modes may be exactly integrated in time, leaving the contribution of the rest of the modes out of the solution.</li>
+</ul>
+</div>
+</div>
+</div>
+<div id="postamble" class="status">
+<p class="date">Date: <a href="README.html">2026 Fall</a></p>
+<p class="author">Author: Fethi Okyar</p>
+<p class="validation"><a href="https://validator.w3.org/check?uri=referer">Validate</a></p>
+</div>
 </body>
 </html>

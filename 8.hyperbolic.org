@@ -17,23 +17,28 @@
 #+REVEAL_HEAD_PREAMBLE: <script>MathJax = { tex: { tags: 'ams' } };</script>
 
 * ($\S7.2$) Hyperbolic Case: Elastodynamics
-[[./7.parabolic.html][$\leftarrow$ Previous Lecture]], Next Lecture $\rightarrow$
+[[./7.parabolic.html][$\leftarrow$ Previous Lecture]], [[file:9.eigenvalue.html][Next Lecture $\rightarrow$]]
 
+#+ATTR_HTML: :width 700px :style "display: block; margin: auto"
 [[./8.fig1-initialconditions.png]]
 *** Prescribed Data
+#+ATTR_HTML: :width 700px :style "display: block; margin: auto"
 [[./8.fig2-givendata.png]]
 ** Strong Form
 The */strong form/* of the initial/boundary-value problem is
 
+#+ATTR_HTML: :width 700px :style "display: block; margin: auto"
 [[./8.fig3-strongform.png]]
 Recall that $\sigma_{ij} = c_{ijkl} u_{(k,l)}$ where $c_{ijkl}$ is not necessarily constant in $\Omega$.
 ** Weak Form
 The corresponding */weak formulation/* is
 
+#+ATTR_HTML: :width 700px :style "display: block; margin: auto"
 [[./8.fig4-weakform.png]]
 ** Galerkin Form
 The */semidiscrete Galerkin formulation of elastodynamics/* is:
 
+#+ATTR_HTML: :width 700px :style "display: block; margin: auto"
 [[./8.fig5-galerkinform.png]]
 *** Test and Trial Functions
 - The representations of these functions are given by
@@ -43,14 +48,18 @@ The */semidiscrete Galerkin formulation of elastodynamics/* is:
   \end{align}
 ** Matrix Form
 The usual arguments lead to the */matrix problem/*:
+#+ATTR_HTML: :width 700px :style "display: block; margin: auto"
 [[./8.fig6-matrixformmain.png]]
 
 as well as \[\dot{\boldsymbol{d}}(0) = \dot{\boldsymbol{d}}_0 \ .\]
 *** The Mass Matrix Assembly
+#+ATTR_HTML: :width 700px :style "display: block; margin: auto"
 [[./8.fig7-matrixformmass.png]]
 *** The Stiffness Matrix Assembly
+#+ATTR_HTML: :width 700px :style "display: block; margin: auto"
 [[./8.fig8-matrixformstiffness.png]]
 *** The Force Vector Assembly
+#+ATTR_HTML: :width 700px :style "display: block; margin: auto"
 [[./8.fig9-matrixformforce.png]]
 *** Remarks
 #+ATTR_REVEAL: :frag (appear)
@@ -63,6 +72,7 @@ as well as \[\dot{\boldsymbol{d}}(0) = \dot{\boldsymbol{d}}_0 \ .\]
    & = \sum_{A,B} c_{iA} \delta_{ij} \int_{\Omega^e} N_A \rho N_B d\Omega \ddot{d}_{jB} \hspace{1em} \textrm{summation over}\,i,j
   \end{align}
 ** Viscous Damping
+#+ATTR_HTML: :width 700px :style "display: block; margin: auto"
 [[./8.fig10-viscousdamping.png]]
 *** Theoretical Form
 #+ATTR_REVEAL: :frag (appear)
@@ -77,6 +87,7 @@ as well as \[\dot{\boldsymbol{d}}(0) = \dot{\boldsymbol{d}}_0 \ .\]
   \[ \boldsymbol{c}^e = a \boldsymbol{m}^e + b \boldsymbol{k}^e \]
 * Examples and Exercises
 ** The wave equation
+#+ATTR_HTML: :width 700px :style "display: block; margin: auto"
 [[./8.fig11-waveequation.png]]
 *** The Resulting Arrays
 \begin{align}
@@ -88,11 +99,14 @@ f_a^e   & = \int_{\Omega^e} N_a \mathscr{f} d\Omega - N_a(0)\delta_{e1} \mathscr
 #+ATTR_REVEAL: :frag (appear)
 - In the previous chapters, the element stiffness matrix (7.2.53) was evaluated (without $E$) for typical $C^0$ shape functions. Assuming $\rho$ is constant, evaluate the element mass matrix, $\boldsymbol{m}^e$, for piecewise linear and piecewise quadratic shape functions.
 - Answers:
+  #+ATTR_HTML: :width 700px :style "display: block; margin: auto"
   [[./8.fig12-exercise3answer.png]]
 *** Exercise 4
 The initial/boundary value problem for the deflection of an */elastic membrane of a Winkler foundation/* is stated as follows:
+#+ATTR_HTML: :width 700px :style "display: block; margin: auto"
 [[./8.fig13-exercise4.png]]
 * Algorithms for Solving Hyperbolic Problems
+#+ATTR_HTML: :width 700px :style "display: block; margin: auto"
 [[./8.fig14-recallmatrixform.png]]
 ** ($\S9.1$) One-Step Algorithms for the Semidiscrete Equation of Motion
 #+ATTR_REVEAL: :frag (appear)
@@ -106,6 +120,7 @@ The initial/boundary value problem for the deflection of an */elastic membrane o
 - The parameters $\beta$ and $\gamma$ determine the stability and accuracy characteristics of the algorithm.
 *** Implementation: a-form
 Define */predictors/*:
+#+ATTR_HTML: :width 700px :style "display: block; margin: auto"
 [[./8.fig15-implementationaform.png]]
 * Analysis of the Newmark Algorithm
 #+ATTR_REVEAL: :frag (appear)
@@ -129,6 +144,7 @@ A summary of stability conditions for the Newmark method follows
    \end{align}
    where $\omega$ is the undamped frequency of vibrations and  $\Omega_\textrm{crit}$ is the */critical sampling frequency/* which is a function of the Newmark parameters as well as the damping ratio, $\xi$.
 *** Stability Table
+#+ATTR_HTML: :width 700px :style "display: block; margin: auto"
 [[./8.fig16-stabilitytable.png]]
 ** Remarks
 #+ATTR_REVEAL: :frag (appear)
