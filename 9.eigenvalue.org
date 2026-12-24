@@ -19,6 +19,7 @@
 * ($\S7.3$) Eigenvalue Problems: Frequency Analysis and Buckling
 [[./8.hyperbolic.html][$\leftarrow$ Previous Lecture]]
 ** Motivation
+#+ATTR_REVEAL: :frag (appear)
 - To each of the problems considered in the last two lectures, there are corresponding eigenvalue problems.
 - These play particularly important roles in the analysis of elastic solids and structures.
 - The natural frequencies and mode shapes of free vibration poses an eigenvalue problem.
@@ -28,9 +29,9 @@
 
 *** Natural Frequency, $\omega$
 #+ATTR_REVEAL: :frag (appear)
-- The eigenvalue $\lambda_k = \omega_k^2$ where $\omega_k$ is the $k\text{th}$ natural frequency and $u_{(k)}$ is the corresponding normal mode shape.
+- The eigenvalue $\lambda_k = \omega_k^2$ where $\omega_k$ is the $k\mathrm{th}$ natural frequency and $u_{(k)}$ is the corresponding normal mode shape.
 - The eigenfunctions are determined only up to a  multiplicative constant.
-- The arbitrariness may be removed by the normalization
+- The arbitrariness may be removed by normalization
   \[ \int_0^L \rho u^2 dx = 1 \hspace{1em} \textrm{or} \hspace{1em} \max_{x\in[0,L]} |u(x)| = 1 \]
 *** The Weak Formulation (Vibration)
 [[./9.fig2-weakformvib.png]]
@@ -43,11 +44,18 @@
 *** The Galerkin Formulation (Buckling)
 [[./9.fig6-galerkinformbuc.png]]
 *** Exercise 1
-Evaluate $\boldsymbol{m}^e$ using Lagrange cubics. (Observe that three-point Gauss quadrature enables exact integration.)
+- Evaluate $\boldsymbol{k}^e$ using the Hermite cubic interpolation using the shape functions below. (Observe that two-point Gauss quadrature enables exact integration.)
+  \begin{align}
+  N_1(\xi) &= \frac{1}{4}(1-\xi)^2(2+\xi) = \frac{1}{4}(2 - 3\xi + \xi^3) \\
+  N_2(\xi) &= \frac{L}{8}(1-\xi)^2(1+\xi) = \frac{L}{8}(1 - \xi - \xi^2 + \xi^3) \\
+  N_3(\xi) &= \frac{1}{4}(1+\xi)^2(2-\xi) = \frac{1}{4}(2 + 3\xi - \xi^3) \\
+  N_4(\xi) &= -\frac{L}{8}(1+\xi)^2(1-\xi) = \frac{L}{8}(-1 - \xi + \xi^2 + \xi^3)
+  \end{align}
+  In taking the derivative use $N_{,xx} = (2/l^e)^2 N_{,\xi\xi}$.
 ** Free Vibration of a Thin Beam
 [[./9.fig7-freevibrationbeam.png]]
 *** Exercise 2
-Evaluate the mass matrix on the previous page using Lagrange Cubics.
+Evaluate $\boldsymbol{m}^e$ on the previous page using Hermite cubic interpolation functions.
 * Standard Error Estimates
 For the standard classes of elliptic eigenvalue problems, the main results pertaining to error estimates are provided next.
 ** The Main Results
@@ -95,3 +103,6 @@ In the one-dimensional case
 
 #+REVEAL: split
 [[./9.fig11-convergencerod.png]]
+* Solution Techniques for Eigenvalue Problems
+** ($\S10.1$) The Generalized Eigenvalue Problem
+[[./9.fig12-lowbattery.webp]]

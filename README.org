@@ -50,7 +50,7 @@
 |     11 | [[file:7.parabolic.html][Unsteady Conduction]]  | Parabolic PDEs                   |             | [[./textbook/Ch7.pdf][Ch7]], [[./textbook/Ch8.pdf][Ch8]]         |
 |     12 | [[file:8.hyperbolic.html][Elastodynamics]]       | Hyperbolic PDEs                  | Quiz 3      | [[file:textbook/Ch9.pdf][Ch9]]              |
 | 12 (S) | Sample Model         | A Cylindrical Vessel             |             | [[https://calculix.discourse.group/t/nonlinear-axial-compression-buckling-of-a-cylinder-not-converging/4027][THD#4027]]         |
-|     13 | [[file:9.eigenvalue.html][Eigenvalue Problems]]  | Buckling and Vibrations          |             | Ch.10            |
+|     13 | [[file:9.eigenvalue.html][Eigenvalue Problems]]  | Buckling and Vibrations          |             | [[file:textbook/Ch10.pdf][Ch.10]]            |
 
 * Assignments
 A total of six assignments are targeted until the end of the semester. Some of these assignments will consists of trivial tasks defined by a particular procedure provided by the assignment. Some others may be handwritten homework papers dealing with mathematical problems. Yet some others may require preparation of an input file aimed to achieve a desired objective as laid out in the assignment.

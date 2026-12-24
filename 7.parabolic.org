@@ -55,6 +55,7 @@
 ** The Weak Form
 #+ATTR_HTML: :width 700px :style "display: block; margin: auto"
 [[./7.fig2-weakform.png]]
+
 Remarks:
 #+ATTR_REVEAL: :frag (appear)
 - In the weak formulation $\boldsymbol{x}$ is suppressed as an argument of $\boldsymbol{u}$. Thus $u(0)$ represents the funcion $\boldsymbol{u}$ of $\boldsymbol{x}$ at time 0 [i.e., $u(0) = u(\cdot,0)$].
@@ -97,6 +98,7 @@ Remarks:
 *** Implentation 1: v-form
 #+ATTR_HTML: :width 700px :style "display: block; margin: auto"
 [[./7.fig8-p460bot.png]]
+
 Observe that the terms on the right-hand side of (8.1.9) are known. Once $v_{n+1}$ is determined, (8.1.8) serves to define $\boldsymbol{d}_{n+1}$ and so on.
 *** Remarks
 #+ATTR_HTML: :width 700px :style "display: block; margin: auto"
