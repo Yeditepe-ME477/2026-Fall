@@ -60,6 +60,7 @@ Evaluation and grading of the assignments will mostly be based on the following 
 - Accuracy: The degree to which the submission adheres with the assignment deliverable.
 - Precision: The degree of description that accompanies the submitted solution.
 - Originality: The degree of appearant originality of the submission.
+* [[file:10.termpaper.html][Term Paper]] (ME 572 Only)
 * Resources
 #+REVEAL_HTML: <div style="font-size: 60%;">
 #+ATTR_REVEAL: :frag (appear appear appear ...)

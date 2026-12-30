@@ -1,0 +1,1066 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN"
+"http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en">
+<head>
+<!-- 2026-12-30 Wed 23:44 -->
+<meta http-equiv="Content-Type" content="text/html;charset=utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Term Project Assignment</title>
+<meta name="generator" content="Org Mode" />
+<style type="text/css">
+  #content { max-width: 60em; margin: auto; }
+  .title  { text-align: center;
+             margin-bottom: .2em; }
+  .subtitle { text-align: center;
+              font-size: medium;
+              font-weight: bold;
+              margin-top:0; }
+  .todo   { font-family: monospace; color: red; }
+  .done   { font-family: monospace; color: green; }
+  .priority { font-family: monospace; color: orange; }
+  .tag    { background-color: #eee; font-family: monospace;
+            padding: 2px; font-size: 80%; font-weight: normal; }
+  .timestamp { color: #bebebe; }
+  .timestamp-kwd { color: #5f9ea0; }
+  .org-right  { margin-left: auto; margin-right: 0px;  text-align: right; }
+  .org-left   { margin-left: 0px;  margin-right: auto; text-align: left; }
+  .org-center { margin-left: auto; margin-right: auto; text-align: center; }
+  .underline { text-decoration: underline; }
+  #postamble p, #preamble p { font-size: 90%; margin: .2em; }
+  p.verse { margin-left: 3%; }
+  pre {
+    border: 1px solid #e6e6e6;
+    border-radius: 3px;
+    background-color: #f2f2f2;
+    padding: 8pt;
+    font-family: monospace;
+    overflow: auto;
+    margin: 1.2em;
+  }
+  pre.src {
+    position: relative;
+    overflow: auto;
+  }
+  pre.src:before {
+    display: none;
+    position: absolute;
+    top: -8px;
+    right: 12px;
+    padding: 3px;
+    color: #555;
+    background-color: #f2f2f299;
+  }
+  pre.src:hover:before { display: inline; margin-top: 14px;}
+  /* Languages per Org manual */
+  pre.src-asymptote:before { content: 'Asymptote'; }
+  pre.src-awk:before { content: 'Awk'; }
+  pre.src-authinfo::before { content: 'Authinfo'; }
+  pre.src-c:before { content: 'C'; }
+  pre.src-C:before { content: 'C'; }
+  /* pre.src-C++ doesn't work in CSS */
+  pre.src-clojure:before { content: 'Clojure'; }
+  pre.src-css:before { content: 'CSS'; }
+  pre.src-D:before { content: 'D'; }
+  pre.src-ditaa:before { content: 'ditaa'; }
+  pre.src-dot:before { content: 'Graphviz'; }
+  pre.src-calc:before { content: 'Emacs Calc'; }
+  pre.src-emacs-lisp:before { content: 'Emacs Lisp'; }
+  pre.src-fortran:before { content: 'Fortran'; }
+  pre.src-gnuplot:before { content: 'gnuplot'; }
+  pre.src-haskell:before { content: 'Haskell'; }
+  pre.src-hledger:before { content: 'hledger'; }
+  pre.src-java:before { content: 'Java'; }
+  pre.src-js:before { content: 'JavaScript'; }
+  pre.src-latex:before { content: 'LaTeX'; }
+  pre.src-ledger:before { content: 'Ledger'; }
+  pre.src-lisp:before { content: 'Lisp'; }
+  pre.src-lilypond:before { content: 'Lilypond'; }
+  pre.src-lua:before { content: 'Lua'; }
+  pre.src-matlab:before { content: 'MATLAB'; }
+  pre.src-mscgen:before { content: 'Mscgen'; }
+  pre.src-ocaml:before { content: 'Objective Caml'; }
+  pre.src-octave:before { content: 'Octave'; }
+  pre.src-org:before { content: 'Org mode'; }
+  pre.src-oz:before { content: 'OZ'; }
+  pre.src-plantuml:before { content: 'Plantuml'; }
+  pre.src-processing:before { content: 'Processing.js'; }
+  pre.src-python:before { content: 'Python'; }
+  pre.src-R:before { content: 'R'; }
+  pre.src-ruby:before { content: 'Ruby'; }
+  pre.src-sass:before { content: 'Sass'; }
+  pre.src-scheme:before { content: 'Scheme'; }
+  pre.src-screen:before { content: 'Gnu Screen'; }
+  pre.src-sed:before { content: 'Sed'; }
+  pre.src-sh:before { content: 'shell'; }
+  pre.src-sql:before { content: 'SQL'; }
+  pre.src-sqlite:before { content: 'SQLite'; }
+  /* additional languages in org.el's org-babel-load-languages alist */
+  pre.src-forth:before { content: 'Forth'; }
+  pre.src-io:before { content: 'IO'; }
+  pre.src-J:before { content: 'J'; }
+  pre.src-makefile:before { content: 'Makefile'; }
+  pre.src-maxima:before { content: 'Maxima'; }
+  pre.src-perl:before { content: 'Perl'; }
+  pre.src-picolisp:before { content: 'Pico Lisp'; }
+  pre.src-scala:before { content: 'Scala'; }
+  pre.src-shell:before { content: 'Shell Script'; }
+  pre.src-ebnf2ps:before { content: 'ebfn2ps'; }
+  /* additional language identifiers per "defun org-babel-execute"
+       in ob-*.el */
+  pre.src-cpp:before  { content: 'C++'; }
+  pre.src-abc:before  { content: 'ABC'; }
+  pre.src-coq:before  { content: 'Coq'; }
+  pre.src-groovy:before  { content: 'Groovy'; }
+  /* additional language identifiers from org-babel-shell-names in
+     ob-shell.el: ob-shell is the only babel language using a lambda to put
+     the execution function name together. */
+  pre.src-bash:before  { content: 'bash'; }
+  pre.src-csh:before  { content: 'csh'; }
+  pre.src-ash:before  { content: 'ash'; }
+  pre.src-dash:before  { content: 'dash'; }
+  pre.src-ksh:before  { content: 'ksh'; }
+  pre.src-mksh:before  { content: 'mksh'; }
+  pre.src-posh:before  { content: 'posh'; }
+  /* Additional Emacs modes also supported by the LaTeX listings package */
+  pre.src-ada:before { content: 'Ada'; }
+  pre.src-asm:before { content: 'Assembler'; }
+  pre.src-caml:before { content: 'Caml'; }
+  pre.src-delphi:before { content: 'Delphi'; }
+  pre.src-html:before { content: 'HTML'; }
+  pre.src-idl:before { content: 'IDL'; }
+  pre.src-mercury:before { content: 'Mercury'; }
+  pre.src-metapost:before { content: 'MetaPost'; }
+  pre.src-modula-2:before { content: 'Modula-2'; }
+  pre.src-pascal:before { content: 'Pascal'; }
+  pre.src-ps:before { content: 'PostScript'; }
+  pre.src-prolog:before { content: 'Prolog'; }
+  pre.src-simula:before { content: 'Simula'; }
+  pre.src-tcl:before { content: 'tcl'; }
+  pre.src-tex:before { content: 'TeX'; }
+  pre.src-plain-tex:before { content: 'Plain TeX'; }
+  pre.src-verilog:before { content: 'Verilog'; }
+  pre.src-vhdl:before { content: 'VHDL'; }
+  pre.src-xml:before { content: 'XML'; }
+  pre.src-nxml:before { content: 'XML'; }
+  /* add a generic configuration mode; LaTeX export needs an additional
+     (add-to-list 'org-latex-listings-langs '(conf " ")) in .emacs */
+  pre.src-conf:before { content: 'Configuration File'; }
+
+  table { border-collapse:collapse; }
+  caption.t-above { caption-side: top; }
+  caption.t-bottom { caption-side: bottom; }
+  td, th { vertical-align:top;  }
+  th.org-right  { text-align: center;  }
+  th.org-left   { text-align: center;   }
+  th.org-center { text-align: center; }
+  td.org-right  { text-align: right;  }
+  td.org-left   { text-align: left;   }
+  td.org-center { text-align: center; }
+  dt { font-weight: bold; }
+  .footpara { display: inline; }
+  .footdef  { margin-bottom: 1em; }
+  .figure { padding: 1em; }
+  .figure p { text-align: center; }
+  .equation-container {
+    display: table;
+    text-align: center;
+    width: 100%;
+  }
+  .equation {
+    vertical-align: middle;
+  }
+  .equation-label {
+    display: table-cell;
+    text-align: right;
+    vertical-align: middle;
+  }
+  .inlinetask {
+    padding: 10px;
+    border: 2px solid gray;
+    margin: 10px;
+    background: #ffffcc;
+  }
+  #org-div-home-and-up
+   { text-align: right; font-size: 70%; white-space: nowrap; }
+  textarea { overflow-x: auto; }
+  .linenr { font-size: smaller }
+  .code-highlighted { background-color: #ffff00; }
+  .org-info-js_info-navigation { border-style: none; }
+  #org-info-js_console-label
+    { font-size: 10px; font-weight: bold; white-space: nowrap; }
+  .org-info-js_search-highlight
+    { background-color: #ffff00; color: #000000; font-weight: bold; }
+  .org-svg { }
+</style>
+<script>
+  window.MathJax = {
+    tex: {
+      ams: {
+        multlineWidth: '85%'
+      },
+      tags: 'ams',
+      tagSide: 'right',
+      tagIndent: '.8em'
+    },
+    chtml: {
+      scale: 1.0,
+      displayAlign: 'center',
+      displayIndent: '0em'
+    },
+    svg: {
+      scale: 1.0,
+      displayAlign: 'center',
+      displayIndent: '0em'
+    },
+    output: {
+      font: 'mathjax-modern',
+      displayOverflow: 'overflow'
+    }
+  };
+</script>
+
+<script
+  id="MathJax-script"
+  async
+  src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js">
+</script>
+</head>
+<body>
+<div id="content" class="content">
+<h1 class="title">Term Project Assignment
+<br />
+<span class="subtitle">Transient Dynamic Analysis of a Cantilevered Hollow Tube</span>
+</h1>
+<div id="table-of-contents" role="doc-toc">
+<h2>Table of Contents</h2>
+<div id="text-table-of-contents" role="doc-toc">
+<ul>
+<li><a href="#org73e9672">Disclaimer</a></li>
+<li><a href="#orgbc1b31a">1. Problem Statement and Scope</a></li>
+<li><a href="#orga0e1fba">2. Phase 1 — Modal Analysis and Validation</a>
+<ul>
+<li><a href="#orgf89e17c">2.1. Finite Element Model</a></li>
+<li><a href="#org799e35f">2.2. Natural Frequency Extraction</a></li>
+<li><a href="#org51d6016">2.3. Analytical Validation</a></li>
+</ul>
+</li>
+<li><a href="#org08a470e">3. Phase 2 — Transient Dynamic Analysis</a>
+<ul>
+<li><a href="#org7e4f5e2">3.1. Impulsive Loading</a></li>
+<li><a href="#org71d3c09">3.2. Dynamic Analysis in CalculiX</a></li>
+<li><a href="#org15773b4">3.3. Displacement Monitoring and Data Export</a></li>
+<li><a href="#org07dbafb">3.4. Frequency Identification Using FFT</a></li>
+</ul>
+</li>
+<li><a href="#org4b1ebae">4. Impulsive Load Implementation in CalculiX</a></li>
+<li><a href="#org9721862">5. Results and Discussion</a>
+<ul>
+<li><a href="#org07aa2d8">5.1. Phase 1 — Modal Analysis</a></li>
+<li><a href="#orga850674">5.2. Phase 2 — Transient Response</a></li>
+<li><a href="#orgf20a0a3">5.3. Numerical Accuracy</a></li>
+</ul>
+</li>
+<li><a href="#orgad8707a">6. Figures and Documentation</a></li>
+<li><a href="#org2c63092">7. Conclusion and Future Work</a></li>
+<li><a href="#org7c68638">8. Submission Requirements</a></li>
+<li><a href="#orgc35baf4">9. Evaluation Criteria</a></li>
+</ul>
+</div>
+</div>
+<div id="outline-container-org73e9672" class="outline-2">
+<h2 id="org73e9672">Disclaimer</h2>
+<div class="outline-text-2" id="text-org73e9672">
+<p>
+This assignment was prepared with assistance from a Large Language Model (LLM). The technical requirements, numerical procedures, and evaluation criteria have been reviewed by the course instructor.
+</p>
+</div>
+</div>
+<div id="outline-container-orgbc1b31a" class="outline-2">
+<h2 id="orgbc1b31a"><span class="section-number-2">1.</span> Problem Statement and Scope</h2>
+<div class="outline-text-2" id="text-1">
+<p>
+In this project, you will investigate the dynamic behavior of a thin-walled, hollow, isotropic, linearly elastic tube subjected to a radial impulsive force.
+</p>
+
+<p>
+The tube is fixed at one end (Node A) and free at the opposite end (Node B). A short-duration radial force is applied at a selected point P on the free-end circumference. The resulting transient vibration will be investigated using the Finite Element Method (FEM).
+</p>
+
+<p>
+The primary objective is to identify the natural frequencies of the tube through modal analysis and subsequently investigate which of these modes are excited by the impulsive loading. The frequency content of the transient response will be determined using the Fast Fourier Transform (FFT).
+</p>
+
+<p>
+The project consists of two phases:
+</p>
+
+<ul class="org-ul">
+<li><b><b>Phase 1:</b></b> Modal analysis and validation against an analytical reference.</li>
+<li><b><b>Phase 2:</b></b> Transient dynamic analysis, frequency identification, and comparison with the modal results.</li>
+</ul>
+
+<p>
+<b><b>Modeling requirements</b></b>
+</p>
+
+<ul class="org-ul">
+<li>The structure shall be a thin-walled, hollow cylindrical tube.</li>
+<li>The material shall be homogeneous, isotropic, and linearly elastic.</li>
+<li>The tube shall be fixed at one end and free at the other.</li>
+<li>Shell finite elements shall be used (e.g., S4R, subject to CalculiX compatibility).</li>
+<li>You are responsible for selecting the geometric and material parameters.</li>
+<li>Each student must use a distinct combination of geometric and material parameters. The selected parameters must be reported explicitly.</li>
+</ul>
+
+<p>
+The model shall be constructed and analyzed using CalculiX. Additional tools, such as Python, Octave, MATLAB, or gnuplot, may be used for post-processing.
+</p>
+</div>
+</div>
+<div id="outline-container-orga0e1fba" class="outline-2">
+<h2 id="orga0e1fba"><span class="section-number-2">2.</span> Phase 1 — Modal Analysis and Validation</h2>
+<div class="outline-text-2" id="text-2">
+</div>
+<div id="outline-container-orgf89e17c" class="outline-3">
+<h3 id="orgf89e17c"><span class="section-number-3">2.1.</span> Finite Element Model</h3>
+<div class="outline-text-3" id="text-2-1">
+<p>
+Develop a finite element model of the cantilevered hollow tube.
+</p>
+
+<p>
+Define the following parameters:
+</p>
+
+<ul class="org-ul">
+<li>Tube length, L.</li>
+<li>Outer radius, R.</li>
+<li>Wall thickness, t.</li>
+<li>Young&rsquo;s modulus, E.</li>
+<li>Poisson&rsquo;s ratio, ν.</li>
+<li>Mass density, ρ.</li>
+</ul>
+
+<p>
+The tube shall be sufficiently slender for comparison with an elementary beam-theory approximation to be meaningful.
+</p>
+
+<p>
+Apply fixed boundary conditions at Node A. All relevant degrees of freedom at the clamped end shall be constrained.
+</p>
+
+<p>
+Use an appropriate shell mesh. Document the element type, mesh density, and number of nodes and elements.
+</p>
+</div>
+</div>
+<div id="outline-container-org799e35f" class="outline-3">
+<h3 id="org799e35f"><span class="section-number-3">2.2.</span> Natural Frequency Extraction</h3>
+<div class="outline-text-3" id="text-2-2">
+<p>
+Perform a linear modal analysis in CalculiX.
+</p>
+
+<p>
+Extract at least the first 10 natural frequencies and their corresponding mode shapes, or all available modes if fewer than 10 are requested by the selected frequency range.
+</p>
+
+<p>
+Report the natural frequencies in both rad/s and Hz:
+</p>
+
+<p>
+\[
+f_i=\frac{\omega_i}{2\pi}
+\]
+</p>
+
+<p>
+Examine the corresponding mode shapes and identify the physical character of the first few modes. In particular, distinguish between:
+</p>
+
+<ul class="org-ul">
+<li>Global bending modes.</li>
+<li>Axial or torsional modes.</li>
+<li>Local shell deformation modes.</li>
+</ul>
+
+<p>
+Pay particular attention to the first global bending modes. For a cantilevered tube with a circular cross-section, two approximately orthogonal bending modes may have nearly identical natural frequencies.
+</p>
+</div>
+</div>
+<div id="outline-container-org51d6016" class="outline-3">
+<h3 id="org51d6016"><span class="section-number-3">2.3.</span> Analytical Validation</h3>
+<div class="outline-text-3" id="text-2-3">
+<p>
+Validate the first global bending natural frequency against an analytical reference.
+</p>
+
+<p>
+For a sufficiently slender tube, the Euler–Bernoulli beam approximation can be used:
+</p>
+
+<p>
+\[
+\omega_1 =
+\frac{\beta_1^2}{L^2}
+\sqrt{\frac{EI}{\rho A}}
+\]
+</p>
+
+<p>
+where:
+</p>
+
+<p>
+\[
+\beta_1=1.875104
+\]
+</p>
+
+<p>
+For a hollow circular cross-section:
+</p>
+
+<p>
+\[
+A=\pi(R_o^2-R_i^2)
+\]
+</p>
+
+<p>
+\[
+I=\frac{\pi}{4}(R_o^4-R_i^4)
+\]
+</p>
+
+<p>
+Here, R<sub>o</sub> and R<sub>i</sub> denote the outer and inner radii, respectively.
+</p>
+
+<p>
+The analytical reference frequency is:
+</p>
+
+<p>
+\[
+f_{1,\mathrm{ref}}=\frac{\omega_{1,\mathrm{ref}}}{2\pi}
+\]
+</p>
+
+<p>
+Compare the analytical result with the corresponding global bending frequency obtained from CalculiX.
+</p>
+
+<p>
+Calculate the relative difference:
+</p>
+
+<p>
+\[
+\mathrm{Error}(\%)=
+\frac{|f_{1,\mathrm{FE}}-f_{1,\mathrm{ref}}|}
+{f_{1,\mathrm{ref}}}\times100
+\]
+</p>
+
+<p>
+An agreement within 5% is a desirable target, not an unconditional acceptance criterion.
+</p>
+
+<p>
+If the difference exceeds 5%, investigate possible causes, including:
+</p>
+
+<ul class="org-ul">
+<li>Mesh density and element formulation.</li>
+<li>Tube slenderness and limitations of Euler–Bernoulli theory.</li>
+<li>Boundary-condition implementation.</li>
+<li>Shell element formulation and transverse shear effects.</li>
+</ul>
+
+<p>
+Perform at least one mesh refinement study to demonstrate that the computed frequency is sufficiently mesh-independent.
+</p>
+
+<p>
+<b><b>Deliverable for Phase 1:</b></b> A table of natural frequencies, representative mode-shape plots, analytical validation, and a short discussion of the results.
+</p>
+</div>
+</div>
+</div>
+<div id="outline-container-org08a470e" class="outline-2">
+<h2 id="org08a470e"><span class="section-number-2">3.</span> Phase 2 — Transient Dynamic Analysis</h2>
+<div class="outline-text-2" id="text-3">
+</div>
+<div id="outline-container-org7e4f5e2" class="outline-3">
+<h3 id="org7e4f5e2"><span class="section-number-3">3.1.</span> Impulsive Loading</h3>
+<div class="outline-text-3" id="text-3-1">
+<p>
+Apply a radial impulsive force at point P on the free-end circumference.
+</p>
+
+<p>
+The prescribed impulse magnitude shall be:
+</p>
+
+<p>
+\[
+J=\int_{0}^{T_p}F(t)\,dt=1\ \mathrm{N\,s}
+\]
+</p>
+
+<p>
+where T<sub>p</sub> is the duration of the pulse.
+</p>
+
+<p>
+For this project, use a triangular force pulse:
+</p>
+
+<p>
+\[
+F(t)= \begin{cases}
+ \frac{2J}{T_p^2}t, & 0 \leq t \leq T_p/2 \\[6pt]
+ \frac{2J}{T_p^2}(T_p-t), & T_p/2 < t \leq T_p \\[6pt]
+0, & t>T_p
+\end{cases}
+\]
+</p>
+
+<p>
+This pulse has a total impulse of exactly 1 N·s.
+</p>
+
+<p>
+Select a pulse duration sufficiently short compared with the fundamental vibration period. Use at least 10 time increments to represent the pulse.
+</p>
+
+<p>
+The force shall be applied to a single node at P. Its direction shall be radial with respect to the tube&rsquo;s longitudinal axis.
+</p>
+
+<p>
+Since CalculiX nodal forces are defined in the global coordinate system unless a transformation is specified, determine the appropriate global force components from the coordinates of P.
+</p>
+
+<p>
+<b><b>Important:</b></b> The pulse duration, peak force, and time increment must be reported. The peak force is determined from the prescribed impulse and pulse duration; it is not an independently chosen quantity.
+</p>
+</div>
+</div>
+<div id="outline-container-org71d3c09" class="outline-3">
+<h3 id="org71d3c09"><span class="section-number-3">3.2.</span> Dynamic Analysis in CalculiX</h3>
+<div class="outline-text-3" id="text-3-2">
+<p>
+Perform a transient dynamic analysis using the direct integration procedure available in CalculiX.
+</p>
+
+<p>
+You may use either the implicit or explicit structural integration option of the *DYNAMIC procedure. The chosen option must be clearly identified in your report.
+</p>
+
+<p>
+For the explicit option, the time increment is conditionally stable. Its admissible value depends on the smallest element dimension and the material wave speed. Consequently, the time increment must be selected based on the mesh and verified against the stability requirements of the solver.
+</p>
+
+<p>
+For the implicit option, unconditional stability does not imply unconditional accuracy. The time increment must still be sufficiently small to resolve the loading pulse and the vibration response.
+</p>
+
+<p>
+As a starting point, calculate the longitudinal wave speed:
+</p>
+
+<p>
+\[
+c=\sqrt{\frac{E}{\rho}}
+\]
+</p>
+
+<p>
+and the approximate wave-transit time:
+</p>
+
+<p>
+\[
+t_w=\frac{L}{c}
+\]
+</p>
+
+<p>
+Use these quantities as initial guidance, not as a substitute for the time-increment requirements of the selected integration scheme.
+</p>
+
+<p>
+The simulation shall include:
+</p>
+
+<ol class="org-ol">
+<li>Application of the impulsive force.</li>
+<li>Subsequent free vibration after the force has returned to zero.</li>
+<li>A sufficiently long observation period to identify the dominant natural frequencies.</li>
+</ol>
+
+<p>
+The simulation duration should cover at least 10 periods of the fundamental bending mode.
+</p>
+
+<p>
+Document the integration scheme, time increment, total simulation time, and number of increments.
+</p>
+</div>
+</div>
+<div id="outline-container-org15773b4" class="outline-3">
+<h3 id="org15773b4"><span class="section-number-3">3.3.</span> Displacement Monitoring and Data Export</h3>
+<div class="outline-text-3" id="text-3-3">
+<p>
+Select a monitoring point Q on the free-end circumference, close to P but distinct from the loading node.
+</p>
+
+<p>
+Extract the displacement component in the direction of the applied force.
+</p>
+
+<p>
+Report the coordinates of P and Q and identify the displacement component being monitored.
+</p>
+
+<p>
+Export the time history as a CSV or plain-text data file containing at least:
+</p>
+
+<table border="2" cellspacing="0" cellpadding="6" rules="groups" frame="hsides">
+
+
+<colgroup>
+<col  class="org-right" />
+
+<col  class="org-left" />
+</colgroup>
+<thead>
+<tr>
+<th scope="col" class="org-right">Column</th>
+<th scope="col" class="org-left">Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="org-right">1</td>
+<td class="org-left">Time (s)</td>
+</tr>
+
+<tr>
+<td class="org-right">2</td>
+<td class="org-left">Displacement (m or mm)</td>
+</tr>
+</tbody>
+</table>
+
+<p>
+Use consistent units throughout the analysis.
+</p>
+
+<p>
+Plot the time-domain displacement response using gnuplot or an equivalent plotting tool.
+</p>
+</div>
+</div>
+<div id="outline-container-org07dbafb" class="outline-3">
+<h3 id="org07dbafb"><span class="section-number-3">3.4.</span> Frequency Identification Using FFT</h3>
+<div class="outline-text-3" id="text-3-4">
+<p>
+Perform an FFT of the displacement time history after the impulsive loading.
+</p>
+
+<p>
+The objective is to identify the dominant frequencies present in the transient response.
+</p>
+
+<p>
+Your frequency analysis shall:
+</p>
+
+<ul class="org-ul">
+<li>Identify the frequency resolution of the FFT.</li>
+<li>State the sampling interval and sampling frequency.</li>
+<li>Identify the dominant frequency peaks.</li>
+<li>Compare the dominant peaks with the natural frequencies obtained in Phase 1.</li>
+</ul>
+
+<p>
+The frequency resolution of a uniformly sampled record of duration T<sub>obs</sub> is approximately:
+</p>
+
+<p>
+\[
+\Delta f=\frac{1}{T_{\mathrm{obs}}}
+\]
+</p>
+
+<p>
+Use the displacement history after the loading pulse, and consider applying a suitable window if the observation record does not contain an integer number of vibration periods.
+</p>
+
+<p>
+<b><b>Important:</b></b> The dominant FFT peak is not necessarily the first natural frequency. The excitation point, force direction, and monitoring location determine the participation of individual modes in the measured response.
+</p>
+
+<p>
+Therefore, explain which modes are excited by the prescribed loading and why certain modes may be absent or weak in the FFT spectrum.
+</p>
+
+<p>
+<b><b>Deliverable for Phase 2:</b></b> The transient displacement plot, FFT spectrum, exported data file, and a comparison of the identified frequencies with the modal results.
+</p>
+</div>
+</div>
+</div>
+<div id="outline-container-org4b1ebae" class="outline-2">
+<h2 id="org4b1ebae"><span class="section-number-2">4.</span> Impulsive Load Implementation in CalculiX</h2>
+<div class="outline-text-2" id="text-4">
+<p>
+Use the CalculiX input-deck format to define the time-dependent nodal force.
+</p>
+
+<p>
+The relevant keywords are:
+</p>
+
+<ul class="org-ul">
+<li>*DYNAMIC — transient dynamic analysis.</li>
+<li>*CLOAD — concentrated nodal force.</li>
+<li>*AMPLITUDE — time-dependent loading history.</li>
+</ul>
+
+<p>
+Define the triangular pulse through an amplitude definition. For example, with J = 1 N·s and a selected pulse duration T<sub>p</sub>:
+</p>
+
+<pre class="example" id="org1a6d137">
+*AMPLITUDE, NAME=IMPULSE
+0.0, 0.0,
+T_p/2, 1.0,
+T_p, 0.0
+</pre>
+
+<p>
+Here, the amplitude is a dimensionless multiplier. The reference force specified through *CLOAD must therefore equal:
+</p>
+
+<p>
+\[
+F_{\mathrm{peak}}=\frac{2J}{T_p}
+\]
+</p>
+
+<p>
+For example, if the reference force is defined as F<sub>peak</sub>, the amplitude must be scaled appropriately so that the resulting force history has the prescribed impulse.
+</p>
+
+<p>
+A schematic example of the loading definition is:
+</p>
+
+<pre class="example" id="orgaa5e17d">
+*CLOAD, AMPLITUDE=IMPULSE
+P, 1, F_peak
+</pre>
+
+<p>
+The degree of freedom (1, 2, or 3) and the force component must be selected according to the global coordinate system and the radial direction at P.
+</p>
+
+<p>
+The above is a keyword-structure illustration, not a complete input deck. Students must integrate the loading definition into their own CalculiX model.
+</p>
+
+<p>
+Consult the CalculiX documentation for the precise syntax of *DYNAMIC, *CLOAD, and *AMPLITUDE.
+</p>
+</div>
+</div>
+<div id="outline-container-org9721862" class="outline-2">
+<h2 id="org9721862"><span class="section-number-2">5.</span> Results and Discussion</h2>
+<div class="outline-text-2" id="text-5">
+<p>
+Present the results in the following sections.
+</p>
+</div>
+<div id="outline-container-org07aa2d8" class="outline-3">
+<h3 id="org07aa2d8"><span class="section-number-3">5.1.</span> Phase 1 — Modal Analysis</h3>
+<div class="outline-text-3" id="text-5-1">
+<p>
+Provide a table containing at least the first 10 computed natural frequencies.
+</p>
+
+<p>
+Include:
+</p>
+
+<ul class="org-ul">
+<li>Mode number.</li>
+<li>Natural frequency (Hz).</li>
+<li>Angular frequency (rad/s).</li>
+<li>Description of the corresponding mode shape.</li>
+</ul>
+
+<p>
+Present representative mode-shape plots.
+</p>
+
+<p>
+Include the analytical validation of the first global bending frequency and discuss the agreement between the analytical and numerical solutions.
+</p>
+</div>
+</div>
+<div id="outline-container-orga850674" class="outline-3">
+<h3 id="orga850674"><span class="section-number-3">5.2.</span> Phase 2 — Transient Response</h3>
+<div class="outline-text-3" id="text-5-2">
+<p>
+Include the following:
+</p>
+
+<ol class="org-ol">
+<li>The time-domain displacement response at Q.</li>
+<li>The FFT spectrum of the displacement response.</li>
+<li>A table comparing the dominant FFT peaks with the modal frequencies.</li>
+</ol>
+
+<p>
+An example comparison table is:
+</p>
+
+<table border="2" cellspacing="0" cellpadding="6" rules="groups" frame="hsides">
+
+
+<colgroup>
+<col  class="org-left" />
+
+<col  class="org-left" />
+</colgroup>
+<thead>
+<tr>
+<th scope="col" class="org-left">Quantity</th>
+<th scope="col" class="org-left">Frequency (Hz)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="org-left">First global bending frequency (modal analysis)</td>
+<td class="org-left">&hellip;</td>
+</tr>
+
+<tr>
+<td class="org-left">Dominant FFT frequency</td>
+<td class="org-left">&hellip;</td>
+</tr>
+
+<tr>
+<td class="org-left">Relative difference (%)</td>
+<td class="org-left">&hellip;</td>
+</tr>
+</tbody>
+</table>
+
+<p>
+Calculate the relative difference using the corresponding modal frequency as the reference.
+</p>
+
+<p>
+Discuss whether the impulsive loading excites the first global bending mode. If another mode dominates the FFT spectrum, explain the result using the mode shapes and excitation characteristics.
+</p>
+</div>
+</div>
+<div id="outline-container-orgf20a0a3" class="outline-3">
+<h3 id="orgf20a0a3"><span class="section-number-3">5.3.</span> Numerical Accuracy</h3>
+<div class="outline-text-3" id="text-5-3">
+<p>
+Discuss the influence of:
+</p>
+
+<ul class="org-ul">
+<li>Mesh density.</li>
+<li>Time increment.</li>
+<li>Pulse duration.</li>
+<li>Observation duration and FFT frequency resolution.</li>
+</ul>
+
+<p>
+Where appropriate, demonstrate that the identified frequency does not change significantly with reasonable refinements of the numerical parameters.
+</p>
+</div>
+</div>
+</div>
+<div id="outline-container-orgad8707a" class="outline-2">
+<h2 id="orgad8707a"><span class="section-number-2">6.</span> Figures and Documentation</h2>
+<div class="outline-text-2" id="text-6">
+<p>
+Your report must include an engineering schematic of the model (Figure 1).
+</p>
+
+<p>
+The schematic shall identify:
+</p>
+
+<ul class="org-ul">
+<li>Fixed end A.</li>
+<li>Free end B.</li>
+<li>Tube dimensions and longitudinal axis.</li>
+<li>Impulsive loading point P.</li>
+<li>Displacement monitoring point Q.</li>
+<li>Radial direction of the applied force.</li>
+<li>Relevant cylindrical coordinates (r, θ, z).</li>
+</ul>
+
+<p>
+The schematic may be hand-drawn or generated using an appropriate drawing tool. It must be clear, properly labeled, and consistent with the finite element model.
+</p>
+
+<p>
+Include the following additional figures:
+</p>
+
+<ul class="org-ul">
+<li>Representative modal deformation shapes.</li>
+<li>Transient displacement history.</li>
+<li>FFT spectrum.</li>
+</ul>
+
+<p>
+All figures shall have numbered captions, labeled axes, and appropriate units.
+</p>
+</div>
+</div>
+<div id="outline-container-org2c63092" class="outline-2">
+<h2 id="org2c63092"><span class="section-number-2">7.</span> Conclusion and Future Work</h2>
+<div class="outline-text-2" id="text-7">
+<p>
+Summarize the main findings of the project.
+</p>
+
+<p>
+Your conclusion should address:
+</p>
+
+<ul class="org-ul">
+<li>The natural frequencies obtained from modal analysis.</li>
+<li>The agreement with the analytical reference.</li>
+<li>The frequencies identified from the transient response.</li>
+<li>The relationship between the impulsive loading and the modes excited.</li>
+</ul>
+
+<p>
+Briefly suggest possible improvements, such as mesh refinement, alternative pulse shapes, different loading locations, and investigation of higher-order modes.
+</p>
+</div>
+</div>
+<div id="outline-container-org7c68638" class="outline-2">
+<h2 id="org7c68638"><span class="section-number-2">8.</span> Submission Requirements</h2>
+<div class="outline-text-2" id="text-8">
+<p>
+Submit a report containing all required sections, figures, tables, and references.
+</p>
+
+<p>
+Include the following supplementary files:
+</p>
+
+<ol class="org-ol">
+<li>CalculiX input file(s) used for the analyses.</li>
+<li>Mesh or geometry files required to reproduce the model.</li>
+<li>Transient displacement data exported in CSV or plain-text format.</li>
+<li>FFT data and the script or commands used for post-processing.</li>
+<li>Relevant gnuplot files, if used.</li>
+</ol>
+
+<p>
+The submitted model and results must be reproducible.
+</p>
+
+<p>
+All modeling assumptions, material properties, geometric parameters, boundary conditions, and numerical settings must be explicitly documented.
+</p>
+</div>
+</div>
+<div id="outline-container-orgc35baf4" class="outline-2">
+<h2 id="orgc35baf4"><span class="section-number-2">9.</span> Evaluation Criteria</h2>
+<div class="outline-text-2" id="text-9">
+<table border="2" cellspacing="0" cellpadding="6" rules="groups" frame="hsides">
+
+
+<colgroup>
+<col  class="org-left" />
+
+<col  class="org-right" />
+</colgroup>
+<thead>
+<tr>
+<th scope="col" class="org-left">Criterion</th>
+<th scope="col" class="org-right">Weight</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="org-left">Model definition, geometry, material properties, and boundary conditions</td>
+<td class="org-right">15%</td>
+</tr>
+
+<tr>
+<td class="org-left">Modal analysis, interpretation of mode shapes, and analytical validation</td>
+<td class="org-right">25%</td>
+</tr>
+
+<tr>
+<td class="org-left">Transient dynamic analysis and correct implementation of the prescribed impulse</td>
+<td class="org-right">25%</td>
+</tr>
+
+<tr>
+<td class="org-left">Time-domain and FFT analysis, frequency comparison, and physical interpretation</td>
+<td class="org-right">20%</td>
+</tr>
+
+<tr>
+<td class="org-left">Quality of technical report, figures, documentation, and reproducibility</td>
+<td class="org-right">15%</td>
+</tr>
+
+<tr>
+<td class="org-left"><b><b>Total</b></b></td>
+<td class="org-right"><b><b>100%</b></b></td>
+</tr>
+</tbody>
+</table>
+
+<p>
+<b><b>Academic integrity and originality</b></b>
+</p>
+
+<p>
+Each student is expected to submit an original finite element model and an independently prepared report.
+</p>
+
+<p>
+Students must use distinct geometric and material parameter combinations. Identical or substantially duplicated models and reports may be rejected.
+</p>
+
+<p>
+The use of LLMs and other computational assistance tools is permitted for learning, debugging, and language improvement. However, students remain responsible for the correctness of their models, calculations, and interpretations. Any substantial use of such tools should be acknowledged in the report.
+</p>
+
+<p>
+The instructor may use computational tools, including LLMs, as supplementary aids during assessment. The final evaluation will be based on the technical correctness, reproducibility, and quality of the submitted work.
+</p>
+</div>
+</div>
+</div>
+<div id="postamble" class="status">
+<p class="date">Date: 2026 Fall</p>
+<p class="date">Created: 2026-12-30 Wed 23:44</p>
+<p class="validation"><a href="https://validator.w3.org/check?uri=referer">Validate</a></p>
+</div>
+</body>
+</html>

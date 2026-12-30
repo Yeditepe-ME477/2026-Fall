@@ -1,0 +1,414 @@
+#+TITLE: Term Project Assignment
+#+SUBTITLE: Transient Dynamic Analysis of a Cantilevered Hollow Tube
+#+DATE: 2026 Fall
+#+COURSE: ME 477 — Finite Element Method
+#+INSTITUTION: Yeditepe University
+
+* Disclaimer
+:PROPERTIES:
+:UNNUMBERED: t
+:END:
+
+This assignment was prepared with assistance from a Large Language Model (LLM). The technical requirements, numerical procedures, and evaluation criteria have been reviewed by the course instructor.
+
+* Problem Statement and Scope
+
+In this project, you will investigate the dynamic behavior of a thin-walled, hollow, isotropic, linearly elastic tube subjected to a radial impulsive force.
+
+The tube is fixed at one end (Node A) and free at the opposite end (Node B). A short-duration radial force is applied at a selected point P on the free-end circumference. The resulting transient vibration will be investigated using the Finite Element Method (FEM).
+
+The primary objective is to identify the natural frequencies of the tube through modal analysis and subsequently investigate which of these modes are excited by the impulsive loading. The frequency content of the transient response will be determined using the Fast Fourier Transform (FFT).
+
+The project consists of two phases:
+
+- **Phase 1:** Modal analysis and validation against an analytical reference.
+- **Phase 2:** Transient dynamic analysis, frequency identification, and comparison with the modal results.
+
+**Modeling requirements**
+
+- The structure shall be a thin-walled, hollow cylindrical tube.
+- The material shall be homogeneous, isotropic, and linearly elastic.
+- The tube shall be fixed at one end and free at the other.
+- Shell finite elements shall be used (e.g., S4R, subject to CalculiX compatibility).
+- You are responsible for selecting the geometric and material parameters.
+- Each student must use a distinct combination of geometric and material parameters. The selected parameters must be reported explicitly.
+
+The model shall be constructed and analyzed using CalculiX. Additional tools, such as Python, Octave, MATLAB, or gnuplot, may be used for post-processing.
+
+* Phase 1 — Modal Analysis and Validation
+
+** Finite Element Model
+
+Develop a finite element model of the cantilevered hollow tube.
+
+Define the following parameters:
+
+- Tube length, L.
+- Outer radius, R.
+- Wall thickness, t.
+- Young's modulus, E.
+- Poisson's ratio, ν.
+- Mass density, ρ.
+
+The tube shall be sufficiently slender for comparison with an elementary beam-theory approximation to be meaningful.
+
+Apply fixed boundary conditions at Node A. All relevant degrees of freedom at the clamped end shall be constrained.
+
+Use an appropriate shell mesh. Document the element type, mesh density, and number of nodes and elements.
+
+** Natural Frequency Extraction
+
+Perform a linear modal analysis in CalculiX.
+
+Extract at least the first 10 natural frequencies and their corresponding mode shapes, or all available modes if fewer than 10 are requested by the selected frequency range.
+
+Report the natural frequencies in both rad/s and Hz:
+
+\[
+f_i=\frac{\omega_i}{2\pi}
+\]
+
+Examine the corresponding mode shapes and identify the physical character of the first few modes. In particular, distinguish between:
+
+- Global bending modes.
+- Axial or torsional modes.
+- Local shell deformation modes.
+
+Pay particular attention to the first global bending modes. For a cantilevered tube with a circular cross-section, two approximately orthogonal bending modes may have nearly identical natural frequencies.
+
+** Analytical Validation
+
+Validate the first global bending natural frequency against an analytical reference.
+
+For a sufficiently slender tube, the Euler–Bernoulli beam approximation can be used:
+
+\[
+\omega_1 =
+\frac{\beta_1^2}{L^2}
+\sqrt{\frac{EI}{\rho A}}
+\]
+
+where:
+
+\[
+\beta_1=1.875104
+\]
+
+For a hollow circular cross-section:
+
+\[
+A=\pi(R_o^2-R_i^2)
+\]
+
+\[
+I=\frac{\pi}{4}(R_o^4-R_i^4)
+\]
+
+Here, R_o and R_i denote the outer and inner radii, respectively.
+
+The analytical reference frequency is:
+
+\[
+f_{1,\mathrm{ref}}=\frac{\omega_{1,\mathrm{ref}}}{2\pi}
+\]
+
+Compare the analytical result with the corresponding global bending frequency obtained from CalculiX.
+
+Calculate the relative difference:
+
+\[
+\mathrm{Error}(\%)=
+\frac{|f_{1,\mathrm{FE}}-f_{1,\mathrm{ref}}|}
+{f_{1,\mathrm{ref}}}\times100
+\]
+
+An agreement within 5% is a desirable target, not an unconditional acceptance criterion.
+
+If the difference exceeds 5%, investigate possible causes, including:
+
+- Mesh density and element formulation.
+- Tube slenderness and limitations of Euler–Bernoulli theory.
+- Boundary-condition implementation.
+- Shell element formulation and transverse shear effects.
+
+Perform at least one mesh refinement study to demonstrate that the computed frequency is sufficiently mesh-independent.
+
+**Deliverable for Phase 1:** A table of natural frequencies, representative mode-shape plots, analytical validation, and a short discussion of the results.
+
+* Phase 2 — Transient Dynamic Analysis
+
+** Impulsive Loading
+
+Apply a radial impulsive force at point P on the free-end circumference.
+
+The prescribed impulse magnitude shall be:
+
+\[
+J=\int_{0}^{T_p}F(t)\,dt=1\ \mathrm{N\,s}
+\]
+
+where T_p is the duration of the pulse.
+
+For this project, use a triangular force pulse:
+
+\[
+F(t)= \begin{cases}
+ \frac{2J}{T_p^2}t, & 0 \leq t \leq T_p/2 \\[6pt]
+ \frac{2J}{T_p^2}(T_p-t), & T_p/2 < t \leq T_p \\[6pt]
+0, & t>T_p
+\end{cases}
+\]
+
+This pulse has a total impulse of exactly 1 N·s.
+
+Select a pulse duration sufficiently short compared with the fundamental vibration period. Use at least 10 time increments to represent the pulse.
+
+The force shall be applied to a single node at P. Its direction shall be radial with respect to the tube's longitudinal axis.
+
+Since CalculiX nodal forces are defined in the global coordinate system unless a transformation is specified, determine the appropriate global force components from the coordinates of P.
+
+**Important:** The pulse duration, peak force, and time increment must be reported. The peak force is determined from the prescribed impulse and pulse duration; it is not an independently chosen quantity.
+
+** Dynamic Analysis in CalculiX
+
+Perform a transient dynamic analysis using the direct integration procedure available in CalculiX.
+
+You may use either the implicit or explicit structural integration option of the *DYNAMIC procedure. The chosen option must be clearly identified in your report.
+
+For the explicit option, the time increment is conditionally stable. Its admissible value depends on the smallest element dimension and the material wave speed. Consequently, the time increment must be selected based on the mesh and verified against the stability requirements of the solver.
+
+For the implicit option, unconditional stability does not imply unconditional accuracy. The time increment must still be sufficiently small to resolve the loading pulse and the vibration response.
+
+As a starting point, calculate the longitudinal wave speed:
+
+\[
+c=\sqrt{\frac{E}{\rho}}
+\]
+
+and the approximate wave-transit time:
+
+\[
+t_w=\frac{L}{c}
+\]
+
+Use these quantities as initial guidance, not as a substitute for the time-increment requirements of the selected integration scheme.
+
+The simulation shall include:
+
+1. Application of the impulsive force.
+2. Subsequent free vibration after the force has returned to zero.
+3. A sufficiently long observation period to identify the dominant natural frequencies.
+
+The simulation duration should cover at least 10 periods of the fundamental bending mode.
+
+Document the integration scheme, time increment, total simulation time, and number of increments.
+
+** Displacement Monitoring and Data Export
+
+Select a monitoring point Q on the free-end circumference, close to P but distinct from the loading node.
+
+Extract the displacement component in the direction of the applied force.
+
+Report the coordinates of P and Q and identify the displacement component being monitored.
+
+Export the time history as a CSV or plain-text data file containing at least:
+
+| Column | Description |
+|---|---|
+| 1 | Time (s) |
+| 2 | Displacement (m or mm) |
+
+Use consistent units throughout the analysis.
+
+Plot the time-domain displacement response using gnuplot or an equivalent plotting tool.
+
+** Frequency Identification Using FFT
+
+Perform an FFT of the displacement time history after the impulsive loading.
+
+The objective is to identify the dominant frequencies present in the transient response.
+
+Your frequency analysis shall:
+
+- Identify the frequency resolution of the FFT.
+- State the sampling interval and sampling frequency.
+- Identify the dominant frequency peaks.
+- Compare the dominant peaks with the natural frequencies obtained in Phase 1.
+
+The frequency resolution of a uniformly sampled record of duration T_obs is approximately:
+
+\[
+\Delta f=\frac{1}{T_{\mathrm{obs}}}
+\]
+
+Use the displacement history after the loading pulse, and consider applying a suitable window if the observation record does not contain an integer number of vibration periods.
+
+**Important:** The dominant FFT peak is not necessarily the first natural frequency. The excitation point, force direction, and monitoring location determine the participation of individual modes in the measured response.
+
+Therefore, explain which modes are excited by the prescribed loading and why certain modes may be absent or weak in the FFT spectrum.
+
+**Deliverable for Phase 2:** The transient displacement plot, FFT spectrum, exported data file, and a comparison of the identified frequencies with the modal results.
+
+* Impulsive Load Implementation in CalculiX
+
+Use the CalculiX input-deck format to define the time-dependent nodal force.
+
+The relevant keywords are:
+
+- *DYNAMIC — transient dynamic analysis.
+- *CLOAD — concentrated nodal force.
+- *AMPLITUDE — time-dependent loading history.
+
+Define the triangular pulse through an amplitude definition. For example, with J = 1 N·s and a selected pulse duration T_p:
+
+#+BEGIN_EXAMPLE
+*AMPLITUDE, NAME=IMPULSE
+0.0, 0.0,
+T_p/2, 1.0,
+T_p, 0.0
+#+END_EXAMPLE
+
+Here, the amplitude is a dimensionless multiplier. The reference force specified through *CLOAD must therefore equal:
+
+\[
+F_{\mathrm{peak}}=\frac{2J}{T_p}
+\]
+
+For example, if the reference force is defined as F_peak, the amplitude must be scaled appropriately so that the resulting force history has the prescribed impulse.
+
+A schematic example of the loading definition is:
+
+#+BEGIN_EXAMPLE
+*CLOAD, AMPLITUDE=IMPULSE
+P, 1, F_peak
+#+END_EXAMPLE
+
+The degree of freedom (1, 2, or 3) and the force component must be selected according to the global coordinate system and the radial direction at P.
+
+The above is a keyword-structure illustration, not a complete input deck. Students must integrate the loading definition into their own CalculiX model.
+
+Consult the CalculiX documentation for the precise syntax of *DYNAMIC, *CLOAD, and *AMPLITUDE.
+
+* Results and Discussion
+
+Present the results in the following sections.
+
+** Phase 1 — Modal Analysis
+
+Provide a table containing at least the first 10 computed natural frequencies.
+
+Include:
+
+- Mode number.
+- Natural frequency (Hz).
+- Angular frequency (rad/s).
+- Description of the corresponding mode shape.
+
+Present representative mode-shape plots.
+
+Include the analytical validation of the first global bending frequency and discuss the agreement between the analytical and numerical solutions.
+
+** Phase 2 — Transient Response
+
+Include the following:
+
+1. The time-domain displacement response at Q.
+2. The FFT spectrum of the displacement response.
+3. A table comparing the dominant FFT peaks with the modal frequencies.
+
+An example comparison table is:
+
+| Quantity | Frequency (Hz) |
+|---|---:|
+| First global bending frequency (modal analysis) | ... |
+| Dominant FFT frequency | ... |
+| Relative difference (%) | ... |
+
+Calculate the relative difference using the corresponding modal frequency as the reference.
+
+Discuss whether the impulsive loading excites the first global bending mode. If another mode dominates the FFT spectrum, explain the result using the mode shapes and excitation characteristics.
+
+** Numerical Accuracy
+
+Discuss the influence of:
+
+- Mesh density.
+- Time increment.
+- Pulse duration.
+- Observation duration and FFT frequency resolution.
+
+Where appropriate, demonstrate that the identified frequency does not change significantly with reasonable refinements of the numerical parameters.
+
+* Figures and Documentation
+
+Your report must include an engineering schematic of the model (Figure 1).
+
+The schematic shall identify:
+
+- Fixed end A.
+- Free end B.
+- Tube dimensions and longitudinal axis.
+- Impulsive loading point P.
+- Displacement monitoring point Q.
+- Radial direction of the applied force.
+- Relevant cylindrical coordinates (r, θ, z).
+
+The schematic may be hand-drawn or generated using an appropriate drawing tool. It must be clear, properly labeled, and consistent with the finite element model.
+
+Include the following additional figures:
+
+- Representative modal deformation shapes.
+- Transient displacement history.
+- FFT spectrum.
+
+All figures shall have numbered captions, labeled axes, and appropriate units.
+
+* Conclusion and Future Work
+
+Summarize the main findings of the project.
+
+Your conclusion should address:
+
+- The natural frequencies obtained from modal analysis.
+- The agreement with the analytical reference.
+- The frequencies identified from the transient response.
+- The relationship between the impulsive loading and the modes excited.
+
+Briefly suggest possible improvements, such as mesh refinement, alternative pulse shapes, different loading locations, and investigation of higher-order modes.
+
+* Submission Requirements
+
+Submit a report containing all required sections, figures, tables, and references.
+
+Include the following supplementary files:
+
+1. CalculiX input file(s) used for the analyses.
+2. Mesh or geometry files required to reproduce the model.
+3. Transient displacement data exported in CSV or plain-text format.
+4. FFT data and the script or commands used for post-processing.
+5. Relevant gnuplot files, if used.
+
+The submitted model and results must be reproducible.
+
+All modeling assumptions, material properties, geometric parameters, boundary conditions, and numerical settings must be explicitly documented.
+
+* Evaluation Criteria
+
+| Criterion | Weight |
+|---|---:|
+| Model definition, geometry, material properties, and boundary conditions | 15% |
+| Modal analysis, interpretation of mode shapes, and analytical validation | 25% |
+| Transient dynamic analysis and correct implementation of the prescribed impulse | 25% |
+| Time-domain and FFT analysis, frequency comparison, and physical interpretation | 20% |
+| Quality of technical report, figures, documentation, and reproducibility | 15% |
+| **Total** | **100%** |
+
+**Academic integrity and originality**
+
+Each student is expected to submit an original finite element model and an independently prepared report.
+
+Students must use distinct geometric and material parameter combinations. Identical or substantially duplicated models and reports may be rejected.
+
+The use of LLMs and other computational assistance tools is permitted for learning, debugging, and language improvement. However, students remain responsible for the correctness of their models, calculations, and interpretations. Any substantial use of such tools should be acknowledged in the report.
+
+The instructor may use computational tools, including LLMs, as supplementary aids during assessment. The final evaluation will be based on the technical correctness, reproducibility, and quality of the submitted work.
