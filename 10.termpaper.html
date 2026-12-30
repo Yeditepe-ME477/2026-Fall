@@ -3,7 +3,7 @@
 "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en">
 <head>
-<!-- 2026-12-30 Wed 23:44 -->
+<!-- 2026-12-31 Thu 00:07 -->
 <meta http-equiv="Content-Type" content="text/html;charset=utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>Term Project Assignment</title>
@@ -236,48 +236,48 @@
 <h2>Table of Contents</h2>
 <div id="text-table-of-contents" role="doc-toc">
 <ul>
-<li><a href="#org73e9672">Disclaimer</a></li>
-<li><a href="#orgbc1b31a">1. Problem Statement and Scope</a></li>
-<li><a href="#orga0e1fba">2. Phase 1 — Modal Analysis and Validation</a>
+<li><a href="#orga09d642">Disclaimer</a></li>
+<li><a href="#orgde836d9">1. Problem Statement and Scope</a></li>
+<li><a href="#orgc9a8b55">2. Phase 1 — Modal Analysis and Validation</a>
 <ul>
-<li><a href="#orgf89e17c">2.1. Finite Element Model</a></li>
-<li><a href="#org799e35f">2.2. Natural Frequency Extraction</a></li>
-<li><a href="#org51d6016">2.3. Analytical Validation</a></li>
+<li><a href="#orgadb3551">2.1. Finite Element Model</a></li>
+<li><a href="#org38ceb62">2.2. Natural Frequency Extraction</a></li>
+<li><a href="#org4080c35">2.3. Analytical Validation</a></li>
 </ul>
 </li>
-<li><a href="#org08a470e">3. Phase 2 — Transient Dynamic Analysis</a>
+<li><a href="#org9b8d414">3. Phase 2 — Transient Dynamic Analysis</a>
 <ul>
-<li><a href="#org7e4f5e2">3.1. Impulsive Loading</a></li>
-<li><a href="#org71d3c09">3.2. Dynamic Analysis in CalculiX</a></li>
-<li><a href="#org15773b4">3.3. Displacement Monitoring and Data Export</a></li>
-<li><a href="#org07dbafb">3.4. Frequency Identification Using FFT</a></li>
+<li><a href="#org66231e9">3.1. Impulsive Loading</a></li>
+<li><a href="#org0c9ec5a">3.2. Dynamic Analysis in CalculiX</a></li>
+<li><a href="#org5f4e79a">3.3. Displacement Monitoring and Data Export</a></li>
+<li><a href="#org431283a">3.4. Frequency Identification Using FFT</a></li>
 </ul>
 </li>
-<li><a href="#org4b1ebae">4. Impulsive Load Implementation in CalculiX</a></li>
-<li><a href="#org9721862">5. Results and Discussion</a>
+<li><a href="#org7e1421b">4. Impulsive Load Implementation in CalculiX</a></li>
+<li><a href="#orgcefeff6">5. Results and Discussion</a>
 <ul>
-<li><a href="#org07aa2d8">5.1. Phase 1 — Modal Analysis</a></li>
-<li><a href="#orga850674">5.2. Phase 2 — Transient Response</a></li>
-<li><a href="#orgf20a0a3">5.3. Numerical Accuracy</a></li>
+<li><a href="#org499fdc7">5.1. Phase 1 — Modal Analysis</a></li>
+<li><a href="#org41f4f9f">5.2. Phase 2 — Transient Response</a></li>
+<li><a href="#org4548891">5.3. Numerical Accuracy</a></li>
 </ul>
 </li>
-<li><a href="#orgad8707a">6. Figures and Documentation</a></li>
-<li><a href="#org2c63092">7. Conclusion and Future Work</a></li>
-<li><a href="#org7c68638">8. Submission Requirements</a></li>
-<li><a href="#orgc35baf4">9. Evaluation Criteria</a></li>
+<li><a href="#org42a6b37">6. Figures and Documentation</a></li>
+<li><a href="#org94a9ceb">7. Conclusion and Future Work</a></li>
+<li><a href="#orgf842496">8. Submission Requirements</a></li>
+<li><a href="#org37cfbf0">9. Evaluation Criteria</a></li>
 </ul>
 </div>
 </div>
-<div id="outline-container-org73e9672" class="outline-2">
-<h2 id="org73e9672">Disclaimer</h2>
-<div class="outline-text-2" id="text-org73e9672">
+<div id="outline-container-orga09d642" class="outline-2">
+<h2 id="orga09d642">Disclaimer</h2>
+<div class="outline-text-2" id="text-orga09d642">
 <p>
 This assignment was prepared with assistance from a Large Language Model (LLM). The technical requirements, numerical procedures, and evaluation criteria have been reviewed by the course instructor.
 </p>
 </div>
 </div>
-<div id="outline-container-orgbc1b31a" class="outline-2">
-<h2 id="orgbc1b31a"><span class="section-number-2">1.</span> Problem Statement and Scope</h2>
+<div id="outline-container-orgde836d9" class="outline-2">
+<h2 id="orgde836d9"><span class="section-number-2">1.</span> Problem Statement and Scope</h2>
 <div class="outline-text-2" id="text-1">
 <p>
 In this project, you will investigate the dynamic behavior of a thin-walled, hollow, isotropic, linearly elastic tube subjected to a radial impulsive force.
@@ -318,12 +318,12 @@ The model shall be constructed and analyzed using CalculiX. Additional tools, su
 </p>
 </div>
 </div>
-<div id="outline-container-orga0e1fba" class="outline-2">
-<h2 id="orga0e1fba"><span class="section-number-2">2.</span> Phase 1 — Modal Analysis and Validation</h2>
+<div id="outline-container-orgc9a8b55" class="outline-2">
+<h2 id="orgc9a8b55"><span class="section-number-2">2.</span> Phase 1 — Modal Analysis and Validation</h2>
 <div class="outline-text-2" id="text-2">
 </div>
-<div id="outline-container-orgf89e17c" class="outline-3">
-<h3 id="orgf89e17c"><span class="section-number-3">2.1.</span> Finite Element Model</h3>
+<div id="outline-container-orgadb3551" class="outline-3">
+<h3 id="orgadb3551"><span class="section-number-3">2.1.</span> Finite Element Model</h3>
 <div class="outline-text-3" id="text-2-1">
 <p>
 Develop a finite element model of the cantilevered hollow tube.
@@ -355,8 +355,8 @@ Use an appropriate shell mesh. Document the element type, mesh density, and numb
 </p>
 </div>
 </div>
-<div id="outline-container-org799e35f" class="outline-3">
-<h3 id="org799e35f"><span class="section-number-3">2.2.</span> Natural Frequency Extraction</h3>
+<div id="outline-container-org38ceb62" class="outline-3">
+<h3 id="org38ceb62"><span class="section-number-3">2.2.</span> Natural Frequency Extraction</h3>
 <div class="outline-text-3" id="text-2-2">
 <p>
 Perform a linear modal analysis in CalculiX.
@@ -391,8 +391,8 @@ Pay particular attention to the first global bending modes. For a cantilevered t
 </p>
 </div>
 </div>
-<div id="outline-container-org51d6016" class="outline-3">
-<h3 id="org51d6016"><span class="section-number-3">2.3.</span> Analytical Validation</h3>
+<div id="outline-container-org4080c35" class="outline-3">
+<h3 id="org4080c35"><span class="section-number-3">2.3.</span> Analytical Validation</h3>
 <div class="outline-text-3" id="text-2-3">
 <p>
 Validate the first global bending natural frequency against an analytical reference.
@@ -491,12 +491,12 @@ Perform at least one mesh refinement study to demonstrate that the computed freq
 </div>
 </div>
 </div>
-<div id="outline-container-org08a470e" class="outline-2">
-<h2 id="org08a470e"><span class="section-number-2">3.</span> Phase 2 — Transient Dynamic Analysis</h2>
+<div id="outline-container-org9b8d414" class="outline-2">
+<h2 id="org9b8d414"><span class="section-number-2">3.</span> Phase 2 — Transient Dynamic Analysis</h2>
 <div class="outline-text-2" id="text-3">
 </div>
-<div id="outline-container-org7e4f5e2" class="outline-3">
-<h3 id="org7e4f5e2"><span class="section-number-3">3.1.</span> Impulsive Loading</h3>
+<div id="outline-container-org66231e9" class="outline-3">
+<h3 id="org66231e9"><span class="section-number-3">3.1.</span> Impulsive Loading</h3>
 <div class="outline-text-3" id="text-3-1">
 <p>
 Apply a radial impulsive force at point P on the free-end circumference.
@@ -551,8 +551,8 @@ Since CalculiX nodal forces are defined in the global coordinate system unless a
 </p>
 </div>
 </div>
-<div id="outline-container-org71d3c09" class="outline-3">
-<h3 id="org71d3c09"><span class="section-number-3">3.2.</span> Dynamic Analysis in CalculiX</h3>
+<div id="outline-container-org0c9ec5a" class="outline-3">
+<h3 id="org0c9ec5a"><span class="section-number-3">3.2.</span> Dynamic Analysis in CalculiX</h3>
 <div class="outline-text-3" id="text-3-2">
 <p>
 Perform a transient dynamic analysis using the direct integration procedure available in CalculiX.
@@ -613,8 +613,8 @@ Document the integration scheme, time increment, total simulation time, and numb
 </p>
 </div>
 </div>
-<div id="outline-container-org15773b4" class="outline-3">
-<h3 id="org15773b4"><span class="section-number-3">3.3.</span> Displacement Monitoring and Data Export</h3>
+<div id="outline-container-org5f4e79a" class="outline-3">
+<h3 id="org5f4e79a"><span class="section-number-3">3.3.</span> Displacement Monitoring and Data Export</h3>
 <div class="outline-text-3" id="text-3-3">
 <p>
 Select a monitoring point Q on the free-end circumference, close to P but distinct from the loading node.
@@ -668,8 +668,8 @@ Plot the time-domain displacement response using gnuplot or an equivalent plotti
 </p>
 </div>
 </div>
-<div id="outline-container-org07dbafb" class="outline-3">
-<h3 id="org07dbafb"><span class="section-number-3">3.4.</span> Frequency Identification Using FFT</h3>
+<div id="outline-container-org431283a" class="outline-3">
+<h3 id="org431283a"><span class="section-number-3">3.4.</span> Frequency Identification Using FFT</h3>
 <div class="outline-text-3" id="text-3-4">
 <p>
 Perform an FFT of the displacement time history after the impulsive loading.
@@ -718,8 +718,8 @@ Therefore, explain which modes are excited by the prescribed loading and why cer
 </div>
 </div>
 </div>
-<div id="outline-container-org4b1ebae" class="outline-2">
-<h2 id="org4b1ebae"><span class="section-number-2">4.</span> Impulsive Load Implementation in CalculiX</h2>
+<div id="outline-container-org7e1421b" class="outline-2">
+<h2 id="org7e1421b"><span class="section-number-2">4.</span> Impulsive Load Implementation in CalculiX</h2>
 <div class="outline-text-2" id="text-4">
 <p>
 Use the CalculiX input-deck format to define the time-dependent nodal force.
@@ -739,7 +739,7 @@ The relevant keywords are:
 Define the triangular pulse through an amplitude definition. For example, with J = 1 N·s and a selected pulse duration T<sub>p</sub>:
 </p>
 
-<pre class="example" id="org1a6d137">
+<pre class="example" id="org25ff9fa">
 *AMPLITUDE, NAME=IMPULSE
 0.0, 0.0,
 T_p/2, 1.0,
@@ -764,7 +764,7 @@ For example, if the reference force is defined as F<sub>peak</sub>, the amplitud
 A schematic example of the loading definition is:
 </p>
 
-<pre class="example" id="orgaa5e17d">
+<pre class="example" id="orge3b0e6e">
 *CLOAD, AMPLITUDE=IMPULSE
 P, 1, F_peak
 </pre>
@@ -782,15 +782,15 @@ Consult the CalculiX documentation for the precise syntax of *DYNAMIC, *CLOAD, a
 </p>
 </div>
 </div>
-<div id="outline-container-org9721862" class="outline-2">
-<h2 id="org9721862"><span class="section-number-2">5.</span> Results and Discussion</h2>
+<div id="outline-container-orgcefeff6" class="outline-2">
+<h2 id="orgcefeff6"><span class="section-number-2">5.</span> Results and Discussion</h2>
 <div class="outline-text-2" id="text-5">
 <p>
 Present the results in the following sections.
 </p>
 </div>
-<div id="outline-container-org07aa2d8" class="outline-3">
-<h3 id="org07aa2d8"><span class="section-number-3">5.1.</span> Phase 1 — Modal Analysis</h3>
+<div id="outline-container-org499fdc7" class="outline-3">
+<h3 id="org499fdc7"><span class="section-number-3">5.1.</span> Phase 1 — Modal Analysis</h3>
 <div class="outline-text-3" id="text-5-1">
 <p>
 Provide a table containing at least the first 10 computed natural frequencies.
@@ -816,8 +816,8 @@ Include the analytical validation of the first global bending frequency and disc
 </p>
 </div>
 </div>
-<div id="outline-container-orga850674" class="outline-3">
-<h3 id="orga850674"><span class="section-number-3">5.2.</span> Phase 2 — Transient Response</h3>
+<div id="outline-container-org41f4f9f" class="outline-3">
+<h3 id="org41f4f9f"><span class="section-number-3">5.2.</span> Phase 2 — Transient Response</h3>
 <div class="outline-text-3" id="text-5-2">
 <p>
 Include the following:
@@ -874,8 +874,8 @@ Discuss whether the impulsive loading excites the first global bending mode. If 
 </p>
 </div>
 </div>
-<div id="outline-container-orgf20a0a3" class="outline-3">
-<h3 id="orgf20a0a3"><span class="section-number-3">5.3.</span> Numerical Accuracy</h3>
+<div id="outline-container-org4548891" class="outline-3">
+<h3 id="org4548891"><span class="section-number-3">5.3.</span> Numerical Accuracy</h3>
 <div class="outline-text-3" id="text-5-3">
 <p>
 Discuss the influence of:
@@ -894,8 +894,8 @@ Where appropriate, demonstrate that the identified frequency does not change sig
 </div>
 </div>
 </div>
-<div id="outline-container-orgad8707a" class="outline-2">
-<h2 id="orgad8707a"><span class="section-number-2">6.</span> Figures and Documentation</h2>
+<div id="outline-container-org42a6b37" class="outline-2">
+<h2 id="org42a6b37"><span class="section-number-2">6.</span> Figures and Documentation</h2>
 <div class="outline-text-2" id="text-6">
 <p>
 Your report must include an engineering schematic of the model (Figure 1).
@@ -934,8 +934,8 @@ All figures shall have numbered captions, labeled axes, and appropriate units.
 </p>
 </div>
 </div>
-<div id="outline-container-org2c63092" class="outline-2">
-<h2 id="org2c63092"><span class="section-number-2">7.</span> Conclusion and Future Work</h2>
+<div id="outline-container-org94a9ceb" class="outline-2">
+<h2 id="org94a9ceb"><span class="section-number-2">7.</span> Conclusion and Future Work</h2>
 <div class="outline-text-2" id="text-7">
 <p>
 Summarize the main findings of the project.
@@ -957,8 +957,8 @@ Briefly suggest possible improvements, such as mesh refinement, alternative puls
 </p>
 </div>
 </div>
-<div id="outline-container-org7c68638" class="outline-2">
-<h2 id="org7c68638"><span class="section-number-2">8.</span> Submission Requirements</h2>
+<div id="outline-container-orgf842496" class="outline-2">
+<h2 id="orgf842496"><span class="section-number-2">8.</span> Submission Requirements</h2>
 <div class="outline-text-2" id="text-8">
 <p>
 Submit a report containing all required sections, figures, tables, and references.
@@ -985,8 +985,8 @@ All modeling assumptions, material properties, geometric parameters, boundary co
 </p>
 </div>
 </div>
-<div id="outline-container-orgc35baf4" class="outline-2">
-<h2 id="orgc35baf4"><span class="section-number-2">9.</span> Evaluation Criteria</h2>
+<div id="outline-container-org37cfbf0" class="outline-2">
+<h2 id="org37cfbf0"><span class="section-number-2">9.</span> Evaluation Criteria</h2>
 <div class="outline-text-2" id="text-9">
 <table border="2" cellspacing="0" cellpadding="6" rules="groups" frame="hsides">
 
@@ -1059,7 +1059,7 @@ The instructor may use computational tools, including LLMs, as supplementary aid
 </div>
 <div id="postamble" class="status">
 <p class="date">Date: 2026 Fall</p>
-<p class="date">Created: 2026-12-30 Wed 23:44</p>
+<p class="date">Created: 2026-12-31 Thu 00:07</p>
 <p class="validation"><a href="https://validator.w3.org/check?uri=referer">Validate</a></p>
 </div>
 </body>
